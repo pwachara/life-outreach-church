@@ -39,7 +39,7 @@
             </label>
         {/if}
       </div>
-      <nav class="flex justify-center md:justify-between w-full p-3">
+      <nav class="flex justify-center md:justify-between w-full px-3">
         <div class=" h-16 w-16 py-2">
           <img src="/logo.png" alt="Life Outreach Church">
         </div>
