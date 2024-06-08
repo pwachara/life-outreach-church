@@ -15,6 +15,12 @@
             checkBoxIsChecked = true
         }
     }
+
+    function handleLinkClick(){
+      console.log("ANCHOR TAG CLICKED")
+      //toggleCheckBox()
+    }
+
 </script>
 
 <div class="drawer">
@@ -39,9 +45,11 @@
             </label>
         {/if}
       </div>
-      <nav class="flex justify-center md:justify-between w-full px-3">
+      <nav class="flex justify-center md:justify-between w-full px-3 fixed">
         <div class=" h-16 w-16 py-2">
-          <img src="/logo.png" alt="Life Outreach Church">
+          <a href="/#home" class="hover:cursor-pointer">
+            <img src="/logo.png" alt="Life Outreach Church">
+          </a>
         </div>
         <div class="flex-none hidden lg:block">
           <ul class="menu menu-horizontal gap-1">
@@ -70,7 +78,7 @@
       <li><a href="/#services" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#services"}>Services</a></li>
       <li><a href="/#leadership" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#leadership"}>Leadership</a></li>
       <li><a href="/#events" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#events"}>Events</a></li>
-      <li><a href="/#contact" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#contact"}>Contact</a></li>
+      <li><a href="/#contact" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#contact"} on:click={ toggleCheckBox }>Contact</a></li>
     </ul>
   </div>
 </div>
