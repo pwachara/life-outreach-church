@@ -66,20 +66,11 @@
     <ul class="menu p-4 w-80 min-h-full bg-black/60 text-white">
         <!-- <button class="btn btn-circle btn-md flex justify-self-end" on:click={ closeSideBar }>X</button> -->
       <!-- Sidebar content here -->
-      <li><a href="/">Sidebar Item 1</a></li>
-      <li><a href="/">Sidebar Item 2</a></li>
+      <li><a href="/#home" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#home"}>Home</a></li>
+      <li><a href="/#services" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#services"}>Services</a></li>
+      <li><a href="/#leadership" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#leadership"}>Leadership</a></li>
+      <li><a href="/#events" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#events"}>Events</a></li>
+      <li><a href="/#contact" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#contact"}>Contact</a></li>
     </ul>
   </div>
 </div>
-
-<style>
-	/* .active{
-		text-decoration-line: underline;
-    
-    background-color: red;
-		text-decoration-thickness: 4px;
-		text-decoration-color: #740d0d;
-		text-underline-position: under;
-		-ms-text-underline-position: under;
-	} */
-</style>
