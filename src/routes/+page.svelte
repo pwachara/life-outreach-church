@@ -8,7 +8,7 @@
       <div class="hero-content text-center text-neutral-content">
         <div class="max-w-4xl">
           <h1 class="mb-5 text-7xl font-bold">Life Outreach Church</h1>
-          <div class="mb-10 text-7xl">
+          <div class="mb-10 text-5xl md:text-7xl">
             <Typewriter interval={150} mode="loop" delay={1000} >
                 <p><span class="dancing-script-hand">Loving God.</span></p>
                 <p><span class="dancing-script-hand">Loving People.</span></p>
@@ -34,9 +34,9 @@
         </div>
       </div>
       <div class="space-y-2">
-        <a rel="noopener noreferrer" href="#!" class="block">
+        <div class="block">
           <h3 class="text-xl font-semibold text-gray-800">Weekdays: 12.00 p.m. - 1.30 p.m.</h3>
-        </a>
+        </div>
         <p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
           Join us every weekday for a midday break of fellowship and prayer. 
           Every lunch hour we gather together to share testimonies, uplift one another, and seek the face of God through the power of prayer. 
@@ -52,9 +52,9 @@
         </div>
       </div>
       <div class="space-y-2">
-        <a rel="noopener noreferrer" href="#!" class="block">
+        <div class="block">
           <h3 class="text-xl font-semibold text-gray-800">Sundays: 10.30 a.m. - 12.30 p.m.</h3>
-        </a>
+        </div>
         <p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
           Step into the radiant embrace of Life Outreach Church and converge in a symphony of grace and transformation.
           Come and be part of a community where faith is alive, hearts are open, and hope is reignited.
@@ -69,9 +69,9 @@
         </div>
       </div>
       <div class="space-y-2">
-        <a rel="noopener noreferrer" href="#!" class="block">
+        <div class="block">
           <h3 class="text-xl font-semibold text-gray-800">Sundays: 11.30 a.m. - 12.30 p.m.</h3>
-        </a>
+        </div>
         <p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
           Are you looking for a place where your children can grow spiritually while having a blast? 
           Look no further than our Sunday service tailored specifically for young ones under 13!
