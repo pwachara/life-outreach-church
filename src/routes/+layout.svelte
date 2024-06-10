@@ -27,7 +27,7 @@
     <!-- Hamburger Menu controlled by checkbox below -->
   <input id="my-drawer" type="checkbox" class="drawer-toggle" on:change={ checkBoxClicked } /> 
 
-  <div class="drawer-content flex flex-col">
+  <div class="drawer-content flex flex-col -ml-2">
     <!-- Navbar -->
     <div class="w-full navbar bg-white]">
       <div class="flex-none lg:hidden">
@@ -45,7 +45,7 @@
             </label>
         {/if}
       </div>
-      <nav class="flex justify-center md:justify-between w-full px-3 fixed">
+      <nav class="flex justify-center md:justify-between w-full px-3 fixed bg-white z-50">
         <div class=" h-16 w-16 py-2">
           <a href="/#home" class="hover:cursor-pointer">
             <img src="/logo.png" alt="Life Outreach Church">

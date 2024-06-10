@@ -15,16 +15,245 @@
                 <p><span class="dancing-script-hand">Healing Lives.</span></p>
             </Typewriter>
           </div>
-          <a href="#contact" class="btn btn-outline border-0 bg-[#740d0d] hover:bg-[#8e1515] text-white ">Reach Out</a>
+          <a href="#services" class="btn btn-outline border-0 bg-[#740d0d] hover:bg-[#8e1515] text-white ">Our Services</a>
         </div>
       </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="min-h-screen bg-white">
-    <h1>This is the Contact Section</h1>
+<section id="services" class="bg-gray-100 text-gray-800 min-h-screen py-20">
+    <div class="flex items-center justify-center my-4">
+      <h2 class="text-4xl font-bold lg:text-5xl mb-10">Our Services</h2>
+    </div>
+  <div class="container mx-auto flex flex-col lg:flex-row p-4 text-gray-800 gap-5">
+    <div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
+      <div class="space-y-2">
+        <img src="/nrsv-bible.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96">
+        <div class="flex items-center text-lg">
+          <span>Lunch Hour Fellowship</span>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <a rel="noopener noreferrer" href="#!" class="block">
+          <h3 class="text-xl font-semibold text-gray-800">Weekdays: 12.00 p.m. - 1.30 p.m.</h3>
+        </a>
+        <p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
+          Join us every weekday for a midday break of fellowship and prayer. 
+          Every lunch hour we gather together to share testimonies, uplift one another, and seek the face of God through the power of prayer. 
+          Come, join us for an enriching experience as we journey together in faith.
+        </p>
+      </div>
+    </div>
+    <div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
+      <div class="space-y-2">
+        <img src="/ph.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96">
+        <div class="flex items-center text-lg">
+          <span>Main Service</span>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <a rel="noopener noreferrer" href="#!" class="block">
+          <h3 class="text-xl font-semibold text-gray-800">Sundays: 10.30 a.m. - 12.30 p.m.</h3>
+        </a>
+        <p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
+          Step into the radiant embrace of Life Outreach Church and converge in a symphony of grace and transformation.
+          Come and be part of a community where faith is alive, hearts are open, and hope is reignited.
+        </p>
+      </div>
+    </div>
+    <div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
+      <div class="space-y-2">
+        <img src="/girl-friends.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96">
+        <div class="flex items-center text-lg">
+          <span>Children's Service</span>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <a rel="noopener noreferrer" href="#!" class="block">
+          <h3 class="text-xl font-semibold text-gray-800">Sundays: 11.30 a.m. - 12.30 p.m.</h3>
+        </a>
+        <p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
+          Are you looking for a place where your children can grow spiritually while having a blast? 
+          Look no further than our Sunday service tailored specifically for young ones under 13!
+          At Life Outreach Church we nurture young hearts and minds in a fun and engaging environment
+          and in a way that's both enjoyable and memorable.
+        </p>
+      </div>
+    </div>
   </div>
+</section>
+
+<section id="leadership" class="bg-gray-800 text-gray-100 min-h-screen py-20">
+	<div class="container p-4 mx-auto space-y-16 sm:p-10">
+		<div class="space-y-4">
+			<h3 class="text-2xl font-bold leading-none sm:text-5xl">Meet our team</h3>
+			<p class="max-w-2xl text-gray-400">
+        We have a dedicated team of church leaders to support and guide you on your spiritual journey. 
+        Get to know the individuals who lead and serve our community:-
+      </p>
+		</div>
+		<div class="grid w-full grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?0">
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">Reverend Hamaton Mwasi</h4>
+					<p class="text-sm text-gray-400">Lead Pastor</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?1">
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">Elder ABC</h4>
+					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?2">
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">Elder DEF</h4>
+					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?3">
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">Elder GHI</h4>
+					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?4">
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">Elder JKL</h4>
+					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?5">
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">Elder MNO</h4>
+					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?6">
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">Elder PQR</h4>
+					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?7">
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">Elder STU</h4>
+					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="events" class="bg-gray-100 text-gray-800 min-h-screen py-20">
+	<div class="container max-w-5xl px-4 py-12 mx-auto">
+		<div class="grid gap-4 mx-4 sm:grid-cols-12">
+			<div class="col-span-12 sm:col-span-3">
+				<div class="text-center sm:text-left mb-14 before:block before:w-24 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-[#91202b]">
+					<h3 class="text-3xl font-semibold">Events</h3>
+					<span class="text-sm font-bold tracking-wider uppercase text-gray-400">Upcoming & Recent</span>
+				</div>
+			</div>
+			<div class="relative col-span-12 px-4 space-y-6 sm:col-span-9">
+				<div class="col-span-12 space-y-12 relative px-4 sm:col-span-8 sm:space-y-8 sm:before:absolute sm:before:top-2 sm:before:bottom-0 sm:before:w-0.5 sm:before:-left-3 before:bg-gray-700">
+					<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
+						<h3 class="text-xl font-semibold tracking-wide">Married Couples Talk </h3>
+						<time class="text-xs tracking-wide uppercase text-gray-500">16th June 2024</time>
+						<p class="mt-3">Don't be left behind as we explore biblical ways in which families can serve God and be a blessing to the community. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
+					</div>
+					<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
+						<h3 class="text-xl font-semibold tracking-wide">72 Hours Worship Experience</h3>
+						<time class="text-xs tracking-wide uppercase text-gray-500">1st - 3rd December 2023</time>
+						<p class="mt-3">You cannot miss this, from friday 8pm to Sunday 3rd Dec 2023 with Reverend Kokonyo. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
+					</div>
+					<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
+						<h3 class="text-xl font-semibold tracking-wide">Anniversary Celebration</h3>
+						<time class="text-xs tracking-wide uppercase text-gray-500">16th April 2023</time>
+						<p class="mt-3">You are all invited to join with us as we celebrate the goodness of God over the last one year of our growth as a church. Indeed He has been our Ebenezer. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
+					</div>
+					<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
+						<h3 class="text-xl font-semibold tracking-wide">Tent Revival Crusade</h3>
+						<time class="text-xs tracking-wide uppercase text-gray-500">21st - 27th February 2022</time>
+						<p class="mt-3">Pastor Daniel Mgogo from Tanzania will be the guest speaker.  Music ministry by Nenoh Ndiema & Pastor Tumaini. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section id="contact" class=" bg-gray-800 text-gray-50 min-h-screen py-20">
+	<div class="grid max-w-6xl grid-cols-1 px-6 mx-auto lg:px-8 md:grid-cols-2 md:divide-x">
+		<div class="py-6 md:py-0 md:px-6">
+			<h1 class="text-4xl font-bold">Get in touch</h1>
+      <p class="pt-2 pb-4 text-gray-400">Life Outreach Church is a Pentecostal faith, located in Athi River on Mombasa road immediately after Green park estate.</p>
+			<p class="pt-2 pb-4">Fill in the form to start a conversation</p>
+			<div class="space-y-4">
+				<p class="flex items-center">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 mr-2 sm:mr-6">
+						<path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+					</svg>
+					<span>Athi River, Eastern Province, Kenya</span>
+				</p>
+				<p class="flex items-center">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 mr-2 sm:mr-6">
+						<path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+					</svg>
+					<span>0725 650253</span>
+				</p>
+				<p class="flex items-center">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 mr-2 sm:mr-6">
+						<path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+						<path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+					</svg>
+					<span>info@lifeoutreach.church</span>
+				</p>
+			</div>
+		</div>
+		<form class="flex flex-col py-6 space-y-6 md:py-0 md:px-6">
+			<label class="block">
+				<span class="mb-1">Full name</span>
+				<input type="text" placeholder="Jina Langu" class="block w-full rounded-md shadow-sm focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2">
+			</label>
+			<label class="block">
+				<span class="mb-1">Email address</span>
+				<input type="email" placeholder="jina@langu.com" class="block w-full rounded-md shadow-sm focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2">
+			</label>
+			<label class="block">
+				<span class="mb-1">Message</span>
+				<textarea rows="3" class="block w-full rounded-md focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2"></textarea>
+			</label>
+			<button type="button" class="self-center px-8 py-3 text-lg rounded focus:ring hover:ring focus:ring-opacity-75 bg-[#91202b] text-gray-100 focus:ring-[#91202b] hover:ring-[#91202b]">Submit</button>
+		</form>
+	</div>
+  <div class="flex justify-center p-16 mx-auto min-w-full h-full">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13415.689564339367!2d37.00280959213042!3d-1.4682508564387338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f756764eb9785%3A0xfd9729a61105f000!2sLife%20Outreach%20Church!5e0!3m2!1sen!2ske!4v1718039771606!5m2!1sen!2ske" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
 </section>
 
 <style>
