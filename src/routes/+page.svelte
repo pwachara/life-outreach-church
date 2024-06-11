@@ -74,7 +74,7 @@
         </div>
         <p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
           Are you looking for a place where your children can grow spiritually while having a blast? 
-          Look no further than our Sunday service tailored specifically for young ones under 13!
+          Look no further than our Sunday service tailored specifically for young ones under 13 years.
           At Life Outreach Church we nurture young hearts and minds in a fun and engaging environment
           and in a way that's both enjoyable and memorable.
         </p>
