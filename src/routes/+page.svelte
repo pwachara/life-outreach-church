@@ -188,12 +188,12 @@
 					<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
 						<h3 class="text-xl font-semibold tracking-wide">72 Hours Worship Experience</h3>
 						<time class="text-xs tracking-wide uppercase text-gray-500">1st - 3rd December 2023</time>
-						<p class="mt-3">You cannot miss this, from friday 8pm to Sunday 3rd Dec 2023 with Reverend Kokonyo. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
+						<p class="mt-3">You cannot miss this, from Friday 8pm to Sunday 3rd Dec 2023 with Reverend Kokonyo. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
 					</div>
 					<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
 						<h3 class="text-xl font-semibold tracking-wide">Anniversary Celebration</h3>
 						<time class="text-xs tracking-wide uppercase text-gray-500">16th April 2023</time>
-						<p class="mt-3">You are all invited to join with us as we celebrate the goodness of God over the last one year of our growth as a church. Indeed He has been our Ebenezer. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
+						<p class="mt-3">You are all invited to join with us as we celebrate the goodness of God over the last one year of our growth as a church. Indeed the Lord has been our Ebenezer. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
 					</div>
 					<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
 						<h3 class="text-xl font-semibold tracking-wide">Tent Revival Crusade</h3>
