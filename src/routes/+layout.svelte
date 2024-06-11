@@ -3,6 +3,8 @@
     import "../app.css";
 
     $: checkBoxIsChecked = false
+
+    let sidebarElement
     
     function checkBoxClicked(){
         toggleCheckBox()
@@ -16,21 +18,24 @@
         }
     }
 
-    function handleLinkClick(){
+    function closeSideBar(){
       console.log("ANCHOR TAG CLICKED")
+      //checkBoxIsChecked = false
       //toggleCheckBox()
+      // @ts-ignore
+      sidebarElement.classList.remove("drawer-open")
     }
 
 </script>
 
-<div class="drawer">
+<div bind:this={sidebarElement} class="drawer">
     <!-- Hamburger Menu controlled by checkbox below -->
   <input id="my-drawer" type="checkbox" class="drawer-toggle" on:change={ checkBoxClicked } /> 
 
   <div class="drawer-content flex flex-col -ml-2">
     <!-- Navbar -->
     <div class="w-full navbar bg-white]">
-      <div class="flex-none lg:hidden">
+      <div class="fixed flex-none md:hidden z-20">
         {#if !checkBoxIsChecked}
             <label for="my-drawer" aria-label="open sidebar" class="btn btn-square btn-ghost">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-6 h-6 stroke-current">
@@ -45,13 +50,13 @@
             </label>
         {/if}
       </div>
-      <nav class="flex justify-center md:justify-between w-full px-3 fixed bg-white z-50">
+      <nav class="flex justify-center md:justify-between w-full px-3 fixed bg-white z-10">
         <div class=" h-16 w-16 py-2">
           <a href="/#home" class="hover:cursor-pointer">
             <img src="/logo.png" alt="Life Outreach Church">
           </a>
         </div>
-        <div class="flex-none hidden lg:block">
+        <div class="flex-none hidden md:block">
           <ul class="menu menu-horizontal gap-1">
             <!-- Navbar menu content here -->
             <li><a href="/#home" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#home"}>Home</a></li>
@@ -78,7 +83,7 @@
       <li><a href="/#services" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#services"}>Services</a></li>
       <li><a href="/#leadership" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#leadership"}>Leadership</a></li>
       <li><a href="/#events" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#events"}>Events</a></li>
-      <li><a href="/#contact" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#contact"} on:click={ toggleCheckBox }>Contact</a></li>
+      <li><a href="/#contact" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#contact"} on:click={ closeSideBar }>Contact</a></li>
     </ul>
   </div>
 </div>
