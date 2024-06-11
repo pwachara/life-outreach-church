@@ -76,7 +76,7 @@
   </div> 
   <div class="drawer-side mt-20">
     <label for="my-drawer" aria-label="close sidebar" class="drawer-overlay"></label> 
-    <ul class="menu p-4 w-80 min-h-full bg-black/60 text-white">
+    <ul class="menu p-4 w-80 min-h-full bg-black/60 text-white gap-5 text-xl flex items-center">
         <!-- <button class="btn btn-circle btn-md flex justify-self-end" on:click={ closeSideBar }>X</button> -->
       <!-- Sidebar content here -->
       <li><a href="/#home" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#home"}>Home</a></li>
