@@ -88,18 +88,30 @@
 		<div class="space-y-4">
 			<h3 class="text-2xl font-bold leading-none sm:text-5xl">Meet our team</h3>
 			<p class="max-w-2xl text-gray-400">
-        We have a dedicated team of church leaders to support and guide you on your spiritual journey. 
-        Get to know the individuals who lead and serve our community:-
-      </p>
+				We have a dedicated team of church leaders to support and guide you on your spiritual journey. 
+				Get to know the individuals who lead and serve our community:-
+      		</p>
+		</div>
+		<div class="flex justify-center space-y-4">
+			<div class="flex flex-col space-y-4">
+				<h3 class="text-2xl font-bold leading-none sm:text-3xl flex justify-center">Pastoral Team</h3>
+				<div class="space-y-4">
+					<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="/rev-and-pastor-mwasi.webp">
+					<div class="flex flex-col items-center">
+						<h4 class="text-xl font-semibold">Reverend & Pastor Mwasi</h4>
+						<!-- <p class="text-sm text-gray-400">Lead Pastors</p> -->
+						<div class="flex mt-2 space-x-2"></div>
+					</div>
+				</div>
+			</div>
 		</div>
 		<div class="grid w-full grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
 			<div class="space-y-4">
 				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?0">
 				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Reverend Hamaton Mwasi</h4>
-					<p class="text-sm text-gray-400">Lead Pastor</p>
-					<div class="flex mt-2 space-x-2">
-					</div>
+					<h4 class="text-xl font-semibold">Elder XYZ</h4>
+					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<div class="flex mt-2 space-x-2"></div>
 				</div>
 			</div>
 			<div class="space-y-4">
