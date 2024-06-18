@@ -62,6 +62,7 @@
             <li><a href="/#home" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#home"}>Home</a></li>
             <li><a href="/#services" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#services"}>Services</a></li>
             <li><a href="/#leadership" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#leadership"}>Leadership</a></li>
+            <li><a href="/#about-us" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#about-us"}>About Us</a></li>
             <li><a href="/#events" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#events"}>Events</a></li>
             <li><a href="/#contact" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#contact"}>Contact</a></li>
           </ul>
@@ -82,6 +83,7 @@
       <li><a href="/#home" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#home"}>Home</a></li>
       <li><a href="/#services" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#services"}>Services</a></li>
       <li><a href="/#leadership" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#leadership"}>Leadership</a></li>
+      <li><a href="/#about-us" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#about-us"}>About Us</a></li>
       <li><a href="/#events" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#events"}>Events</a></li>
       <li><a href="/#contact" class="hover:border hover:border-[#740d0d] hover:bg-transparent" class:active={ $page.url.hash === "#contact"} on:click={ closeSideBar }>Contact</a></li>
     </ul>

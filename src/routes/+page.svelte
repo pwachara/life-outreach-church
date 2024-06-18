@@ -181,6 +181,29 @@
 	</div>
 </section>
 
+<section id="about-us" class="bg-gray-100 text-gray-800 min-h-screen py-20">
+	<div class="max-w-6xl px-6 py-16 mx-auto space-y-12">
+		<article class="space-y-8">
+			<div class="space-y-6">
+				<h1 class="text-4xl font-bold md:tracking-tight md:text-5xl flex justify-center">About Us</h1>
+			</div>
+			<div class="text-gray-800">
+				<p class="tracking-widest">
+					<strong>Life Outreach Church</strong> is a Christian church in the evangelical Pentecostal tradition, located in Athi River on Mombasa road opposite Green park estate. 
+					Our desire is to be Christ's Church in this place: We desire our church to fulfils the <strong>GREAT COMMISSION</strong> of Jesus Christ by making disciples <strong>USING CREATIVE WAYS</strong>; 
+					build the church of Christ by <strong>DEVELOPING BELIEVERS TO SERVE</strong> and  teaching them to use their gifts  to <strong>HEAL THE SICK WORLD</strong>
+				</p>
+				<p class="py-4">We gather each Sunday morning for worship at 10:30am to 12:45pm, during this time all Ages also gather at in their respective churches.</p>
+			</div>
+		</article>
+		<div class="flex items-center -mx-4 space-x-2 overflow-x-auto overflow-y-hidden sm:justify-center flex-nowrap">
+			<a rel="noopener noreferrer" href="#!" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-gray-700 text-gray-400">Our Mission</a>
+			<a rel="noopener noreferrer" href="#!" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-gray-700 text-gray-400">Core Values</a>
+			<a rel="noopener noreferrer" href="#!" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-red-400 text-gray-400">Our Beliefs</a>
+		</div>
+	</div>
+</section>
+
 <section id="events" class="bg-gray-100 text-gray-800 min-h-screen py-20">
 	<div class="container max-w-5xl px-4 py-12 mx-auto">
 		<div class="grid gap-4 mx-4 sm:grid-cols-12">
