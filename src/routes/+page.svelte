@@ -197,9 +197,9 @@
 			</div>
 		</article>
 		<div class="flex items-center -mx-4 space-x-2 overflow-x-auto overflow-y-hidden sm:justify-center flex-nowrap">
-			<a rel="noopener noreferrer" href="#!" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-gray-700 text-gray-400">Our Mission</a>
-			<a rel="noopener noreferrer" href="#!" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-gray-700 text-gray-400">Core Values</a>
-			<a rel="noopener noreferrer" href="#!" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-red-400 text-gray-400">Our Beliefs</a>
+			<a rel="noopener noreferrer" href="#about-us" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-gray-700 text-gray-400">Our Mission</a>
+			<a rel="noopener noreferrer" href="#about-us" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-gray-700 text-gray-400">Core Values</a>
+			<a rel="noopener noreferrer" href="#about-us" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-red-400 text-gray-400">Our Beliefs</a>
 		</div>
 	</div>
 </section>
@@ -286,7 +286,7 @@
 		</form>
 	</div>
   <div class="flex justify-center p-16 mx-auto min-w-full h-full">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13415.689564339367!2d37.00280959213042!3d-1.4682508564387338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f756764eb9785%3A0xfd9729a61105f000!2sLife%20Outreach%20Church!5e0!3m2!1sen!2ske!4v1718039771606!5m2!1sen!2ske" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13415.689564339367!2d37.00280959213042!3d-1.4682508564387338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f756764eb9785%3A0xfd9729a61105f000!2sLife%20Outreach%20Church!5e0!3m2!1sen!2ske!4v1718039771606!5m2!1sen!2ske" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="map"></iframe>
   </div>
 
 </section>
