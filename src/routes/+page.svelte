@@ -1,24 +1,48 @@
 <script>
+	import { onMount } from 'svelte';
     import Typewriter from 'svelte-typewriter'
+
+	export let data
+
+	const { banner } = data
+
+	onMount(() => {
+
+		const bannerURL = "http://127.0.0.1:8090/api/files/" + banner.collectionId + "/" + banner.id + "/" + banner.image
+
+		const bgElement = document.getElementById('dynamic-background')
+
+		if(bgElement){
+
+			bgElement.style.backgroundImage = `url('${bannerURL}')`
+		}
+
+	})
+
+
 </script>
 
 <section id="home">
-  <div class="hero min-h-screen bg-[url('/praise-worship.webp')] bg-cover bg-no-repeat" >
-      <div class="hero-overlay bg-opacity-60"></div>
-      <div class="hero-content text-center text-neutral-content">
-        <div class="max-w-4xl">
-          <h1 class="mb-5 text-7xl font-bold">Life Outreach Church</h1>
-          <div class="mb-10 text-5xl md:text-7xl">
-            <Typewriter interval={150} mode="loop" delay={1000} >
-                <p><span class="dancing-script-hand">Loving God.</span></p>
-                <p><span class="dancing-script-hand">Loving People.</span></p>
-                <p><span class="dancing-script-hand">Healing Lives.</span></p>
-            </Typewriter>
-          </div>
-          <a href="#services" class="btn btn-outline border-0 bg-[#740d0d] hover:bg-[#8e1515] text-white ">Our Services</a>
-        </div>
-      </div>
-  </div>
+	{#if banner}
+		<div id="dynamic-background" class="hero min-h-screen bg-cover bg-no-repeat"></div>
+	{:else}
+		<div class="hero min-h-screen bg-[url('/praise-worship.webp')] bg-cover bg-no-repeat" >
+			<div class="hero-overlay bg-opacity-60"></div>
+			<div class="hero-content text-center text-neutral-content">
+				<div class="max-w-4xl">
+				<h1 class="mb-5 text-7xl font-bold">Life Outreach Church</h1>
+				<div class="mb-10 text-5xl md:text-7xl">
+					<Typewriter interval={150} mode="loop" delay={1000} >
+						<p><span class="dancing-script-hand">Loving God.</span></p>
+						<p><span class="dancing-script-hand">Loving People.</span></p>
+						<p><span class="dancing-script-hand">Healing Lives.</span></p>
+					</Typewriter>
+				</div>
+				<a href="#services" class="btn btn-outline border-0 bg-[#740d0d] hover:bg-[#8e1515] text-white ">Our Services</a>
+				</div>
+			</div>
+		</div>
+	{/if}
 </section>
 
 <section id="services" class="bg-gray-100 text-gray-800 min-h-screen py-20">
