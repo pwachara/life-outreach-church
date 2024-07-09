@@ -18,13 +18,12 @@
 		}
 
 	})
-
-
 </script>
 
 <section id="home">
 	{#if banner}
-		<div id="dynamic-background" class="hero min-h-screen bg-cover bg-no-repeat"></div>
+		<div id="dynamic-background" class="hero min-h-[100dvh] min-w-full bg-center bg-no-repeat object-scale-down w-full">
+		</div>
 	{:else}
 		<div class="hero min-h-screen bg-[url('/praise-worship.webp')] bg-cover bg-no-repeat" >
 			<div class="hero-overlay bg-opacity-60"></div>
@@ -213,18 +212,76 @@
 			</div>
 			<div class="text-gray-800">
 				<p class="tracking-widest">
-					<strong>Life Outreach Church</strong> is a Christian church in the evangelical Pentecostal tradition, located in Athi River on Mombasa road opposite Green park estate. 
-					Our desire is to be Christ's Church in this place: We desire our church to fulfils the <strong>GREAT COMMISSION</strong> of Jesus Christ by making disciples <strong>USING CREATIVE WAYS</strong>; 
-					build the church of Christ by <strong>DEVELOPING BELIEVERS TO SERVE</strong> and  teaching them to use their gifts  to <strong>HEAL THE SICK WORLD</strong>
+					<strong>Life Outreach Church</strong> is a Christian church in the Evangelical Pentecostal tradition, located in Athi River on Mombasa Road opposite Green Park estate. 
+					Our desire is to be Christ's Church in this place: We desire our church to fulfil the <strong>GREAT COMMISSION</strong> of Jesus Christ by making disciples <strong>USING CREATIVE WAYS</strong>; 
+					build the church of Christ by <strong>DEVELOPING BELIEVERS TO SERVE</strong> and teaching them to use their gifts to <strong>HEAL THE SICK WORLD</strong>.
 				</p>
 				<p class="py-4">We gather each Sunday morning for worship at 10:30am to 12:45pm, during this time all Ages also gather at in their respective churches.</p>
 			</div>
 		</article>
-		<div class="flex items-center -mx-4 space-x-2 overflow-x-auto overflow-y-hidden sm:justify-center flex-nowrap">
-			<a rel="noopener noreferrer" href="#about-us" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-gray-700 text-gray-400">Our Mission</a>
-			<a rel="noopener noreferrer" href="#about-us" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-gray-700 text-gray-400">Core Values</a>
-			<a rel="noopener noreferrer" href="#about-us" class="flex items-center flex-shrink-0 px-5 py-2 border-b-4 border-red-400 text-gray-400">Our Beliefs</a>
+
+		<div class="subsection">
+			<div class="tab__container">
+				<input type="radio" name="slider" id="mission" checked>
+				<input type="radio" name="slider" id="core__values">
+				<input type="radio" name="slider" id="beliefs">
+				<nav>
+					<label for="mission" class="mission">Our Mission</label>
+					<label for="core__values" class="core__values">Core Values</label>
+					<label for="beliefs" class="beliefs">Beliefs</label>
+					<div class="slider"></div>
+					<ul class="content">
+						<li class="mission">
+							<div class="mission">
+								<p>Loving God enough to make disciples, teaching them to obey Christ, sending them to serve him </p>
+								<p>Loving People enough to serve them, challenging and providing to them an opportunity to use their gifts, and </p>
+								<p>Healing lives</p>
+							</div>
+						</li>
+						<li class="core__values">
+							<p>
+								<strong>Authentic God’s Word</strong>
+								:- In a generation where all goes, as a church we are specifically  geared to presenting uncompromised true gospel and through teaching and preaching of the word (Exodus 19:7). 
+							</p>
+							<p><strong>Discipleship</strong>
+								:- Making disciples is the core value in Life outreach church in fulfilling God’s great commission; as a church we make this a priority by using the modern methods, programs  and resources that the Lord have provided to us.  We will be involve in this value in fulfilling the great commission (Mathew 28:19-20)
+							</p>
+							<p><strong>Relationships</strong>
+								: - Healthy Relationships cut across all sphere:  marriage, family, community and congregation. As a church we invest our resources to cultivate genuine relationships beginning from the family unit to church. 
+							</p>
+							<p><strong>Prayer & Worship</strong>
+								: - We are geared in bringing Christians to worship the Lord and trust God to answer their prayers, as a church we bring worship into reality through songs and prayer.
+							</p>
+							<p><strong>Healing</strong>
+								: - We deliberately focus in the healing ministry, through prayer and developing programs which will bring the holistic healing to a Christian and their families.
+							</p>
+						</li>
+						<li class="beliefs">
+							<div> We believe in the 16 tenets of faith of Pentecostal Congregation.</div>
+							<div class="numbered-paragraphs">
+								<p>The Bible is inspired by God.</p>
+								<p>There is one true God, who has revealed himself as having always existed without any outside cause or agent bringing Him into being.</p>
+								<p>The Lord Jesus Christ is fully God.  He has always existed and He too is without beginning or end.</p>
+								<p>Mankind was created good and upright, but by willful choice ignored God’s instructions and fell from innocence and goodness and thereby incurred not only physical death but also spiritual death which is separation from God.</p>
+								<p>The Salvation of Mankind – salvation is the deliverance from spiritual death and enslavement by sin.  God provides salvation for all who believe and accept His free offer of forgiveness through the blood of Jesus Christ, who died on the cross.</p>
+								<p>The ordinances of the church are water baptism (immersion in water not sprinkling), and Holy Communion (the Lord’s Supper consisting of bread and the fruit of the vine, as a memorial of Christ’s suffering and death).</p>
+								<p>The Baptism of the Holy Spirit – the baptism of the Holy Spirit is separate from salvation, and follows the new birth experience.</p>
+								<p>The initial physical evidence of the baptism in the Holy Spirit – this baptism is accompanied by the initial physical sign of speaking in other tongues (unlearned language) as the Spirit of God gives them audible expression.</p>
+								<p>Sanctification – this is an act of separating ourselves from evil and identifying with things that are good, upright, and morally pure.</p>
+								<p>The church and its mission – the church consists of people who have placed their faith in Jesus Christ and has no boundaries as to age, race, gender, or denomination.  Its mission is to seek and save people who are lost in sin.</p>
+								<p>The ministry – it is a response to a divine call which is scripturally ordained in the Bible.  This should lead the church in evangelization of the world, worship of God and building a body of believers conforming to the life of Christ.</p>
+								<p>Divine healing – it is an integral part of the gospel.  Deliverance from sickness is provided in the atonement.  Healing is a privilege of all believers.</p>
+								<p>The blessed hope – all Christians who have died will one day rise from their graves and will meet the Lord in the air.  Christians who have not yet died will be ruptured or caught up with them, to be with the Lord.</p>
+								<p>The millennial reign of Christ – the second coming of Christ include the rapture of all Christians, which is our blessed hope , followed by the visible return of Christ with His saints to reign on the earth for 1000 years.</p>
+								<p>The final judgment – there will be a final judgment in which the wicked dead – those who have died without accepting Christ’s salvation – will be raised and judged according to the way they lived.</p>
+								<p>The new heavens and the new earth – according to God’s promise, we look for new heavens and a new earth, where righteousness will dwell and reign forever.</p>
+							</div>
+						</li>
+					</ul>
+				</nav>
+			</div>
 		</div>
+
 	</div>
 </section>
 
@@ -317,6 +374,12 @@
 
 <style>
 
+	:root{
+
+		--site-background-color:#740d0d;
+		--site-text-color:white;
+	}
+
   @font-face {
 	font-family: "Dancing Script";
 	src: url('../fonts/DancingScript.woff2') format('woff2');
@@ -329,5 +392,120 @@
 	.dancing-script-hand{
 		font-family: "Dancing Script", cursive;
 	}
+
+
+.subsection{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.tab__container{
+	
+	width: 100%;
+	background-color: white;
+	padding: 30px 10px;
+	border-radius: 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+.tab__container nav{
+	position: relative;
+	height: 40vh;
+	width: 80%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.tab__container li{
+	position: absolute;
+	top: 45%;
+	left: 0px;
+	display: none;
+}
+
+.tab__container nav label{
+	position: relative;
+	display: block;
+	height: 100%;
+	width: 33.3%;
+	text-align: center;
+	line-height: 50px;
+	cursor: pointer;
+	font-size: 17px;
+	font-weight: 600;
+	z-index: 1;
+}
+.slider::after{
+	content: '';
+	width: 33.3%;
+	height: 60px;
+	background-color: var(--site-background-color);
+	position: absolute;
+	top: 0;
+	left: 0;
+	border-radius: 25px;
+	z-index: 0;
+	transition: all 0.3s ease;
+}
+
+#mission:checked ~ nav .slider::after{
+	left: 0%;
+}
+#core__values:checked ~ nav .slider::after{
+	left: 33.3%;
+}
+#beliefs:checked ~ nav .slider::after{
+	left: 66.6%;
+}
+
+#mission:checked ~ nav label.mission{
+	color: white;
+}
+#core__values:checked ~ nav label.core__values{
+	color: white;
+}
+#beliefs:checked ~ nav label.beliefs{
+	color: white;
+}
+
+#mission:checked ~ nav ul li.mission{
+	display: block;
+}
+#core__values:checked ~ nav ul li.core__values{
+	display: block;
+}
+#beliefs:checked ~ nav ul li.beliefs{
+	display: block;
+	z-index: 2;
+}
+
+
+input[type='radio']{
+	display: none;
+}
+
+
+.numbered-paragraphs {
+    counter-reset: paragraph-counter; /* Initialize the counter */
+}
+
+.numbered-paragraphs p {
+    counter-increment: paragraph-counter; /* Increment the counter for each p element */
+    position: relative; /* Create a positioning context */
+    padding-left: 30px; /* Add space for the number */
+}
+
+.numbered-paragraphs p::before {
+    content: counter(paragraph-counter) ". "; /* Add the counter before each p element */
+    position: absolute; /* Position the counter absolutely within the p element */
+    left: 0; /* Align the counter to the left */
+}
+
 
 </style>
