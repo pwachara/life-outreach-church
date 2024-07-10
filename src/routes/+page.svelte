@@ -229,32 +229,89 @@
 					<label for="mission" class="mission">Our Mission</label>
 					<label for="core__values" class="core__values">Core Values</label>
 					<label for="beliefs" class="beliefs">Beliefs</label>
+					<hr />
 					<div class="slider"></div>
 					<ul class="content">
 						<li class="mission">
-							<div class="mission">
+							<div class="mission flex flex-col">
+
 								<p>Loving God enough to make disciples, teaching them to obey Christ, sending them to serve him </p>
 								<p>Loving People enough to serve them, challenging and providing to them an opportunity to use their gifts, and </p>
 								<p>Healing lives</p>
+								<div class="flex space-x-5">
+									<div>
+										<div class="flex justify-center items-center bg-blue-200 text-blue-500 font-bold text-5xl rounded-full w-20 h-20"><span>1</span></div>
+									</div>
+									<div>
+										<h4 class="text-lg font-semibold">Leroy Jenkins</h4>
+										<div class="dark:text-gray-600">
+											Sed non nibh iaculis, posuere diam vitae, consectetur neque. Integer velit ligula, semper sed nisl in, cursus commodo elit. Pellentesque sit amet mi luctus ligula euismod lobortis ultricies et nibh.
+										</div>
+									</div>
+
+								</div>
 							</div>
 						</li>
 						<li class="core__values">
-							<p>
-								<strong>Authentic God’s Word</strong>
-								:- In a generation where all goes, as a church we are specifically  geared to presenting uncompromised true gospel and through teaching and preaching of the word (Exodus 19:7). 
-							</p>
-							<p><strong>Discipleship</strong>
-								:- Making disciples is the core value in Life outreach church in fulfilling God’s great commission; as a church we make this a priority by using the modern methods, programs  and resources that the Lord have provided to us.  We will be involve in this value in fulfilling the great commission (Mathew 28:19-20)
-							</p>
-							<p><strong>Relationships</strong>
-								: - Healthy Relationships cut across all sphere:  marriage, family, community and congregation. As a church we invest our resources to cultivate genuine relationships beginning from the family unit to church. 
-							</p>
-							<p><strong>Prayer & Worship</strong>
-								: - We are geared in bringing Christians to worship the Lord and trust God to answer their prayers, as a church we bring worship into reality through songs and prayer.
-							</p>
-							<p><strong>Healing</strong>
-								: - We deliberately focus in the healing ministry, through prayer and developing programs which will bring the holistic healing to a Christian and their families.
-							</p>
+							<div class="flex space-x-5 py-5">
+								<div>
+									<div class="flex justify-center items-center bg-blue-200 text-blue-500 font-bold text-5xl rounded-full w-20 h-20"><span>1</span></div>
+								</div>
+								<div>
+									<h4 class="text-lg font-semibold"><strong>Authentic God’s Word</strong></h4>
+									<div class="dark:text-gray-600">
+										In a generation where all goes, as a church we are specifically  geared to presenting uncompromised true gospel and through teaching and preaching of the word (Exodus 19:7).
+									</div>
+								</div>
+							</div>
+							<div class="flex space-x-5 py-5">
+								<div>
+									<div class="flex justify-center items-center bg-red-200 text-red-500 font-bold text-5xl rounded-full w-20 h-20"><span>2</span></div>
+								</div>
+								<div>
+									<h4 class="text-lg font-semibold"><strong>Discipleship</strong></h4>
+									<div class="dark:text-gray-600">
+										Making disciples is the core value in Life outreach church in fulfilling God’s great commission; as a church we make this a priority by using the modern methods, programs  and resources that the Lord have provided to us.  We will be involve in this value in fulfilling the great commission (Mathew 28:19-20)
+									</div>
+								</div>
+							</div>
+
+							<div class="flex space-x-5 py-5">
+								<div>
+									<div class="flex justify-center items-center bg-green-200 text-green-500 font-bold text-5xl rounded-full w-20 h-20"><span>3</span></div>
+								</div>
+								<div>
+									<h4 class="text-lg font-semibold"><strong>Relationships</strong></h4>
+									<div class="dark:text-gray-600">
+										Healthy Relationships cut across all sphere:  marriage, family, community and congregation. As a church we invest our resources to cultivate genuine relationships beginning from the family unit to church. 
+									</div>
+								</div>
+							</div>
+
+							<div class="flex space-x-5 py-5">
+								<div>
+									<div class="flex justify-center items-center bg-amber-200 text-amber-500 font-bold text-5xl rounded-full w-20 h-20"><span>4</span></div>
+								</div>
+								<div>
+									<h4 class="text-lg font-semibold"><strong>Prayer & Worship</strong></h4>
+									<div class="dark:text-gray-600">
+										We are geared in bringing Christians to worship the Lord and trust God to answer their prayers, as a church we bring worship into reality through songs and prayer. 
+									</div>
+								</div>
+							</div>
+
+							<div class="flex space-x-5 py-5">
+								<div>
+									<div class="flex justify-center items-center bg-purple-200 text-purple-500 font-bold text-5xl rounded-full w-20 h-20"><span>5</span></div>
+								</div>
+								<div>
+									<h4 class="text-lg font-semibold"><strong>Healing</strong></h4>
+									<div class="dark:text-gray-600">
+										We deliberately focus in the healing ministry, through prayer and developing programs which will bring the holistic healing to a Christian and their families. 
+									</div>
+								</div>
+							</div>
+						
 						</li>
 						<li class="beliefs">
 							<div> We believe in the 16 tenets of faith of Pentecostal Congregation.</div>
@@ -281,7 +338,7 @@
 				</nav>
 			</div>
 		</div>
-
+		<p>This is the last item on the page</p>
 	</div>
 </section>
 
@@ -393,15 +450,15 @@
 		font-family: "Dancing Script", cursive;
 	}
 
-
 .subsection{
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	height: max-content;
 }
 
 .tab__container{
-	
+	height: max-content;
 	width: 100%;
 	background-color: white;
 	padding: 30px 10px;
@@ -424,7 +481,7 @@
 
 .tab__container li{
 	position: absolute;
-	top: 45%;
+	top: 20%;
 	left: 0px;
 	display: none;
 }
@@ -476,13 +533,16 @@
 
 #mission:checked ~ nav ul li.mission{
 	display: block;
+	z-index: 2;
 }
 #core__values:checked ~ nav ul li.core__values{
 	display: block;
+	z-index: 2;
 }
 #beliefs:checked ~ nav ul li.beliefs{
 	display: block;
 	z-index: 2;
+	overflow: hidden;
 }
 
 
@@ -499,12 +559,20 @@ input[type='radio']{
     counter-increment: paragraph-counter; /* Increment the counter for each p element */
     position: relative; /* Create a positioning context */
     padding-left: 30px; /* Add space for the number */
+	padding-bottom: 20px;
+	padding-top: 20px;
 }
 
 .numbered-paragraphs p::before {
-    content: counter(paragraph-counter) ". "; /* Add the counter before each p element */
+    content: counter(paragraph-counter) ; /* Add the counter before each p element */
     position: absolute; /* Position the counter absolutely within the p element */
     left: 0; /* Align the counter to the left */
+	background-color: var(--site-background-color);
+	padding: 2px 5px;
+	color: white;
+	border-radius: 100%;
+	align-items: center;
+	align-content: center;
 }
 
 
