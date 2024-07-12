@@ -51,7 +51,7 @@
   <div class="container mx-auto flex flex-col lg:flex-row p-4 text-gray-800 gap-5">
     <div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
       <div class="space-y-2">
-        <img src="/nrsv-bible.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96">
+        <img src="/nrsv-bible.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96" />
         <div class="flex items-center text-lg">
           <span>Lunch Hour Fellowship</span>
         </div>
@@ -69,7 +69,7 @@
     </div>
     <div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
       <div class="space-y-2">
-        <img src="/ph.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96">
+        <img src="/ph.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96" />
         <div class="flex items-center text-lg">
           <span>Main Service</span>
         </div>
@@ -86,7 +86,7 @@
     </div>
     <div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
       <div class="space-y-2">
-        <img src="/girl-friends.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96">
+        <img src="/girl-friends.webp" alt="congregation" class="object-cover rounded-md w-full h-60 sm:h-96" />
         <div class="flex items-center text-lg">
           <span>Children's Service</span>
         </div>
@@ -110,8 +110,8 @@
 	<div class="container max-w-5xl px-4 py-12 mx-auto">
 		<div class="grid gap-4 mx-4 sm:grid-cols-12">
 			<div class="col-span-12 sm:col-span-3">
-				<div class="text-center sm:text-left mb-14 before:block before:w-24 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-[#91202b]">
-					<h3 class="text-3xl font-semibold">Events</h3>
+				<div class="text-center sm:text-left mb-56 before:block before:w-56 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-[#91202b]">
+					<h3 class="text-3xl font-bold sm:text-5xl">Events</h3>
 					<span class="text-sm font-bold tracking-wider uppercase text-gray-400">Upcoming & Recent</span>
 				</div>
 			</div>
@@ -145,7 +145,7 @@
 
 <section id="ministries" class="bg-gray-100 text-gray-800 min-h-screen py-20 scroll-smooth duration-1000">
 	<div class="container flex flex-col justify-center px-4 py-8 mx-auto md:p-8">
-		<h2 class="text-2xl text-black font-semibold sm:text-4xl">Ministries</h2>
+		<h2 class="text-2xl text-black font-bold sm:text-5xl text-center">Ministries</h2>
 		<p class="mt-4 mb-8 text-gray-600 text-lg">
 			At Life Outreach Church, we believe that every member of our congregation has unique gifts and talents that can contribute to the growth and enrichment of our church community. 
 			We offer a variety of ministries to meet the diverse needs and interests of our members and to provide opportunities for service, fellowship, and spiritual growth.
@@ -270,9 +270,9 @@
 
 <section id="leadership" class="bg-gray-100 text-gray-800 min-h-screen py-20">
 	<div class="container p-4 mx-auto space-y-16 sm:p-10">
-		<div class="space-y-4">
-			<h3 class="text-2xl font-bold leading-none sm:text-5xl">Meet our team</h3>
-			<p class="max-w-2xl text-gray-400">
+		<div class="flex flex-col justify-center space-y-4 text-center">
+			<h3 class="text-center text-2xl font-bold leading-none sm:text-5xl">Meet our team</h3>
+			<p class="text-center text-gray-800 text-lg">
 				We have a dedicated team of church leaders to support and guide you on your spiritual journey. 
 				Get to know the individuals who lead and serve our community:-
       		</p>
@@ -281,7 +281,7 @@
 			<div class="flex flex-col space-y-4">
 				<h3 class="text-2xl font-bold leading-none sm:text-3xl flex justify-center">Pastoral Team</h3>
 				<div class="space-y-4">
-					<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="/rev-and-pastor-mwasi.webp">
+					<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="/rev-and-pastor-mwasi.webp" />
 					<div class="flex flex-col items-center">
 						<h4 class="text-xl font-semibold">Reverend & Pastor Mwasi</h4>
 						<!-- <p class="text-sm text-gray-400">Lead Pastors</p> -->
@@ -292,74 +292,38 @@
 		</div>
 		<div class="grid w-full grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
 			<div class="space-y-4">
-				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?0">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="/cross.jpg" />
 				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Elder XYZ</h4>
-					<p class="text-sm text-gray-400">Lay Pastor</p>
+					<h4 class="text-xl font-semibold">ABC</h4>
+					<p class="text-sm text-gray-400">Elder</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="/cross.jpg" />
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">DEF</h4>
+					<p class="text-sm text-gray-400">Elder</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="/cross.jpg" />
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">GHI</h4>
+					<p class="text-sm text-gray-400">Elder</p>
+					<div class="flex mt-2 space-x-2">
+					</div>
+				</div>
+			</div>
+			<div class="space-y-4">
+				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="/cross.jpg"/>
+				<div class="flex flex-col items-center">
+					<h4 class="text-xl font-semibold">JKL</h4>
+					<p class="text-sm text-gray-400">Elder</p>
 					<div class="flex mt-2 space-x-2"></div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?1">
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Elder ABC</h4>
-					<p class="text-sm text-gray-400">Lay Pastor</p>
-					<div class="flex mt-2 space-x-2">
-					</div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?2">
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Elder DEF</h4>
-					<p class="text-sm text-gray-400">Lay Pastor</p>
-					<div class="flex mt-2 space-x-2">
-					</div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?3">
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Elder GHI</h4>
-					<p class="text-sm text-gray-400">Lay Pastor</p>
-					<div class="flex mt-2 space-x-2">
-					</div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?4">
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Elder JKL</h4>
-					<p class="text-sm text-gray-400">Lay Pastor</p>
-					<div class="flex mt-2 space-x-2">
-					</div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?5">
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Elder MNO</h4>
-					<p class="text-sm text-gray-400">Lay Pastor</p>
-					<div class="flex mt-2 space-x-2">
-					</div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?6">
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Elder PQR</h4>
-					<p class="text-sm text-gray-400">Lay Pastor</p>
-					<div class="flex mt-2 space-x-2">
-					</div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img alt="" class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500" src="https://source.unsplash.com/240x320/?portrait?7">
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">Elder STU</h4>
-					<p class="text-sm text-gray-400">Lay Pastor</p>
-					<div class="flex mt-2 space-x-2">
-					</div>
 				</div>
 			</div>
 		</div>

@@ -36,6 +36,7 @@
 	"type": "module",
 	"dependencies": {
 		"@sveltejs/adapter-static": "^3.0.1",
+		"@sveltejs/enhanced-img": "^0.3.0",
 		"pocketbase": "^0.21.3",
 		"svelte-typewriter": "^3.2.3"
 	}
