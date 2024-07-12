@@ -4,10 +4,11 @@ export async function load(){
 
     const banner = (await pb.collection("banners").getFullList({filter:'active=true'})).at(0)
 
+    const events =  await pb.collection("events").getFullList({ sort: '-date'})
+
     if(banner){
-        console.log("The Banner for the website is ", banner)
-        return { banner }
+        return { banner, events }
     }
 
-    return null
+    return { events }
 }

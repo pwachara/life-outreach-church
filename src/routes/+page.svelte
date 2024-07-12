@@ -4,7 +4,7 @@
 
 	export let data
 
-	const { banner } = data
+	const { banner, events } = data
 
 	onMount(() => {
 
@@ -18,6 +18,7 @@
 		}
 
 	})
+	
 </script>
 
 <section id="home">
@@ -117,6 +118,13 @@
 			</div>
 			<div class="relative col-span-12 px-4 space-y-6 sm:col-span-9">
 				<div class="col-span-12 space-y-12 relative px-4 sm:col-span-8 sm:space-y-8 sm:before:absolute sm:before:top-2 sm:before:bottom-0 sm:before:w-0.5 sm:before:-left-3 before:bg-gray-700">
+					{#each events as event(event.id)}
+						<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
+							<h3 class="text-xl font-semibold tracking-wide">{ event.name } </h3>
+							<time class="text-xs tracking-wide uppercase text-gray-500">{ event.date }</time>
+							<p class="mt-3">{ event.description }. Click <a href="#events" class="text-blue-500">here</a> for more details.</p>
+						</div>
+					{/each}
 					<div class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]">
 						<h3 class="text-xl font-semibold tracking-wide">Married Couples Talk </h3>
 						<time class="text-xs tracking-wide uppercase text-gray-500">16th June 2024</time>
