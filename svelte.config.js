@@ -6,7 +6,7 @@ const config = {
 	kit: {
 		adapter: adapter({
 			output:"build",
-			fallback: 'index.html',
+			fallback: '404.html',
 			strict: false
 		})
 	},

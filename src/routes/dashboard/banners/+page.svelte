@@ -1,0 +1,1 @@
+<h1>This is the Banners Page</h1>
