@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" href="/logo.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		
+		<link rel="modulepreload" href="/_app/immutable/entry/start.W6m-2TQB.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/entry.D8t7RgNB.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/scheduler.CCvixKGd.js">
+		<link rel="modulepreload" href="/_app/immutable/entry/app.DrVxM47r.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/preload-helper.D6kgxu3v.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/index.D5yYtaPn.js">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">
+			<script>
+				{
+					__sveltekit_1uelnzy = {
+						base: ""
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/_app/immutable/entry/start.W6m-2TQB.js"),
+						import("/_app/immutable/entry/app.DrVxM47r.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
+
+<style>
+	*,
+	html {
+		scroll-behavior: smooth;
+	}
+</style>
