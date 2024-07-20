@@ -160,25 +160,7 @@
 							</li>
 						{:else}
 							<li>
-								<a
-									href="/dashboard/banners"
-									class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-									class:active={$page.url.hash === '/dashboard/banners'}>Banners</a>
-							</li>
-							<li>
-								<a
-									href="/dashboard/events"
-									class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-									class:active={$page.url.hash === '/dashboard/events'}>Events</a>
-							</li>
-							<li>
-								<a
-									href="/dashboard/leaders"
-									class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-									class:active={$page.url.hash === '/dashboard/leaders'}>Leaders</a>
-							</li>
-							<li>
-								<button on:click={ handleLogout } type="submit" class="hover:border hover:border-[#740d0d] hover:bg-transparent">Logout</button>
+								<button on:click={ handleLogout } type="submit" class="hover:border hover:border-[#740d0d] bg-[#740d0d] text-white">Logout</button>
 							</li>
 						{/if}
 					</ul>
@@ -195,86 +177,64 @@
 		<ul class="menu p-4 w-80 min-h-full bg-black/60 text-white gap-5 text-xl flex items-center">
 			<!-- <button class="btn btn-circle btn-md flex justify-self-end" on:click={ closeSideBar }>X</button> -->
 			<!-- Sidebar content here -->
-			{#if !userIsValid}
-				<li>
-					<a
-						href="/#home"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#home'}>Home</a>
-				</li>
-				<li>
-					<a
-						href="/#services"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#services'}>Services</a>
-				</li>
-				<li>
-					<a
-						href="/#events"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#events'}>Events</a>
-				</li>
-				<li>
-					<a
-						href="/#ministries"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#ministries'}>Ministries</a>
-				</li>
-				<li>
-					<a
-						href="/#leadership"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#leadership'}>Leadership</a>
-				</li>
-				<li>
-					<a
-						href="/media"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '/media'}>Media</a>
-				</li>
-				<li>
+			<li>
+				<a
+					href="/#home"
+					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+					class:active={$page.url.hash === '#home'}>Home</a>
+			</li>
+			<li>
+				<a
+					href="/#services"
+					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+					class:active={$page.url.hash === '#services'}>Services</a>
+			</li>
+			<li>
+				<a
+					href="/#events"
+					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+					class:active={$page.url.hash === '#events'}>Events</a>
+			</li>
+			<li>
+				<a
+					href="/#ministries"
+					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+					class:active={$page.url.hash === '#ministries'}>Ministries</a>
+			</li>
+			<li>
+				<a
+					href="/#leadership"
+					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+					class:active={$page.url.hash === '#leadership'}>Leadership</a>
+			</li>
+			<li>
+				<button on:click={closeSideBar}>
 					<a
 						href="/#contact"
 						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
 						class:active={$page.url.hash === '#contact'}
-						on:click={closeSideBar}>Contact</a>
-				</li>
-				<li>
-					<a
-						href="/#about-us"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#about-us'}>About Us</a>
-				</li>
-				<li>
-					<a
-						href="/login"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '/login'}
-						on:click={closeSideBar}>Login</a>
-				</li>
-			{:else}
-				<li>
-					<a
-						href="/dashboard/banners"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '/dashboard/banners'}>Banners</a>
-				</li>
-				<li>
-					<a
-						href="/dashboard/events"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '/dashboard/events'}>Events</a>
-				</li>
-				<li>
-					<a
-						href="/dashboard/leaders"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '/dashboard/leaders'}>Leaders</a>
-				</li>
-				<li>
-					<button on:click={ handleLogout } type="submit" class="btn-primary">Logout</button>
-				</li>
-			{/if}
+						>Contact</a>
+				</button>
+			</li>
+			<li>
+				<a
+					href="/#about-us"
+					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+					class:active={$page.url.hash === '#about-us'}>About Us</a>
+			</li>
+			<li>
+				<a
+					href="/media"
+					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+					class:active={$page.url.pathname === '/media'}>Media</a>
+			</li>
+			<li>
+				<a
+					href="/login"
+					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+					class:active={$page.url.pathname === '/login'}
+					on:click={closeSideBar}>Login</a>
+			</li>
 		</ul>
 	</div>
 </div>

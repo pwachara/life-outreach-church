@@ -27,7 +27,7 @@
 				{/if}
 				<p class="italic">{event.description}</p>
 			</div>
-			<div class="prose prose-lg max-w-none col-span-3 lg:px-24">
+			<div class="prose prose-lg max-w-none col-span-3 py-4 lg:py-0 lg:px-24">
 				{@html event.details}
 			</div>
 		</div>
