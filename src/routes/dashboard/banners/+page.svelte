@@ -1,8 +1,6 @@
 <script>
 	import { goto } from '$app/navigation';
 	import { pb } from '$lib/pocketbase.js';
-	import { redirect } from '@sveltejs/kit';
-
 
     export let data
 
@@ -15,8 +13,6 @@
     $: confirmDeleteBanner = true
 
     function showDeleteAlert(id){
-
-        console.log("THIS IS THE RECORD ID TO BE DELETED ", id)
 
         deleteBannerId = id
 
@@ -54,7 +50,7 @@
 
 </script>
 
-<section class="container mx-auto bg-gray-100">
+<section class="container mx-auto bg-gray-100 min-h-[100dvh]">
 
     {#if confirmDeleteBanner}
 

@@ -71,7 +71,7 @@
             return goto("/dashboard/banners", { invalidateAll: true })
             
         } catch (err) {
-            
+
             return error = `Error - ${ err.status } - ${ err.message }`
         }
 
@@ -116,7 +116,7 @@
                     </label>
             </fieldset>
         </div>
-        <footer class="card-footer justify-around text-center">
+        <footer class="card-footer justify-around text-center gap-2">
         
             {#if error}
                 <div class="flex justify-center items-center text-lg gap-2 py-2">
@@ -127,12 +127,12 @@
                 </div>
             {/if}
         
-            <button on:click={ editBanner } type="submit" class="btn bg-blue-500 text-white hover:bg-blue-500 hover:transform hover:scale-105">Save</button>
             <button class="btn variant-filled-secondary">
                 <a href="/dashboard/banners">
                     Cancel
                 </a>
             </button>
+            <button on:click={ editBanner } type="submit" class="btn bg-blue-500 text-white hover:bg-blue-500 hover:transform hover:scale-105">Save</button>
         </footer>
     </form>
 </section>

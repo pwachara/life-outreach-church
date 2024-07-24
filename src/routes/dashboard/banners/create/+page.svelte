@@ -7,7 +7,10 @@
 
     $:error = ""
 
-    let fileToUpload = null
+    $: fileToUpload = null
+
+    $: imageUrl = ""
+
 
     export let data
 
@@ -15,10 +18,26 @@
 
     function uploadFile(e){
 
-        fileToUpload = e.target.files[0]
+        const file = e.target.files[0]
+
+        fileToUpload = file
+
+        const reader = new FileReader()
+
+        reader.onload = (e) => {
+
+            imageUrl = e?.target?.result
+
+        }
+
+        // You can now use imageUrl as the src attribute for an img element
+
+        reader.readAsDataURL(file)
 
         if(fileToUpload){
+
             return error = ""
+
         }
     }
 
@@ -74,9 +93,19 @@
                 </label>
                 <input type="text" bind:value={ name } class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Name of Banner" required />    
             </fieldset>
+            <fieldset class="container mx-auto flex flex-col  gap-2 mb-5">
+                <label for="bannerImage" class="label min-w-fit place-self-center">
+                    Banner Image:
+                </label>
+                {#if fileToUpload }
+                    <picture class="size-36 mx-auto">
+                        <img id="bannerImage" src={ imageUrl } alt="Banner" loading="lazy"/>
+                    </picture>
+                {/if}
+            </fieldset>
             <fieldset class="container mx-auto flex flex-row  gap-2 mb-5">
                 <label for="days" class="label min-w-fit place-self-center">
-                    Banner Image:
+                    Banner link:
                 </label>
                  
                 <input id="image-file" on:change={uploadFile} class="file-input file-input-bordered file-input-sm w-full max-w-xs" type="file" required />
