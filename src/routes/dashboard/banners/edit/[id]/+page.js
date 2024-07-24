@@ -11,7 +11,10 @@ export async function load({ params }){
         return goto("/login", { invalidateAll: true })
     }
 
-    const banner = await pb.collection("banners").getOne(id)
+    const bannerToEdit = await pb.collection("banners").getOne(id)
+    
+    const banners = await pb.collection("banners").getFullList()
 
-    return { banner }
+    return { banners, bannerToEdit }
+    
 }

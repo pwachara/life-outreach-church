@@ -1,4 +1,5 @@
 <script>
+	import { goto } from "$app/navigation";
     import { pb } from "$lib/pocketbase"
 
     $: name = ""
@@ -48,6 +49,8 @@
 
         try {  
                 await pb.collection("banners").create(newBanner)
+
+                return goto("/dashboard/banners", { invalidateAll: true })
 
         } catch (err) {
             
