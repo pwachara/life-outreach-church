@@ -79,11 +79,20 @@
     <div class="grid xl:grid-cols-3 gap-8 p-6">
         {#each events as event(event.id) }
             <div class="card card-compact bg-base-100 w-96 shadow-xl">
-                <figure>
-                    <img
-                    src={ `http://127.0.0.1:8090/api/files/events/${ event.id }/${ event.image }` }
-                    alt="Event" loading="lazy"/>
-                </figure>
+                {#if event.image }
+                    <figure>
+                        <img
+                        src={ `http://127.0.0.1:8090/api/files/events/${ event.id }/${ event.image }` }
+                        alt="Event" loading="lazy"/>
+                    </figure>
+                {:else}
+                    <figure class="w-full h-64">
+                        <img
+                        class="w-full h-64 object-cover object-top"
+                        src="/cross.jpg"
+                        alt="Cross" loading="lazy"/>
+                    </figure>
+                {/if}
                 <div class="card-body">
                     <h2 class="card-title capitalize">{ event.name }</h2>
                     <p><span class="font-bold">Description:</span> { event.description }</p>
