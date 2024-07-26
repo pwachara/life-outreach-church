@@ -154,9 +154,9 @@
 						<div
 							class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:left-[-35px] sm:before:z-[1] before:bg-[#91202b]"
 						>
-							<h3 class="text-xl font-semibold tracking-wide">{event.name}</h3>
+							<h3 class="text-xl font-semibold tracking-wide mb-6">{event.name}</h3>
 							<time class="text-xs tracking-wide uppercase text-gray-500"
-								>{dayjs(event.date).format('Do MMMM YYYY')}</time
+								><span class={dayjs(event.date).diff(dayjs()) > 0? "bg-green-200 font-bold rounded-xl p-2" :"bg-red-200 font-bold rounded-xl p-2"}>{dayjs(event.date).format('Do MMMM YYYY')}</span></time
 							>
 							<p class="mt-3">
 								{event.description}. Click

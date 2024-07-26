@@ -25,9 +25,9 @@
 
     let { event } = data
 
-    dateToChange = dayjs(event.date).format("YYYY-MM-DD")
+    //dateToChange = dayjs(event.date).format("YYYY-MM-DD")
 
-    console.log("EVENT DATE TO BE CHANGED IS ", dateToChange)
+    console.log("EVENT DATE TO BE CHANGED IS ", event.date)
 
     const eventImageURL = event.image ? `http://127.0.0.1:8090/api/files/events/${ event.id }/${ event.image }` : "/cross.jpg"
 
@@ -64,17 +64,15 @@
 
     async function editEvent(){
 
-        console.log("THE CHANGED EVENT DATE IS NOW ", dateToChange)
-
         try {
 
             if(fileToUpload){
 
-                await pb.collection("events").update( event?.id, { name: event.name, description: event.description, details: event.details, date: dateToChange, image:fileToUpload })
+                await pb.collection("events").update( event?.id, { name: event.name, description: event.description, details: event.details, date: event.date, image:fileToUpload })
 
             } else {
 
-                await pb.collection("events").update( event?.id, { name: event.name, description: event.description, details: event.details, date: dateToChange })
+                await pb.collection("events").update( event?.id, { name: event.name, description: event.description, details: event.details, date: event.date })
 
             }
 
@@ -109,8 +107,10 @@
                 <label for="date" class="label place-self-center">
                     Date:
                 </label>
-                <input type="date" bind:this={ event.date } required  />
-                <input bind:value={ dateToChange } class="input" type="date" title="Leave start date" name="startDate" id="startDate" placeholder="Enter leave start date" />     
+                <input bind:value={ event.date } 
+                        class="input" type="date" title="Event date" 
+                        name="date" id="date" 
+                        placeholder="Enter Event date" />     
             </fieldset>
             <fieldset class="container mx-auto flex flex-col  gap-2 mb-5">
                 <label for="eventImage" class="label min-w-fit place-self-center">
