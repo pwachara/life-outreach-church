@@ -133,9 +133,9 @@
 							</li>
 							<li>
 								<a
-									href="/media"
+									href="/videos"
 									class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-									class:active={$page.url.hash === '/media'} data-sveltekit-reload>Media</a>
+									class:active={$page.url.hash === '/videos'} data-sveltekit-reload>Videos</a>
 							</li>
 							<li>
 								<a
@@ -224,9 +224,9 @@
 			</li>
 			<li>
 				<a
-					href="/media"
+					href="/videos"
 					class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-					class:active={$page.url.pathname === '/media'}>Media</a>
+					class:active={$page.url.pathname === '/videos'}>Videos</a>
 			</li>
 			<li>
 				<a
