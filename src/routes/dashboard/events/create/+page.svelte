@@ -1,6 +1,8 @@
 <script>
     import { pb } from "$lib/pocketbase"
     import { goto } from "$app/navigation"
+    import Editor from '@tinymce/tinymce-svelte';
+    import dayjs from "dayjs";
 
     $: name = ""
     $: description = ""
@@ -8,6 +10,22 @@
     $: details = ""
     $: imageUrl = ""
     $: fileToUpload = null
+
+    $: error = ""
+
+    let conf = {
+        height: 500,
+        menubar: true,
+        plugins: [
+            'advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
+            'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+            'insertdatetime', 'media', 'table', 'preview', 'help', 'wordcount'
+        ],
+        toolbar: 'undo redo | blocks | ' +
+            'bold italic forecolor | alignleft aligncenter ' +
+            'alignright alignjustify | bullist numlist outdent indent | ' +
+            'removeformat | help',
+    }
 
     function uploadFile(e){
 
@@ -68,13 +86,22 @@
                 <label for="name" class="label place-self-center">
                     Name:
                 </label>
-                <input type="text" bind:value={ name } class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Name of Banner" required />    
+                <input type="text" bind:value={ name } class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Name of Event" required />    
             </fieldset>
             <fieldset class="container mx-auto flex flex-row gap-2 mb-5">
                 <label for="description" class="label place-self-center">
                     Description:
                 </label>
-                <input type="text" bind:value={ description } class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Name of Banner" required />    
+                <input type="text" bind:value={ description } class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Event Description" required />    
+            </fieldset>
+            <fieldset class="container mx-auto flex flex-row gap-2 mb-5">
+                <label for="date" class="label place-self-center">
+                    Date:
+                </label>
+                <input bind:value={ date } 
+                        class="input" type="date" title="Event date" 
+                        name="date" id="date" 
+                        placeholder="Enter Event date" />     
             </fieldset>
             <fieldset class="container mx-auto flex flex-col  gap-2 mb-5">
                 <label for="eventImage" class="label min-w-fit place-self-center">
@@ -93,6 +120,18 @@
                  
                 <input id="image-file" on:change={uploadFile} class="file-input file-input-bordered file-input-sm w-full max-w-xs" type="file" required />
             </fieldset>
+            <fieldset class="container mx-auto flex flex-col gap-2 mb-5">
+                <label for="name" class="label place-self-center">
+                    Details:
+                </label>
+            
+                <Editor
+                    licenseKey='gpl'
+                    scriptSrc='/src/lib/tinymce/tinymce.min.js'
+                    bind:value={ details }
+                    {conf}
+                />
+            </fieldset>
 
         </div>
         <footer class="card-footer justify-around text-center">
@@ -106,9 +145,9 @@
                 </div>
             {/if}
         
-            <button on:click={ addBanner } type="submit" class="btn bg-blue-500 text-white hover:bg-blue-500 hover:transform hover:scale-105">Save</button>
+            <button on:click={ addEvent } type="submit" class="btn bg-blue-500 text-white hover:bg-blue-500 hover:transform hover:scale-105">Save</button>
             <button class="btn variant-filled-secondary">
-                <a href="/dashboard/banners">
+                <a href="/dashboard/events">
                     Cancel
                 </a>
             </button>

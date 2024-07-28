@@ -4,12 +4,15 @@
 	import { pb } from "$lib/pocketbase"
 	import { goto } from '$app/navigation';
 
+	export let data
 
 	$:userIsValid = $page.data.userIsValid
 
-	$: checkBoxIsChecked = false;
+	$: checkBoxIsChecked = false
 
-	let sidebarElement;
+	const { user } = data 
+
+	let sidebarElement
 
 	function checkBoxClicked() {
 		toggleCheckBox();
@@ -160,7 +163,7 @@
 							</li>
 						{:else}
 							<li>
-								<button on:click={ handleLogout } type="submit" class="hover:border hover:border-[#740d0d] bg-[#740d0d] text-white">Logout</button>
+								<button on:click={ handleLogout } type="submit" class="hover:border-[#740d0d] bg-[#740d0d] text-white">Logout</button>
 							</li>
 						{/if}
 					</ul>

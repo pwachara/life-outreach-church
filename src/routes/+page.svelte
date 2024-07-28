@@ -159,7 +159,7 @@
 								><span class={dayjs(event.date).diff(dayjs()) > 0? "bg-green-200 font-bold rounded-xl p-2" :"bg-red-200 font-bold rounded-xl p-2"}>{dayjs(event.date).format('Do MMMM YYYY')}</span></time
 							>
 							<p class="mt-3">
-								{event.description}. Click
+								{event.description} Click
 								<a href={`/events/${event.id}`} class="text-blue-500" data-sveltekit-reload>here</a> for more details.
 							</p>
 						</div>

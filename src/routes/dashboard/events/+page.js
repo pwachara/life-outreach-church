@@ -10,7 +10,7 @@ export async function load(){
         return goto("/login", { invalidateAll: true })
     }
 
-    const events = await pb.collection("events").getFullList({ sort: "created"})
+    const events = await pb.collection("events").getFullList({ sort: "-date"})
 
     return { events }
     

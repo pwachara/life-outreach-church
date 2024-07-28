@@ -8,9 +8,11 @@ export async function load(){
 
     const userIsValid = pb.authStore.isValid
 
+    const user = pb.authStore.model
+
     if(userIsValid){
 
-        return { userIsValid }
+        return { userIsValid, user }
     }
 
     return undefined

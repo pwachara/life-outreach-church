@@ -1,15 +1,15 @@
 <script>
-	import dayjs from 'dayjs';
-	import advancedFormat from 'dayjs/plugin/advancedFormat';
+	import dayjs from 'dayjs'
+	import advancedFormat from 'dayjs/plugin/advancedFormat'
 
-	dayjs.extend(advancedFormat);
+	dayjs.extend(advancedFormat)
 
-	export let data;
+	export let data
 
-	const { event } = data;
+	const { event } = data
 
 	let eventImageURL =
-		'http://127.0.0.1:8090/api/files/' + event.collectionId + '/' + event.id + '/' + event?.image;
+		'http://127.0.0.1:8090/api/files/' + event.collectionId + '/' + event.id + '/' + event?.image
 </script>
 
 <div class="container mx-auto px-4 py-10">
@@ -21,9 +21,9 @@
 		<div class="grid grid-cols-1 lg:grid-cols-4">
 			<div>
 				{#if event.image}
-					<img src={eventImageURL} alt="Blog Rep" class="w-full rounded mb-6 span" loading="lazy" />
+					<img src={eventImageURL} alt="Event" class="w-full rounded mb-6 span" loading="lazy" />
 				{:else}
-					<img src="/cross.jpg" alt="Blog Rep" class="w-full rounded mb-6 span" loading="lazy"/>
+					<img src="/cross.jpg" alt="Event" class="w-full rounded mb-6 span" loading="lazy"/>
 				{/if}
 				<p class="italic">{event.description}</p>
 			</div>

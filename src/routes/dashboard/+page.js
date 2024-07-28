@@ -3,6 +3,8 @@ import { pb } from "$lib/pocketbase"
 
 const userIsValid = pb.authStore.isValid
 
+const user = pb.authStore.model
+
 export async function load(){
 
     if(!userIsValid){
@@ -10,5 +12,5 @@ export async function load(){
         return goto("/login", { invalidateAll: true })
     }
 
-    return undefined
+    return { user }
 }
