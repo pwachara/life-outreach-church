@@ -13,7 +13,7 @@
 </script>
 
 <div class="container mx-auto px-4 py-10">
-	<article class="bg-white p-6 rounded-lg shadow-md">
+	<article class="bg-gray-100 p-6 rounded-lg shadow-md">
 		<h2 class="text-3xl font-bold mb-4">{event.name}</h2>
 		<p class="text-gray-600 mb-4">
 			<span class="font-semibold">{dayjs(event.date).format('Do MMMM YYYY')}</span>

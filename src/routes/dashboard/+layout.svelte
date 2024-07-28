@@ -21,7 +21,6 @@
           <li><a href="/dashboard" class:active={$page.url.pathname === '/dashboard' }>Dashboard</a></li>
           <li><a href="/dashboard/banners" class:active={$page.url.pathname === '/dashboard/banners' }>Banners</a></li>
           <li><a href="/dashboard/events" class:active={$page.url.pathname === '/dashboard/events' }>Events</a></li>
-          <li><a href="/dashboard/leaders" class:active={$page.url.pathname === '/dashboard/leaders' }>Leaders</a></li>
           <li><a href="/dashboard/videos" class:active={$page.url.pathname === '/dashboard/videos' }>Videos</a></li>
         </ul>
       </div>

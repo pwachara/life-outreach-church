@@ -352,84 +352,69 @@
 </section>
 
 <section id="leadership" class="bg-gray-100 text-gray-800 min-h-screen py-20">
-	<div class="container p-4 mx-auto space-y-16 sm:p-10">
-		<div class="flex flex-col justify-center space-y-4 text-center">
-			<h3 class="text-center text-2xl font-bold leading-none sm:text-5xl">Meet our team</h3>
-			<p class="text-center text-gray-800 text-lg">
-				We have a dedicated team of church leaders to support and guide you on your spiritual
-				journey. Get to know the individuals who lead and serve our community:-
-			</p>
-		</div>
-		<div class="flex justify-center space-y-4">
-			<div class="flex flex-col space-y-4">
-				<h3 class="text-2xl font-bold leading-none sm:text-3xl flex justify-center">
-					Pastoral Team
-				</h3>
-				<div class="space-y-4">
-					<img
-						alt=""
-						class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500"
-						src="/rev-and-pastor-mwasi.webp"
-					/>
-					<div class="flex flex-col items-center">
-						<h4 class="text-xl font-semibold">Reverend & Pastor Mwasi</h4>
-						<!-- <p class="text-sm text-gray-400">Lead Pastors</p> -->
-						<div class="flex mt-2 space-x-2"></div>
-					</div>
-				</div>
+	<div class="bg-white py-24 sm:py-32 min-h-screen">
+		<div class="mx-auto grid max-w-7xl gap-x-8 gap-y-20 px-6 lg:px-8 xl:grid-cols-2">
+			<div class="max-w-2xl">
+				<h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl">Meet our Leader</h2>
+				<article class="mt-6 text-lg leading-8 text-gray-600">
+					<strong>Pastor Hamaton Mwasi</strong> is the senior pastor at Life Outreach Church. He is passionate about winning the lost, 
+					preparing believers for ministry and giving them an opportunity to serve. 
+					He also partners and hosts missionaries to give them an opportunity to experience mission work in the following areas: -
+					<ul>
+						<li class="flex items-center p-4 gap-4">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="green" class="size-8">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+							  </svg>
+							  <span>Medical camps</span>
+						</li>
+						<li class="flex items-center p-4 gap-4">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="green" class="size-8">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+							  </svg>
+							  <span>Evangelism experiences</span>
+						</li>
+						<li class="flex items-center p-4 gap-4">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="green" class="size-8">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+							  </svg>
+							  <span>Leadership training</span>
+						</li>
+						<li class="flex items-center p-4 gap-4">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="green" class="size-8">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+							  </svg>
+							  <span>Construction of Churches</span>
+						</li>
+						<li class="flex items-center p-4 gap-4">
+							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="green" class="size-8">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+							  </svg>
+							  <span>Conference</span>
+						</li>
+					</ul>
+					<p>He is also a Certified & Accredited Mediator</p>
+				</article>
 			</div>
-		</div>
-		<div class="grid w-full grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-			<div class="space-y-4">
-				<img
-					alt=""
-					class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500"
-					src="/cross.jpg"
-				/>
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">ABC</h4>
-					<p class="text-sm text-gray-400">Elder</p>
-					<div class="flex mt-2 space-x-2"></div>
+			<figure class="max-w-lg">
+				<img class="h-auto max-w-full rounded-lg transform scale-x-[-1]" src="/pastor.webp" alt="leaders">
+				<figcaption class="mt-2 text-sm text-center font-bold text-gray-500 dark:text-gray-400">Pastor Hamaton Mwasi</figcaption>
+			</figure>
+			<!--
+		  <ul role="list" class="grid gap-x-8 gap-y-12 sm:grid-cols-1 sm:gap-y-16 ">
+			<li>
+			  <div class="flex items-center gap-x-6">
+				<img class="h-16 w-16 rounded-full" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
+				<div>
+				  <h3 class="text-base font-semibold leading-7 tracking-tight text-gray-900">Leslie Alexander</h3>
+				  <p class="text-sm font-semibold leading-6 text-indigo-600">Co-Founder / CEO</p>
 				</div>
-			</div>
-			<div class="space-y-4">
-				<img
-					alt=""
-					class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500"
-					src="/cross.jpg"
-				/>
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">DEF</h4>
-					<p class="text-sm text-gray-400">Elder</p>
-					<div class="flex mt-2 space-x-2"></div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img
-					alt=""
-					class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500"
-					src="/cross.jpg"
-				/>
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">GHI</h4>
-					<p class="text-sm text-gray-400">Elder</p>
-					<div class="flex mt-2 space-x-2"></div>
-				</div>
-			</div>
-			<div class="space-y-4">
-				<img
-					alt=""
-					class="object-cover h-56 mx-auto mb-4 bg-center rounded-sm bg-gray-500"
-					src="/cross.jpg"
-				/>
-				<div class="flex flex-col items-center">
-					<h4 class="text-xl font-semibold">JKL</h4>
-					<p class="text-sm text-gray-400">Elder</p>
-					<div class="flex mt-2 space-x-2"></div>
-				</div>
-			</div>
+			  </div>
+			</li>
+		  </ul>
+			-->  
 		</div>
 	</div>
+	  
 </section>
 
 <section id="about-us" class="bg-gray-100 text-gray-800 min-h-screen py-20">

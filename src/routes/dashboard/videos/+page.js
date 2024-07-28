@@ -12,7 +12,7 @@ export async function load(){
 
     try {
 
-        const videos = await pb.collection("videos").getFullList()
+        const videos = await pb.collection("videos").getFullList({ sort: '-date'})
 
         return { videos }
 
