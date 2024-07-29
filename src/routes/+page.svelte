@@ -98,7 +98,7 @@
 			</div>
 			<div class="space-y-2">
 				<div class="block">
-					<h3 class="text-xl font-semibold text-gray-800">Sundays: 10.30 a.m. - 12.45 p.m.</h3>
+					<h3 class="text-xl font-semibold text-gray-800">Sundays: 10.30 a.m. - 12.30 p.m.</h3>
 				</div>
 				<p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
 					Step into the radiant embrace of Life Outreach Church and converge in a symphony of grace
@@ -120,7 +120,7 @@
 			</div>
 			<div class="space-y-2">
 				<div class="block">
-					<h3 class="text-xl font-semibold text-gray-800">Sundays: 11.30 a.m. - 12.45 p.m.</h3>
+					<h3 class="text-xl font-semibold text-gray-800">Sundays: 10.30 a.m. - 12.30 p.m.</h3>
 				</div>
 				<p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
 					Are you looking for a place where your children can grow spiritually while having a blast?

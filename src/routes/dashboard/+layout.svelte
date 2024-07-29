@@ -13,9 +13,11 @@
     <div class="drawer-content flex flex-col items-center justify-center">
       <!-- Page content here -->
       <slot />
-      <label for="my-drawer-2" class="btn btn-primary drawer-button lg:hidden">
+<!-- Do not show this drawer
+      <label for="my-drawer-2" class="btn btn-primary drawer-button hidden">
         Open drawer
       </label>
+-->
     </div>
     <div class="drawer-side min-h-screen">
       <label for="my-drawer-2" aria-label="close sidebar" class="drawer-overlay"></label>
