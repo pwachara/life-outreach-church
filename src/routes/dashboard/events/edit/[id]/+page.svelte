@@ -135,7 +135,7 @@
             
                 <Editor
                     licenseKey='gpl'
-                    scriptSrc='/src/lib/tinymce/tinymce.min.js'
+                    scriptSrc='../../../../../src/lib/tinymce/tinymce.min.js'
                     bind:value={ event.details }
                     {conf}
                 />

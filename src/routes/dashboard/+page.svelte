@@ -26,20 +26,22 @@
     })
 
 </script>
+<section class="flex flex-col justify-center">
+    <h2 class="text-2xl mb-4 text-center">Welcome { user.name}</h2>
+    <div class="max-w-2xl bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
 
-<section class="max-w-2xl bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
-    <img class="rounded-t-lg" src="/nrsv-bible.webp" alt="Cross" loading="lazy"/>
-    <div class="p-5">
-        <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Bible Verse of the Day</h5>
+        <img class="rounded-t-lg" src="/nrsv-bible.webp" alt="Cross" loading="lazy"/>
+        <div class="p-5">
+            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Bible Verse of the Day</h5>
 
-        <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">{ verseObject.text}</p>
-        <div class="flex justify-between items-center">        
-            <p class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#740d0d] rounded-lg ">
-                { verseObject.reference }
-            </p>
-            <p class="text-sm font-medium text-center text-gray-600 italic">{ verseObject.version } version</p>
+            <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">{ verseObject.text}</p>
+            <div class="flex justify-between items-center">        
+                <p class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#740d0d] rounded-lg ">
+                    { verseObject.reference }
+                </p>
+                <p class="text-sm font-medium text-center text-gray-600 italic">{ verseObject.version } version</p>
+            </div>
         </div>
     </div>
 </section>
-
 <slot />

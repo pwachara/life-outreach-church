@@ -126,7 +126,7 @@
             
                 <Editor
                     licenseKey='gpl'
-                    scriptSrc='/src/lib/tinymce/tinymce.min.js'
+                    scriptSrc='../../../../../src/lib/tinymce/tinymce.min.js'
                     bind:value={ details }
                     {conf}
                 />
@@ -144,12 +144,12 @@
                 </div>
             {/if}
         
-            <button on:click={ addEvent } type="submit" class="btn bg-blue-500 text-white hover:bg-blue-500 hover:transform hover:scale-105">Save</button>
             <button class="btn variant-filled-secondary">
                 <a href="/dashboard/events">
                     Cancel
                 </a>
             </button>
+            <button on:click={ addEvent } type="submit" class="btn bg-blue-500 text-white hover:bg-blue-500 hover:transform hover:scale-105">Save</button>
         </footer>
     </form>
 </section>

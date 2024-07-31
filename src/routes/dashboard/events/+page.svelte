@@ -90,7 +90,7 @@
                     <figure class="w-full h-64">
                         <img
                         class="w-full h-64 object-cover object-top"
-                        src="/cross.jpg"
+                        src="/cross.webp"
                         alt="Cross" loading="lazy"/>
                     </figure>
                 {/if}
