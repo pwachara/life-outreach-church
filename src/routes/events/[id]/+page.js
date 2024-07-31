@@ -1,10 +1,16 @@
-import { pb } from '$lib/pocketbase.js';
+import { pb } from '$lib/pocketbase.js'
 
 export async function load({ params }) {
 
-	let eventId = params.id;
+	let { id } = params
 
-	const event = await pb.collection('events').getOne(eventId);
+	try {
+		const event = await pb.collection('events').getOne(id)
 
-	return { event };
+		return { event }
+
+	} catch (error) {
+		return { error } 
+	}
+
 }

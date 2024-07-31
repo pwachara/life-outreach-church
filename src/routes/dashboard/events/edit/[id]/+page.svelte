@@ -1,8 +1,8 @@
 <script>
+    import { PUBLIC_BASE_URL } from '$env/static/public'
 	import { goto } from "$app/navigation"
     import { pb } from "$lib/pocketbase"
     import Editor from '@tinymce/tinymce-svelte';
-    import dayjs from "dayjs";
 
     $:dateToChange = ""
 
@@ -25,11 +25,7 @@
 
     let { event } = data
 
-    //dateToChange = dayjs(event.date).format("YYYY-MM-DD")
-
-    console.log("EVENT DATE TO BE CHANGED IS ", event.date)
-
-    const eventImageURL = event.image ? `http://127.0.0.1:8090/api/files/events/${ event.id }/${ event.image }` : "/cross.jpg"
+    const eventImageURL = event.image ? `${ PUBLIC_BASE_URL }/api/files/events/${ event.id }/${ event.image }` : "/cross.webp"
 
     $: error = ""
 

@@ -1,4 +1,5 @@
 <script>
+    import { PUBLIC_BASE_URL } from '$env/static/public'
 	import { goto } from '$app/navigation';
 	import { pb } from '$lib/pocketbase.js';
     import dayjs from 'dayjs';
@@ -82,7 +83,7 @@
                 {#if event.image }
                     <figure>
                         <img
-                        src={ `http://127.0.0.1:8090/api/files/events/${ event.id }/${ event.image }` }
+                        src={ `${ PUBLIC_BASE_URL }/api/files/events/${ event.id }/${ event.image }` }
                         alt="Event" loading="lazy"/>
                     </figure>
                 {:else}

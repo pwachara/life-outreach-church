@@ -2,7 +2,6 @@
     import { pb } from "$lib/pocketbase"
     import { goto } from "$app/navigation"
     import Editor from '@tinymce/tinymce-svelte';
-    import dayjs from "dayjs";
 
     $: name = ""
     $: description = ""

@@ -3,6 +3,7 @@
 	import Typewriter from 'svelte-typewriter';
 	import dayjs from 'dayjs';
 	import advancedFormat from 'dayjs/plugin/advancedFormat';
+	import { PUBLIC_BASE_URL } from '$env/static/public'
 
 	dayjs.extend(advancedFormat);
 
@@ -11,13 +12,7 @@
 	const { banner, events } = data;
 
 	onMount(() => {
-		const bannerURL =
-			'http://127.0.0.1:8090/api/files/' +
-			banner.collectionId +
-			'/' +
-			banner.id +
-			'/' +
-			banner.image;
+		const bannerURL = PUBLIC_BASE_URL + '/api/files/' + banner.collectionId + '/' + banner.id + '/' + banner.image;
 
 		const bgElement = document.getElementById('dynamic-background');
 
@@ -138,7 +133,7 @@
 		<div class="grid gap-4 mx-4 sm:grid-cols-12">
 			<div class="col-span-12 sm:col-span-3">
 				<div
-					class="text-center sm:text-left mb-56 before:block before:w-56 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-[#91202b]"
+					class="text-center sm:text-left mb-6 before:block before:w-56 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-[#91202b]"
 				>
 					<h3 class="text-3xl font-bold sm:text-5xl">Events</h3>
 					<span class="text-sm font-bold tracking-wider uppercase text-gray-400"

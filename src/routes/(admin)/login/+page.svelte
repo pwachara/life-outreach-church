@@ -30,7 +30,7 @@
           <div class="grid gap-4 gap-y-2 text-sm grid-cols-1 lg:grid-cols-3 justify-center items-center">
 
             <div class="text-gray-600 grid justify-center items-center lg:col-span-1">
-                <img src="/cross.jpg" alt="the cross" class="object-cover" loading="lazy"> 
+                <img src="/cross.webp" alt="the cross" class="object-cover" loading="lazy"> 
             </div>
             
             <div class="m-12 p-4 lg:col-span-2">

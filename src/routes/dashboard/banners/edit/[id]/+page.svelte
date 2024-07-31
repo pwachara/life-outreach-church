@@ -1,4 +1,5 @@
 <script>
+    import { PUBLIC_BASE_URL } from '$env/static/public'
 	import { goto } from "$app/navigation"
     import { pb } from "$lib/pocketbase"
 
@@ -6,7 +7,7 @@
 
     let { banners, bannerToEdit } = data
 
-    const bannerImageToEditURL = `http://127.0.0.1:8090/api/files/banners/${ bannerToEdit.id }/${ bannerToEdit.image }`
+    const bannerImageToEditURL = `${ PUBLIC_BASE_URL }/api/files/banners/${ bannerToEdit.id }/${ bannerToEdit.image }`
 
     $: error = ""
 

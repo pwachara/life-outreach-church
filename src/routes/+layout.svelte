@@ -173,7 +173,7 @@
 							</li>
 						{:else}
 							<li>
-								<button on:click={ handleLogout } type="submit" class="hover:border-[#740d0d] bg-[#740d0d] text-white">Logout</button>
+								<button on:click={ handleLogout } type="submit" class="hover:border-[#740d0d] hover:bg-transparent bg-[#740d0d] text-white">Logout</button>
 							</li>
 						{/if}
 					</ul>
@@ -222,6 +222,12 @@
 						class:active={$page.url.hash === '#leadership'}>Leadership</a>
 				</li>
 				<li>
+					<a
+						href="/#about-us"
+						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+						class:active={$page.url.hash === '#about-us'}>About Us</a>
+				</li>
+				<li>
 					<button on:click={closeSideBar}>
 						<a
 							href="/#contact"
@@ -229,12 +235,6 @@
 							class:active={$page.url.hash === '#contact'}
 							>Contact</a>
 					</button>
-				</li>
-				<li>
-					<a
-						href="/#about-us"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#about-us'}>About Us</a>
 				</li>
 				<li>
 					<a

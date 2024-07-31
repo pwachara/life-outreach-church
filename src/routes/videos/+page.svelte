@@ -14,9 +14,14 @@
     <h1 class="text-center text-3xl font-bold p-5">Media Center</h1>
     <p class="text-center text-xl font-medium">For all our Youtube videos click 
         <span class="text-blue-500">
-            <a href="https://www.youtube.com/@lifeoutreachchurch-athiriv9851/videos" target="_blank">here</a>
+            <a href="https://www.youtube.com/@lifeoutreachchurch-athiriv9851/videos" target="_blank" rel="external noopener noreferrer">here</a>
         </span>
     </p>
+    <div class="flex justify-end mr-10">
+			<button class="btn bg-[#91202b] text-gray-100 hover:bg-[#91202b] hover:scale-110">
+				<a href="/#home">Back</a>
+			</button>
+		</div>
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 min-w-[720px]">
         {#each videos as video(video.id)}
             <div class="rounded-lg bg-gray-100 p-10 m-10">
