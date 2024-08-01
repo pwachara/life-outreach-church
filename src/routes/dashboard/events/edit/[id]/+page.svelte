@@ -1,37 +1,55 @@
 <script>
+    import { onMount } from "svelte"
     import { PUBLIC_BASE_URL } from '$env/static/public'
 	import { goto } from "$app/navigation"
     import { pb } from "$lib/pocketbase"
-    import Editor from '@tinymce/tinymce-svelte';
 
     $:dateToChange = ""
-
-
-    let conf = {
-        height: 500,
-        menubar: true,
-        plugins: [
-            'advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
-            'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-            'insertdatetime', 'media', 'table', 'preview', 'help', 'wordcount'
-        ],
-        toolbar: 'undo redo | blocks | ' +
-            'bold italic forecolor | alignleft aligncenter ' +
-            'alignright alignjustify | bullist numlist outdent indent | ' +
-            'removeformat | help',
-    }
 
     export let data
 
     let { event } = data
 
-    const eventImageURL = event.image ? `${ PUBLIC_BASE_URL }/api/files/events/${ event.id }/${ event.image }` : "/cross.webp"
+    const eventImageURL = event?.image ? `${ PUBLIC_BASE_URL }/api/files/events/${ event.id }/${ event.image }` : "/cross.webp"
 
     $: error = ""
 
     $: imageUrl = ""
 
     $: fileToUpload = undefined
+
+    let editor = event?.details
+
+    let quill = null
+
+    export let toolbarOptions = [
+          [{ header: [1, 2, 3, false] }, "bold", "italic"],
+          [{ 'color': [] }, { 'background': [] }],
+          [ "underline", "blockquote", "link", "strike"],
+          [{ list: "ordered" }, { list: "bullet" }, { list: 'check' }],
+          [{ 'script': 'sub'}, { 'script': 'super' }],      // superscript/subscript
+          [{ 'indent': '-1'}, { 'indent': '+1' }],   
+          [{ align: [] }],
+          ["clean"]
+      ];
+
+    onMount(async () => {
+
+        console.log("EVENT DETAILS IS ", event?.details )
+        console.log("EDITOR DETAILS IS ", editor )
+
+          const { default: Quill } = await import("quill");
+      
+      quill = new Quill(editor, {
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: "snow",
+        placeholder: "Write the event details here..."
+      });
+    });
+
+
 
     function uploadFile(e){
 
@@ -64,11 +82,11 @@
 
             if(fileToUpload){
 
-                await pb.collection("events").update( event?.id, { name: event.name, description: event.description, details: event.details, date: event.date, image:fileToUpload })
+                await pb.collection("events").update( event?.id, { name: event.name, description: event.description, details: quill.getSemanticHTML(), date: event.date, image:fileToUpload })
 
             } else {
 
-                await pb.collection("events").update( event?.id, { name: event.name, description: event.description, details: event.details, date: event.date })
+                await pb.collection("events").update( event?.id, { name: event.name, description: event.description, details: quill.getSemanticHTML(), date: event.date })
 
             }
 
@@ -132,19 +150,12 @@
                 <label for="name" class="label place-self-center">
                     Details:
                 </label>
-            
-                <Editor
-                    licenseKey='gpl'
-                    scriptSrc='../../../../../src/lib/tinymce/tinymce.min.js'
-                    bind:value={ event.details }
-                    {conf}
-                />
+                <div class="editor-wrapper">
+                    <div bind:this={ editor }>
+                        <div>{@html event?.details }</div>
+                    </div>
+                </div>
             </fieldset>
-
-
-
-
-
         </div>
         <footer class="card-footer justify-around text-center gap-2">
         
@@ -166,4 +177,8 @@
         </footer>
     </form>
 </section>
+
+<style>
+    @import 'https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css';
+</style>
   

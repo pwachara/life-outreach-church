@@ -12,7 +12,7 @@
 	const { banner, events } = data;
 
 	onMount(() => {
-		const bannerURL = PUBLIC_BASE_URL + '/api/files/' + banner.collectionId + '/' + banner.id + '/' + banner.image;
+		const bannerURL = PUBLIC_BASE_URL + '/api/files/' + banner?.collectionId + '/' + banner?.id + '/' + banner?.image;
 
 		const bgElement = document.getElementById('dynamic-background');
 
@@ -394,19 +394,6 @@
 				<img class="h-auto max-w-full rounded-lg transform scale-x-[-1]" src="/pastor.webp" alt="leaders">
 				<figcaption class="mt-2 text-sm text-center font-bold text-gray-500 dark:text-gray-400">Pastor Hamaton Mwasi</figcaption>
 			</figure>
-			<!--
-		  <ul role="list" class="grid gap-x-8 gap-y-12 sm:grid-cols-1 sm:gap-y-16 ">
-			<li>
-			  <div class="flex items-center gap-x-6">
-				<img class="h-16 w-16 rounded-full" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
-				<div>
-				  <h3 class="text-base font-semibold leading-7 tracking-tight text-gray-900">Leslie Alexander</h3>
-				  <p class="text-sm font-semibold leading-6 text-indigo-600">Co-Founder / CEO</p>
-				</div>
-			  </div>
-			</li>
-		  </ul>
-			-->  
 		</div>
 	</div>
 	  
@@ -437,7 +424,7 @@
 			</div>
 		</article>
 
-		<div class="subsection">
+		<div class="subsection min-h-screen">
 			<div class="tab__container">
 				<input type="radio" name="slider" id="mission" checked />
 				<input type="radio" name="slider" id="core__values" />
@@ -450,135 +437,136 @@
 					<div class="slider"></div>
 					<ul class="content">
 						<li class="mission">
-							<div class="mission flex flex-row gap-3">
-								<div class="max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
-									<img
-										src="/praying-hands.webp"
-										alt=""
-										class="object-cover object-center w-full rounded-md h-72 bg-gray-500"
-									/>
-									<div class="mt-6 mb-2">
-										<h2 class="text-xl font-semibold tracking-widest uppercase">Loving God</h2>
+							<div style="height: 600px; overflow-y: scroll; ">
+								<div class="mission flex flex-col md:flex-row gap-3">
+									<div class="max-w-full sm:max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
+										<img
+											src="/praying-hands.webp"
+											alt="praying hands"
+											class="object-cover object-center w-full rounded-md h-72 bg-gray-500"
+										/>
+										<div class="mt-6 mb-2">
+											<h2 class="text-xl font-semibold tracking-widest uppercase">Loving God</h2>
+										</div>
+										<p class="text-gray-100">
+											Loving God enough to make disciples, teaching them to obey Christ, sending them
+											to serve him
+										</p>
 									</div>
-									<p class="text-gray-100">
-										Loving God enough to make disciples, teaching them to obey Christ, sending them
-										to serve him
-									</p>
-								</div>
-								<div class="max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
-									<img
-										src="/connecting-with-people.webp"
-										alt=""
-										class="object-cover object-center w-full rounded-md h-72 bg-gray-500"
-									/>
-									<div class="mt-6 mb-2">
-										<h2 class="text-xl font-semibold tracking-widest uppercase">Loving People</h2>
+									<div class="max-w-full sm:max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
+										<img
+											src="/connecting-with-people.webp"
+											alt="connecting with people"
+											class="object-cover object-center w-full rounded-md h-72 bg-gray-500"
+										/>
+										<div class="mt-6 mb-2">
+											<h2 class="text-xl font-semibold tracking-widest uppercase">Loving People</h2>
+										</div>
+										<p class="text-gray-100">
+											Loving People enough to serve them, challenging and providing to them an
+											opportunity to use their gifts
+										</p>
 									</div>
-									<p class="text-gray-100">
-										Loving People enough to serve them, challenging and providing to them an
-										opportunity to use their gifts
-									</p>
-								</div>
-								<div class="max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
-									<img
-										src="/silhouette.webp"
-										alt=""
-										class="object-cover object-center w-full rounded-md h-72 bg-gray-500"
-									/>
-									<div class="mt-6 mb-2">
-										<h2 class="text-xl font-semibold tracking-widest uppercase">Healing Lives</h2>
+									<div class="mmax-w-full sm:max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
+										<img
+											src="/silhouette.webp"
+											alt="silhouette of man standing with hands lifted and legs apart"
+											class="object-cover object-center w-full rounded-md h-72 bg-gray-500"
+										/>
+										<div class="mt-6 mb-2">
+											<h2 class="text-xl font-semibold tracking-widest uppercase">Healing Lives</h2>
+										</div>
+										<p class="text-gray-100"></p>
 									</div>
-									<p class="text-gray-100"></p>
 								</div>
 							</div>
 						</li>
 						<li class="core__values">
-							<div class="flex space-x-5 py-5 flex-col md:flex-row">
-								<div>
-									<div
-										class="flex justify-center items-center bg-blue-200 text-blue-500 font-bold text-5xl rounded-full w-20 h-20"
-									>
-										<span class="hidden md:flex">1</span>
+							<div style="height: 600px; overflow-y: scroll; ">
+								<div class="flex space-x-5 py-5">
+									<div>
+										<div
+											class="flex justify-center items-center bg-blue-200 text-blue-500 font-bold text-5xl rounded-full w-20 h-20"
+										>
+											<span>1</span>
+										</div>
+									</div>
+									<div>
+										<h4 class="text-lg font-semibold"><strong>Authentic God’s Word</strong></h4>
+										<div class="dark:text-gray-600">
+											In a generation where all goes, as a church we are specifically geared to
+											presenting uncompromised true gospel and through teaching and preaching of the
+											word (Exodus 19:7).
+										</div>
 									</div>
 								</div>
-								<div>
-									<h4 class="text-lg font-semibold"><strong>Authentic God’s Word</strong></h4>
-									<div class="dark:text-gray-600">
-										In a generation where all goes, as a church we are specifically geared to
-										presenting uncompromised true gospel and through teaching and preaching of the
-										word (Exodus 19:7).
+								<div class="flex space-x-5 py-5">
+									<div>
+										<div
+											class="flex justify-center items-center bg-red-200 text-red-500 font-bold text-5xl rounded-full w-20 h-20"
+										>
+											<span>2</span>
+										</div>
+									</div>
+									<div>
+										<h4 class="text-lg font-semibold"><strong>Discipleship</strong></h4>
+										<div class="dark:text-gray-600">
+											Making disciples is the core value in Life outreach church in fulfilling God’s
+											great commission; as a church we make this a priority by using the modern
+											methods, programs and resources that the Lord have provided to us. We will be
+											involve in this value in fulfilling the great commission (Mathew 28:19-20)
+										</div>
 									</div>
 								</div>
-							</div>
-							<div class="flex space-x-5 py-5">
-								<div>
-									<div
-										class="flex justify-center items-center bg-red-200 text-red-500 font-bold text-5xl rounded-full w-20 h-20"
-									>
-										<span>2</span>
+								<div class="flex space-x-5 py-5">
+									<div>
+										<div
+											class="flex justify-center items-center bg-green-200 text-green-500 font-bold text-5xl rounded-full w-20 h-20"
+										>
+											<span>3</span>
+										</div>
+									</div>
+									<div>
+										<h4 class="text-lg font-semibold"><strong>Relationships</strong></h4>
+										<div class="dark:text-gray-600">
+											Healthy Relationships cut across all sphere: marriage, family, community and
+											congregation. As a church we invest our resources to cultivate genuine
+											relationships beginning from the family unit to church.
+										</div>
 									</div>
 								</div>
-								<div>
-									<h4 class="text-lg font-semibold"><strong>Discipleship</strong></h4>
-									<div class="dark:text-gray-600">
-										Making disciples is the core value in Life outreach church in fulfilling God’s
-										great commission; as a church we make this a priority by using the modern
-										methods, programs and resources that the Lord have provided to us. We will be
-										involve in this value in fulfilling the great commission (Mathew 28:19-20)
+								<div class="flex space-x-5 py-5">
+									<div>
+										<div
+											class="flex justify-center items-center bg-amber-200 text-amber-500 font-bold text-5xl rounded-full w-20 h-20"
+										>
+											<span>4</span>
+										</div>
+									</div>
+									<div>
+										<h4 class="text-lg font-semibold"><strong>Prayer & Worship</strong></h4>
+										<div class="dark:text-gray-600">
+											We are geared in bringing Christians to worship the Lord and trust God to answer
+											their prayers, as a church we bring worship into reality through songs and
+											prayer.
+										</div>
 									</div>
 								</div>
-							</div>
-
-							<div class="flex space-x-5 py-5">
-								<div>
-									<div
-										class="flex justify-center items-center bg-green-200 text-green-500 font-bold text-5xl rounded-full w-20 h-20"
-									>
-										<span>3</span>
+								<div class="flex space-x-5 py-5">
+									<div>
+										<div
+											class="flex justify-center items-center bg-purple-200 text-purple-500 font-bold text-5xl rounded-full w-20 h-20"
+										>
+											<span>5</span>
+										</div>
 									</div>
-								</div>
-								<div>
-									<h4 class="text-lg font-semibold"><strong>Relationships</strong></h4>
-									<div class="dark:text-gray-600">
-										Healthy Relationships cut across all sphere: marriage, family, community and
-										congregation. As a church we invest our resources to cultivate genuine
-										relationships beginning from the family unit to church.
-									</div>
-								</div>
-							</div>
-
-							<div class="flex space-x-5 py-5">
-								<div>
-									<div
-										class="flex justify-center items-center bg-amber-200 text-amber-500 font-bold text-5xl rounded-full w-20 h-20"
-									>
-										<span>4</span>
-									</div>
-								</div>
-								<div>
-									<h4 class="text-lg font-semibold"><strong>Prayer & Worship</strong></h4>
-									<div class="dark:text-gray-600">
-										We are geared in bringing Christians to worship the Lord and trust God to answer
-										their prayers, as a church we bring worship into reality through songs and
-										prayer.
-									</div>
-								</div>
-							</div>
-
-							<div class="flex space-x-5 py-5">
-								<div>
-									<div
-										class="flex justify-center items-center bg-purple-200 text-purple-500 font-bold text-5xl rounded-full w-20 h-20"
-									>
-										<span>5</span>
-									</div>
-								</div>
-								<div>
-									<h4 class="text-lg font-semibold"><strong>Healing</strong></h4>
-									<div class="dark:text-gray-600">
-										We deliberately focus in the healing ministry, through prayer and developing
-										programs which will bring the holistic healing to a Christian and their
-										families.
+									<div>
+										<h4 class="text-lg font-semibold"><strong>Healing</strong></h4>
+										<div class="dark:text-gray-600">
+											We deliberately focus in the healing ministry, through prayer and developing
+											programs which will bring the holistic healing to a Christian and their
+											families.
+										</div>
 									</div>
 								</div>
 							</div>

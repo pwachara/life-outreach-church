@@ -1,30 +1,41 @@
 <script>
+    import { onMount } from "svelte"
     import { pb } from "$lib/pocketbase"
     import { goto } from "$app/navigation"
-    import Editor from '@tinymce/tinymce-svelte';
 
     $: name = ""
     $: description = ""
     $: date = ""
-    $: details = ""
+    $: editor = ""
     $: imageUrl = ""
     $: fileToUpload = null
 
     $: error = ""
+      
+      export let toolbarOptions = [
+          [{ header: [1, 2, 3, false] }, "bold", "italic"],
+          [{ 'color': [] }, { 'background': [] }],
+          [ "underline", "blockquote", "link", "strike"],
+          [{ list: "ordered" }, { list: "bullet" }, { list: 'check' }],
+          [{ 'script': 'sub'}, { 'script': 'super' }],      // superscript/subscript
+          [{ 'indent': '-1'}, { 'indent': '+1' }],   
+          [{ align: [] }],
+          ["clean"]
+      ];
 
-    let conf = {
-        height: 500,
-        menubar: true,
-        plugins: [
-            'advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
-            'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-            'insertdatetime', 'media', 'table', 'preview', 'help', 'wordcount'
-        ],
-        toolbar: 'undo redo | blocks | ' +
-            'bold italic forecolor | alignleft aligncenter ' +
-            'alignright alignjustify | bullist numlist outdent indent | ' +
-            'removeformat | help',
-    }
+      let quill = null
+      
+    onMount(async () => {
+          const { default: Quill } = await import("quill");
+      
+      quill = new Quill(editor, {
+        modules: {
+          toolbar: toolbarOptions
+        },
+        theme: "snow",
+        placeholder: "Write the event details here..."
+      });
+    });
 
     function uploadFile(e){
 
@@ -57,7 +68,7 @@
             "name": name,
             "description": description,
             "date": date,
-            "details": details,
+            "details": quill.getSemanticHTML(),
             "image": fileToUpload,
         }
 
@@ -77,9 +88,9 @@
 
 </script>
 
-<section class="card max-w-lg mx-auto border-2 shadow-lg p-10">
+<section class="card max-w-full mx-auto border-2 shadow-lg p-10">
     <header class="card-header text-center text-2xl font-bold">Add New Event</header>
-    <form class="max-w-lg mx-auto" action="" >
+    <form class="max-w-full mx-auto" action="" >
         <div class="p-4">
             <fieldset class="container mx-auto flex flex-row gap-2 mb-5">
                 <label for="name" class="label place-self-center">
@@ -123,13 +134,9 @@
                 <label for="name" class="label place-self-center">
                     Details:
                 </label>
-            
-                <Editor
-                    licenseKey='gpl'
-                    scriptSrc='../../../../../src/lib/tinymce/tinymce.min.js'
-                    bind:value={ details }
-                    {conf}
-                />
+                <div class="editor-wrapper">
+                    <div bind:this={editor} />
+                </div>
             </fieldset>
 
         </div>
@@ -153,3 +160,7 @@
         </footer>
     </form>
 </section>
+
+<style>
+    @import 'https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css';
+</style>
