@@ -71,9 +71,9 @@
     <button class="btn bg-green-600 text-white ml-6 hover:bg-green-600 hover:transform hover:scale-105">
         <a href="/dashboard/banners/create">+ New Banner</a>
     </button>
-    <div class="grid xl:grid-cols-3 gap-8 p-6">
+    <div class="grid xl:grid-cols-3 gap-8 p-8 xl:p-6">
         {#each banners as banner(banner.id) }
-            <div class="card card-compact bg-base-100 w-96 shadow-xl">
+            <div class="card card-compact bg-base-100 max-w-md xl:w-96 shadow-xl">
                 <figure>
                     <img
                     src={ `${ PUBLIC_BASE_URL }/api/files/banners/${ banner.id }/${ banner.image }` }

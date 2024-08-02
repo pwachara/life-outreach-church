@@ -44,6 +44,10 @@
 
 	function logout(){
 
+		let drawer = document.getElementById("my-drawer")
+
+		drawer?.click()
+
 		pb.authStore.clear()
 
 		userIsValid = ""
@@ -268,11 +272,29 @@
 		{:else}
 			<ul class="menu bg-base-200 text-base-content min-h-screen w-80 p-4 gap-2">
 				<!-- Sidebar content here -->
-				<li><a href="/dashboard" class:active={$page.url.pathname === '/dashboard' }>Dashboard</a></li>
-				<li><a href="/dashboard/banners" class:active={$page.url.pathname === '/dashboard/banners' }>Banners</a></li>
-				<li><a href="/dashboard/events" class:active={$page.url.pathname === '/dashboard/events' }>Events</a></li>
-				<li><a href="/dashboard/videos" class:active={$page.url.pathname === '/dashboard/videos' }>Videos</a></li>
-				<li><button on:click={logout} class="bg-[#740d0d] text-white max-w-fit">Logout</button></li>
+				<li>
+					<button on:click={closeSideBar}>
+						<a href="/dashboard" class:active={$page.url.pathname === '/dashboard' }>Dashboard</a>
+					</button>
+				</li>
+				<li>
+					<button on:click={closeSideBar}>
+						<a href="/dashboard/banners" class:active={$page.url.pathname === '/dashboard/banners' }>Banners</a>
+					</button>
+				</li>
+				<li>
+					<button on:click={closeSideBar}>
+						<a href="/dashboard/events" class:active={$page.url.pathname === '/dashboard/events' }>Events</a>
+					</button>
+				</li>
+				<li>
+					<button on:click={closeSideBar}>
+						<a href="/dashboard/videos" class:active={$page.url.pathname === '/dashboard/videos' }>Videos</a>
+					</button>
+				</li>
+				<li>
+					<button on:click={logout} class="bg-[#740d0d] text-white max-w-fit">Logout</button>
+				</li>
 		  	</ul>
 		{/if}
 

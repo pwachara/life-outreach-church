@@ -26,7 +26,7 @@
     })
 
 </script>
-<section class="flex flex-col justify-center">
+<section class="flex flex-col justify-center p-4">
     <h2 class="text-2xl mb-4 text-center">Welcome { user.name}</h2>
     <div class="max-w-2xl bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
 
