@@ -486,7 +486,7 @@
 								<div class="flex space-x-5 py-5">
 									<div>
 										<div
-											class="flex justify-center items-center bg-blue-200 text-blue-500 font-bold text-5xl rounded-full w-20 h-20"
+											class="flex justify-center items-center bg-blue-200 text-blue-500 font-bold text-2xl md:text-5xl rounded-full w-10 h-10 md:w-20 md:h-20"
 										>
 											<span>1</span>
 										</div>
@@ -503,7 +503,7 @@
 								<div class="flex space-x-5 py-5">
 									<div>
 										<div
-											class="flex justify-center items-center bg-red-200 text-red-500 font-bold text-5xl rounded-full w-20 h-20"
+											class="flex justify-center items-center bg-red-200 text-red-500 font-bold text-2xl md:text-5xl rounded-full w-10 h-10 md:w-20 md:h-20"
 										>
 											<span>2</span>
 										</div>
@@ -521,7 +521,7 @@
 								<div class="flex space-x-5 py-5">
 									<div>
 										<div
-											class="flex justify-center items-center bg-green-200 text-green-500 font-bold text-5xl rounded-full w-20 h-20"
+											class="flex justify-center items-center bg-green-200 text-green-500 font-bold text-2xl md:text-5xl rounded-full w-10 h-10 md:w-20 md:h-20"
 										>
 											<span>3</span>
 										</div>
@@ -538,7 +538,7 @@
 								<div class="flex space-x-5 py-5">
 									<div>
 										<div
-											class="flex justify-center items-center bg-amber-200 text-amber-500 font-bold text-5xl rounded-full w-20 h-20"
+											class="flex justify-center items-center bg-amber-200 text-amber-500 font-bold text-2xl md:text-5xl rounded-full w-10 h-10 md:w-20 md:h-20"
 										>
 											<span>4</span>
 										</div>
@@ -555,7 +555,7 @@
 								<div class="flex space-x-5 py-5">
 									<div>
 										<div
-											class="flex justify-center items-center bg-purple-200 text-purple-500 font-bold text-5xl rounded-full w-20 h-20"
+											class="flex justify-center items-center bg-purple-200 text-purple-500 font-bold text-2xl md:text-5xl rounded-full w-10 h-10 md:w-20 md:h-20"
 										>
 											<span>5</span>
 										</div>
