@@ -4,13 +4,13 @@
 	import { pb } from "$lib/pocketbase"
 	import { goto } from '$app/navigation';
 
-	export let data
+	//export let data
 
 	$:userIsValid = $page.data.userIsValid
 
 	$: checkBoxIsChecked = false
 
-	const { user } = data 
+	//const { user } = data 
 
 	let sidebarElement
 
@@ -27,11 +27,11 @@
 	}
 
 	function closeSideBar() {
+
+		let drawer = document.getElementById("my-drawer")
+
+		drawer?.click()
 		
-		//checkBoxIsChecked = false
-		//toggleCheckBox()
-		// @ts-ignore
-		sidebarElement.classList.remove('drawer-open');
 	}
 
 	function handleLogout(){
@@ -53,7 +53,7 @@
 	}
 </script>
 
-<div bind:this={sidebarElement} class="drawer">
+<div id="drawer">
 	<!-- Hamburger Menu controlled by checkbox below -->
 	<input id="my-drawer" type="checkbox" class="drawer-toggle" on:change={checkBoxClicked} />
 
@@ -185,47 +185,59 @@
 
 		<slot />
 	</div>
-	<div class="drawer-side mt-20">
-		<label for="my-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
+	<div id="drawer-side" class="drawer-side mt-20">
+		<label id="label-for-my-drawer" for="my-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
 		{#if !userIsValid }
 			<ul class="menu p-4 w-80 min-h-full bg-black/60 text-white gap-5 text-xl flex items-center">
 				<!-- <button class="btn btn-circle btn-md flex justify-self-end" on:click={ closeSideBar }>X</button> -->
 				<!-- Sidebar content here -->
 				<li>
-					<a
-						href="/#home"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#home'}>Home</a>
+					<button on:click={closeSideBar}>
+						<a
+							href="/#home"
+							class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+							class:active={$page.url.hash === '#home'}>Home</a>
+					</button>
 				</li>
 				<li>
-					<a
-						href="/#services"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#services'}>Services</a>
+					<button on:click={closeSideBar}>
+						<a
+							href="/#services"
+							class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+							class:active={$page.url.hash === '#services'}>Services</a>
+					</button>
 				</li>
 				<li>
-					<a
-						href="/#events"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#events'}>Events</a>
+					<button on:click={closeSideBar}>
+						<a
+							href="/#events"
+							class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+							class:active={$page.url.hash === '#events'}>Events</a>
+					</button>
 				</li>
 				<li>
-					<a
-						href="/#ministries"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#ministries'}>Ministries</a>
+					<button on:click={closeSideBar}>
+						<a
+							href="/#ministries"
+							class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+							class:active={$page.url.hash === '#ministries'}>Ministries</a>
+					</button>
 				</li>
 				<li>
-					<a
-						href="/#leadership"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#leadership'}>Leadership</a>
+					<button on:click={closeSideBar}>
+						<a
+							href="/#leadership"
+							class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+							class:active={$page.url.hash === '#leadership'}>Leadership</a>
+					</button>
 				</li>
 				<li>
-					<a
-						href="/#about-us"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.hash === '#about-us'}>About Us</a>
+					<button on:click={closeSideBar}>
+						<a
+							href="/#about-us"
+							class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+							class:active={$page.url.hash === '#about-us'}>About Us</a>
+					</button>
 				</li>
 				<li>
 					<button on:click={closeSideBar}>
@@ -237,17 +249,20 @@
 					</button>
 				</li>
 				<li>
-					<a
-						href="/videos"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.pathname === '/videos'}>Videos</a>
+					<button on:click={closeSideBar}>
+						<a
+							href="/videos"
+							class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+							class:active={$page.url.pathname === '/videos'}>Videos</a>
+					</button>
 				</li>
 				<li>
-					<a
-						href="/login"
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={$page.url.pathname === '/login'}
-						on:click={closeSideBar}>Login</a>
+					<button on:click={closeSideBar}>
+						<a
+							href="/login"
+							class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+							class:active={$page.url.pathname === '/login'}>Login</a>
+					</button>
 				</li>
 			</ul>
 		{:else}

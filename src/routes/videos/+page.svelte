@@ -10,8 +10,8 @@
     const { videos } = data
 
 </script>
-<section class="mx-auto p-6 min-h-screen bg-gray-200">
-    <h1 class="text-center text-3xl font-bold p-5">Media Center</h1>
+<section class="mx-auto p-6 min-h-screen bg-gray-200 max-w-3xl md:max-w-full">
+    <h1 class="text-center text-4xl font-bold p-5 md:text-5xl">Media Center</h1>
     <p class="text-center text-xl font-medium">For all our Youtube videos click 
         <span class="text-blue-500">
             <a href="https://www.youtube.com/@lifeoutreachchurch-athiriv9851/videos" target="_blank" rel="external noopener noreferrer">here</a>

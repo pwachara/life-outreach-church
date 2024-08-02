@@ -128,14 +128,14 @@
 	</div>
 </section>
 
-<section id="events" class="bg-gray-100 text-gray-800 min-h-screen py-20">
+<section id="events" class="bg-gray-100 text-gray-800 min-h-screen md:py-20">
 	<div class="container max-w-5xl px-4 py-12 mx-auto">
 		<div class="grid gap-4 mx-4 sm:grid-cols-12">
 			<div class="col-span-12 sm:col-span-3">
 				<div
 					class="text-center sm:text-left mb-6 before:block before:w-56 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-[#91202b]"
 				>
-					<h3 class="text-3xl font-bold sm:text-5xl">Events</h3>
+					<h3 class="text-4xl font-bold lg:text-5xl">Events</h3>
 					<span class="text-sm font-bold tracking-wider uppercase text-gray-400"
 						>Upcoming & Recent</span
 					>
@@ -167,8 +167,8 @@
 
 <section id="ministries" class="bg-gray-100 text-gray-800 min-h-screen py-20 scroll-smooth duration-1000">
 	<div class="container flex flex-col justify-center px-4 py-8 mx-auto md:p-8">
-		<h2 class="text-2xl text-black font-bold sm:text-5xl text-center">Ministries</h2>
-		<p class="mt-4 mb-8 text-gray-600 text-lg">
+		<h2 class="text-4xl text-black font-bold lg:text-5xl text-center">Ministries</h2>
+		<p class="mt-4 mb-8 text-gray-600 text-lg px-4">
 			At Life Outreach Church, we believe that every member of our congregation has unique gifts and
 			talents that can contribute to the growth and enrichment of our church community. We offer a
 			variety of ministries to meet the diverse needs and interests of our members and to provide
@@ -347,7 +347,7 @@
 </section>
 
 <section id="leadership" class="bg-gray-100 text-gray-800 min-h-screen py-20">
-	<div class="bg-white py-24 sm:py-32 min-h-screen">
+	<div class="bg-white py-24 sm:py-32 min-h-screen px-2">
 		<div class="mx-auto grid max-w-7xl gap-x-8 gap-y-20 px-6 lg:px-8 xl:grid-cols-2">
 			<div class="max-w-2xl">
 				<h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl">Meet our Leader</h2>
@@ -430,9 +430,9 @@
 				<input type="radio" name="slider" id="core__values" />
 				<input type="radio" name="slider" id="beliefs" />
 				<nav>
-					<label for="mission" class="mission">Our Mission</label>
-					<label for="core__values" class="core__values">Core Values</label>
-					<label for="beliefs" class="beliefs">Beliefs</label>
+					<label for="mission" class="mission text-xs md:text-base mt-2 md:mt-5">Our Mission</label>
+					<label for="core__values" class="core__values text-xs md:text-base mt-2 md:mt-5">Core Values</label>
+					<label for="beliefs" class="beliefs text-xs md:text-base mt-2 md:mt-5">Beliefs</label>
 
 					<div class="slider"></div>
 					<ul class="content">
@@ -819,7 +819,8 @@
 		height: 100%;
 		width: 33.3%;
 		text-align: center;
-		line-height: 50px;
+		line-height: 30px;
+		/* margin-top: 20px; */
 		cursor: pointer;
 		font-size: 17px;
 		font-weight: 600;
