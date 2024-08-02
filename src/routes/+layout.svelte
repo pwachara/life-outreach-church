@@ -177,7 +177,7 @@
 							</li>
 						{:else}
 							<li>
-								<button on:click={ handleLogout } type="submit" class="hover:border-[#740d0d] hover:bg-transparent bg-[#740d0d] text-white">Logout</button>
+								<button on:click={ handleLogout } type="submit" class=" bg-[#740d0d] text-white hover:scale-105 hover:border-[#740d0d] hover:bg-[#740d0d]">Logout</button>
 							</li>
 						{/if}
 					</ul>
@@ -293,7 +293,7 @@
 					</button>
 				</li>
 				<li>
-					<button on:click={logout} class="bg-[#740d0d] text-white max-w-fit">Logout</button>
+					<button on:click={logout} class="bg-[#740d0d] text-white max-w-fit hover:scale-105 hover:border-[#740d0d] hover:bg-[#740d0d] hover:w-full">Logout</button>
 				</li>
 		  	</ul>
 		{/if}
