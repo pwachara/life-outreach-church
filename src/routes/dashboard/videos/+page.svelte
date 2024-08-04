@@ -77,8 +77,12 @@
         {#each videos as video(video.id)}
             <div class="rounded-lg bg-gray-100 p-10 m-10">
                 <p class="text-xl font-semibold mb-5">{ video.title }</p>
-        
-                { @html video.embededLink }
+                <iframe 
+                    src={ video.embededLink.match(/src="([^"]*)"/)[1] } 
+                    frameborder="0" title={ video.title }
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
+                    >
+                </iframe>
                 <div class="flex justify-between items-center mt-5">
                     <p class="text-lg font-medium mt-5">{ dayjs(video.date).format("Do MMMM YYYY")}</p>
                     <button on:click={ () => showDeleteAlert(video.id) } class="btn bg-red-500 text-white hover:transform hover:scale-105 hover:bg-red-500 tooltip" data-tip="Remove Record">
