@@ -63,7 +63,7 @@
 
         <dialog id="dialog" class="border-2 shadow-lg rounded-lg p-6">
             <h3 class="text-2xl tracking-wider font-semibold">Delete Event</h3>
-            <hr class="my-5">
+            <hr class="my-5" />
             <p class="text-2xl my-5">Are you sure you want to delete this item?</p>
             <div class="flex justify-center gap-2">
                 <button on:click={ closeDialog } class="btn variant-filled-secondary">Cancel</button>

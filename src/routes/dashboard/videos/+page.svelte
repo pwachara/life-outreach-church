@@ -73,7 +73,7 @@
     <button class="btn bg-green-600 text-white ml-16 hover:bg-green-600 hover:transform hover:scale-105 max-w-md">
         <a href="/dashboard/videos/create">+ New Video</a>
     </button>
-    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 min-w-[720px]">
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 min-w-44">
         {#each videos as video(video.id)}
             <div class="rounded-lg bg-gray-100 p-10 m-10">
                 <p class="text-xl font-semibold mb-5">{ video.title }</p>

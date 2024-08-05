@@ -23,8 +23,6 @@
 			</button>
 		</div>
 
-    <!-- <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 min-w-[720px]"> -->
-
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
         {#each videos as video(video.id)}
             <div class="rounded-lg bg-gray-100 p-10 m-10">

@@ -10,10 +10,6 @@
 
 	$: checkBoxIsChecked = false
 
-	//const { user } = data 
-
-	let sidebarElement
-
 	function checkBoxClicked() {
 		toggleCheckBox();
 	}
@@ -152,14 +148,13 @@
 								<a
 									href="/videos"
 									class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-									class:active={$page.url.hash === '/videos'} data-sveltekit-reload>Videos</a>
+									class:active={$page.url.hash === '/videos'} >Videos</a>
 							</li>
 							<li>
 								<a
 									href="/login"
 									class="hover:border hover:border-[#740d0d] hover:bg-transparent"
 									class:active={$page.url.hash === '/login'}
-									data-sveltekit-reload
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"

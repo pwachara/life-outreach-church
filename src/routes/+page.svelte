@@ -9,7 +9,7 @@
 
 	export let data;
 
-	const { banner, events } = data;
+	const { banner, events, churchEvents } = data;
 
 	onMount(() => {
 		const bannerURL = PUBLIC_BASE_URL + '/api/files/' + banner?.collectionId + '/' + banner?.id + '/' + banner?.image;
@@ -155,7 +155,7 @@
 							>
 							<p class="mt-3">
 								{event.description} Click
-								<a href={`/events/${event.id}`} class="text-blue-500" data-sveltekit-reload>here</a> for more details.
+								<a href={`/events/${event.id}`} class="text-blue-500">here</a> for more details.
 							</p>
 						</div>
 					{/each}
