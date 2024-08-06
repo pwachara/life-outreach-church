@@ -12,8 +12,6 @@ export async function load(){
 
     const banners = await pb.collection("banners").getFullList({ sort: "-created"})
 
-    console.log("BANNERS LIST IS ", banners)
-
     return { banners }
     
 }
