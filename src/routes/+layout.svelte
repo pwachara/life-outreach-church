@@ -288,6 +288,11 @@
 					</button>
 				</li>
 				<li>
+					<button on:click={closeSideBar}>
+						<a href="/dashboard/change-password" class:active={$page.url.pathname === '/dashboard/change-password' }>Change Password</a>
+					</button>
+				</li>
+				<li>
 					<button on:click={logout} class="bg-[#740d0d] text-white max-w-fit hover:scale-105 hover:border-[#740d0d] hover:bg-[#740d0d] hover:w-full">Logout</button>
 				</li>
 		  	</ul>
