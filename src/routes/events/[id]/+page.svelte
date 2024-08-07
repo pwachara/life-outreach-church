@@ -37,7 +37,7 @@
 		</div>
 		<div class="flex justify-end">
 			<button class="btn bg-[#91202b] text-gray-100 hover:bg-[#91202b] hover:scale-110">
-				<a href="/#events">Back</a>
+				<a href="/#events" aria-label="back">Back</a>
 			</button>
 		</div>
 	</article>

@@ -25,23 +25,14 @@
 <svelte:head>
 	<title>Life Outreach Church, Athi River Nairobi</title>
 	<meta name="description" content="Name: Life Outreach Church">
-	<meta name="description" 
-		content="About Us: Life Outreach Church is a Christian church in the Evangelical Pentecostal tradition, located in Athi River on Mombasa Road opposite Green Park estate, Nairobi">
-	
+	<meta name="description" content="About Us: Life Outreach Church is a Christian church in the Evangelical Pentecostal tradition, located in Athi River on Mombasa Road opposite Green Park estate, Nairobi">
 	<meta name="description" content="Mission: Loving God, Loving People, Healing Lives">
-
 	<meta name="description" content="Core Values: Authentic God’s Word, Discipleship, Relationships, Prayer & Worship, Healing">
-
 	<meta name="description" content="Lunch Hour Fellowship: Weekdays 12.00 p.m. - 1.30 p.m.">
-
 	<meta name="description" content="Main Service: Sundays 10.30 a.m. - 12.30 p.m.">
-
 	<meta name="description" content="Children's Service: Sundays 10.30 a.m. - 12.30 p.m.">
-
 	<meta name="description" content="Leadership: Pastor Hamaton Mwasi">
-
 	<meta name="description" content="Ministries: Pulpit Groups, Christ's Daughters, Wise Men, Children Church, Krew for Christ">
-
 </svelte:head>
 
 <section id="home">
@@ -83,7 +74,7 @@
 			<div class="space-y-2">
 				<img
 					src="/nrsv-bible.webp"
-					alt="congregation"
+					alt="bible"
 					class="object-cover rounded-md w-full h-60 sm:h-96"
 				/>
 				<div class="flex items-center text-lg">
@@ -106,7 +97,7 @@
 			<div class="space-y-2">
 				<img
 					src="/ph.webp"
-					alt="congregation"
+					alt="pastor preaching"
 					class="object-cover rounded-md w-full h-60 sm:h-96"
 				/>
 				<div class="flex items-center text-lg">
@@ -128,7 +119,7 @@
 			<div class="space-y-2">
 				<img
 					src="/girl-friends.webp"
-					alt="congregation"
+					alt="girls strolling in garden"
 					class="object-cover rounded-md w-full h-60 sm:h-96"
 				/>
 				<div class="flex items-center text-lg">
@@ -150,7 +141,7 @@
 	</div>
 </section>
 
-<section id="events" class="bg-gray-100 text-gray-800 min-h-screen md:py-20">
+<section id="events" class="bg-white text-gray-800 min-h-screen md:py-20">
 	<div class="container max-w-5xl px-4 py-12 mx-auto">
 		<div class="grid gap-4 mx-4 sm:grid-cols-12">
 			<div class="col-span-12 sm:col-span-3">
@@ -177,7 +168,7 @@
 							>
 							<p class="mt-3">
 								{event.description} Click
-								<a href={`/events/${event.id}`} class="text-blue-500">here</a> for more details.
+								<a href={`/events/${event.id}`} class="text-blue-500" aria-label="more details">here</a> for more details.
 							</p>
 						</div>
 					{/each}

@@ -155,6 +155,7 @@
 									href="/login"
 									class="hover:border hover:border-[#740d0d] hover:bg-transparent"
 									class:active={$page.url.hash === '/login'}
+									aria-label="login"
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
