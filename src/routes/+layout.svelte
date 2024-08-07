@@ -95,7 +95,8 @@
 			<nav class="flex justify-center md:justify-between w-full px-3 fixed bg-white z-10">
 				<div class=" h-16 w-16 py-2">
 					<a href="/#home" class="hover:cursor-pointer">
-						<img src="/logo.png" alt="Life Outreach Church" loading="lazy" />
+						<!-- <img src="/logo.png" alt="Life Outreach Church" loading="lazy" /> -->
+						<img src="/logo.webp" alt="Life Outreach Church" loading="lazy" />
 					</a>
 				</div>
 				<div class="flex-none hidden md:block">
