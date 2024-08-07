@@ -95,7 +95,6 @@
 			<nav class="flex justify-center md:justify-between w-full px-3 fixed bg-white z-10">
 				<div class=" h-16 w-16 py-2">
 					<a href="/#home" class="hover:cursor-pointer">
-						<!-- <img src="/logo.png" alt="Life Outreach Church" loading="lazy" /> -->
 						<img src="/logo.webp" alt="Life Outreach Church" loading="lazy" />
 					</a>
 				</div>
@@ -154,9 +153,10 @@
 							<li>
 								<a
 									href="/login"
-									class="hover:border hover:border-[#740d0d] hover:bg-transparent"
+									class="hover:border hover:border-[#740d0d] hover:bg-transparent tooltip tooltip-bottom"
 									class:active={$page.url.hash === '/login'}
 									aria-label="login"
+									data-tip="Login"
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
@@ -186,7 +186,7 @@
 
 		<slot />
 	</div>
-	<div id="drawer-side" class="drawer-side mt-20">
+	<div id="drawer-side" class="drawer-side mt-20 z-10">
 		<label id="label-for-my-drawer" for="my-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
 		{#if !userIsValid }
 			<ul class="menu p-4 w-80 min-h-full bg-black/60 text-white gap-5 text-xl flex items-center">
