@@ -28,7 +28,7 @@
 	<meta name="description" content="About Us: Life Outreach Church is a Christian church in the Evangelical Pentecostal tradition, located in Athi River on Mombasa Road opposite Green Park estate, Nairobi">
 	<meta name="description" content="Mission: Loving God, Loving People, Healing Lives">
 	<meta name="description" content="Core Values: Authentic God’s Word, Discipleship, Relationships, Prayer & Worship, Healing">
-	<meta name="description" content="Lunch Hour Fellowship: Weekdays 12.00 p.m. - 1.30 p.m.">
+	<meta name="description" content="OMBI Prayer Service: Fridays 6.00 p.m. - 8.00 p.m.">
 	<meta name="description" content="Main Service: Sundays 10.30 a.m. - 12.30 p.m.">
 	<meta name="description" content="Children's Service: Sundays 10.30 a.m. - 12.30 p.m.">
 	<meta name="description" content="Leadership: Pastor Hamaton Mwasi">
@@ -78,18 +78,37 @@
 					class="object-cover rounded-md w-full h-60 sm:h-96"
 				/>
 				<div class="flex items-center text-lg">
-					<span>Lunch Hour Fellowship</span>
+					<span>Wednesday Bible Focus</span>
 				</div>
 			</div>
 			<div class="space-y-2">
 				<div class="block">
-					<h3 class="text-xl font-semibold text-gray-800">Weekdays: 12.00 p.m. - 1.30 p.m.</h3>
+					<h3 class="text-xl font-semibold text-gray-800">Wednesdays: 6.00 p.m. - 8.00 p.m.</h3>
 				</div>
 				<p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
-					Join us every weekday for a midday break of fellowship and prayer. Every lunch hour we
-					gather together to share testimonies, uplift one another, and seek the face of God through
-					the power of prayer. Come, join us for an enriching experience as we journey together in
-					faith.
+					Join us every wednesday for an enriching time of studying the word of God together.
+					This weekly gathering is designed to help you grow in your understanding of Scripture and apply biblical truths to your daily life.
+				</p>
+			</div>
+		</div>
+		<div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
+			<div class="space-y-2">
+				<img
+					src="/ombi.webp"
+					alt="ombi"
+					class="object-cover rounded-md w-full h-60 sm:h-96"
+				/>
+				<div class="flex items-center text-lg">
+					<span>Friday Prayer Service</span>
+				</div>
+			</div>
+			<div class="space-y-2">
+				<div class="block">
+					<h3 class="text-xl font-semibold text-gray-800">Fridays: 6.00 p.m. - 8.00 p.m.</h3>
+				</div>
+				<p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
+					This is a special time dedicated to seeking God’s presence, strengthening our faith, and coming together in prayer as a community.
+					Whether you're in need of spiritual support, want to pray for others, or simply desire to draw closer to God, our Friday Prayer Service offers a peaceful and encouraging environment for everyone.
 				</p>
 			</div>
 		</div>
@@ -708,7 +727,15 @@
 							d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
 						></path>
 					</svg>
-					<span>0725 650253</span>
+					<span>0796 335047</span>
+				</p>
+				<p class="flex items-center">
+					<svg xmlns="http://www.w3.org/2000/svg" 
+						viewBox="0 0 20 20"
+						fill="white"
+						class="w-5 h-5 mr-2 sm:mr-6"
+						><path clip-rule="evenodd" d="m18.403 5.633c-1.695-1.697-3.949-2.632-6.35-2.633-4.948 0-8.976 4.027-8.978 8.977 0 1.582.413 3.126 1.198 4.488l-1.273 4.651 4.759-1.249c1.312.715 2.788 1.092 4.29 1.093h.004c4.947 0 8.975-4.027 8.977-8.977 0-2.398-.932-4.653-2.627-6.35m-6.35 13.812h-.003c-1.339-.001-2.652-.36-3.798-1.041l-.272-.162-2.824.741.753-2.753-.177-.282c-.747-1.188-1.141-2.561-1.141-3.971.002-4.114 3.349-7.461 7.465-7.461 1.993.001 3.866.778 5.275 2.188 1.408 1.411 2.184 3.285 2.183 5.279-.002 4.114-3.349 7.462-7.461 7.462m4.093-5.589c-.225-.113-1.327-.655-1.533-.73-.205-.075-.354-.112-.504.112s-.58.729-.711.879-.262.168-.486.056-.947-.349-1.804-1.113c-.667-.595-1.117-1.329-1.248-1.554s-.014-.346.099-.458c.101-.1.224-.262.336-.393s.149-.224.224-.374.038-.281-.019-.393c-.056-.113-.505-1.217-.692-1.666-.181-.435-.366-.377-.504-.383-.13-.006-.28-.008-.429-.008-.15 0-.393.056-.599.28-.206.225-.785.767-.785 1.871s.804 2.171.916 2.321 1.582 2.415 3.832 3.387c.536.231.954.369 1.279.473.537.171 1.026.146 1.413.089.431-.064 1.327-.542 1.514-1.066s.187-.973.131-1.067-.207-.151-.43-.263" fill-rule="evenodd"/></svg>
+					<span>0796 335047</span>
 				</p>
 				<p class="flex items-center">
 					<svg
@@ -766,6 +793,23 @@
 			referrerpolicy="no-referrer-when-downgrade"
 			title="map"
 		></iframe>
+	</div>
+	<div class="flex justify-center gap-2">
+		<div class="flex justify-center">
+			<a target="_blank" href="https://www.facebook.com/locathiriver/">
+				<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48" width="48px" height="48px">
+					<circle style="fill:#039BE5;" cx="24" cy="24" r="19"/>
+						<g>
+							<path style="fill:#FFFFFF;" d="M26.572,29.036h4.917l0.772-4.995h-5.69v-2.73c0-2.075,0.678-3.915,2.619-3.915h3.119v-4.359c-0.548-0.074-1.707-0.236-3.897-0.236c-4.573,0-7.254,2.415-7.254,7.917v3.323h-4.701v4.995h4.701v13.729C22.089,42.905,23.032,43,24,43c0.875,0,1.729-0.08,2.572-0.194V29.036z"/>
+						</g>
+				</svg>
+			</a>
+		</div>
+		<div class="flex justify-center">
+			<a target="_blank" href="https://api.whatsapp.com/send/?phone=254796335047&text&type=phone_number&app_absent=0">
+				<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48" width="48px" height="48px"><path style="fill:#FFFFFF;" d="M4.868,43.303l2.694-9.835C5.9,30.59,5.026,27.324,5.027,23.979C5.032,13.514,13.548,5,24.014,5c5.079,0.002,9.845,1.979,13.43,5.566c3.584,3.588,5.558,8.356,5.556,13.428c-0.004,10.465-8.522,18.98-18.986,18.98c-0.001,0,0,0,0,0h-0.008c-3.177-0.001-6.3-0.798-9.073-2.311L4.868,43.303z"/><g><path style="fill:#FFFFFF;" d="M4.868,43.803c-0.132,0-0.26-0.052-0.355-0.148c-0.125-0.127-0.174-0.312-0.127-0.483l2.639-9.636c-1.636-2.906-2.499-6.206-2.497-9.556C4.532,13.238,13.273,4.5,24.014,4.5c5.21,0.002,10.105,2.031,13.784,5.713c3.679,3.683,5.704,8.577,5.702,13.781c-0.004,10.741-8.746,19.48-19.486,19.48c-3.189-0.001-6.344-0.788-9.144-2.277l-9.875,2.589C4.953,43.798,4.911,43.803,4.868,43.803z"/><path style="fill:#CFD8DC;" d="M24.014,5c5.079,0.002,9.845,1.979,13.43,5.566c3.584,3.588,5.558,8.356,5.556,13.428c-0.004,10.465-8.522,18.98-18.986,18.98h-0.008c-3.177-0.001-6.3-0.798-9.073-2.311L4.868,43.303l2.694-9.835C5.9,30.59,5.026,27.324,5.027,23.979C5.032,13.514,13.548,5,24.014,5 M24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974 M24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974 M24.014,4C24.014,4,24.014,4,24.014,4C12.998,4,4.032,12.962,4.027,23.979c-0.001,3.367,0.849,6.685,2.461,9.622l-2.585,9.439c-0.094,0.345,0.002,0.713,0.254,0.967c0.19,0.192,0.447,0.297,0.711,0.297c0.085,0,0.17-0.011,0.254-0.033l9.687-2.54c2.828,1.468,5.998,2.243,9.197,2.244c11.024,0,19.99-8.963,19.995-19.98c0.002-5.339-2.075-10.359-5.848-14.135C34.378,6.083,29.357,4.002,24.014,4L24.014,4z"/></g><path style="fill:#40C351;" d="M35.176,12.832c-2.98-2.982-6.941-4.625-11.157-4.626c-8.704,0-15.783,7.076-15.787,15.774c-0.001,2.981,0.833,5.883,2.413,8.396l0.376,0.597l-1.595,5.821l5.973-1.566l0.577,0.342c2.422,1.438,5.2,2.198,8.032,2.199h0.006c8.698,0,15.777-7.077,15.78-15.776C39.795,19.778,38.156,15.814,35.176,12.832z"/><path style="fill-rule:evenodd;clip-rule:evenodd;fill:#FFFFFF;" d="M19.268,16.045c-0.355-0.79-0.729-0.806-1.068-0.82c-0.277-0.012-0.593-0.011-0.909-0.011c-0.316,0-0.83,0.119-1.265,0.594c-0.435,0.475-1.661,1.622-1.661,3.956c0,2.334,1.7,4.59,1.937,4.906c0.237,0.316,3.282,5.259,8.104,7.161c4.007,1.58,4.823,1.266,5.693,1.187c0.87-0.079,2.807-1.147,3.202-2.255c0.395-1.108,0.395-2.057,0.277-2.255c-0.119-0.198-0.435-0.316-0.909-0.554s-2.807-1.385-3.242-1.543c-0.435-0.158-0.751-0.237-1.068,0.238c-0.316,0.474-1.225,1.543-1.502,1.859c-0.277,0.317-0.554,0.357-1.028,0.119c-0.474-0.238-2.002-0.738-3.815-2.354c-1.41-1.257-2.362-2.81-2.639-3.285c-0.277-0.474-0.03-0.731,0.208-0.968c0.213-0.213,0.474-0.554,0.712-0.831c0.237-0.277,0.316-0.475,0.474-0.791c0.158-0.317,0.079-0.594-0.04-0.831C20.612,19.329,19.69,16.983,19.268,16.045z"/></svg>
+			</a>
+		</div>
 	</div>
 </section>
 
