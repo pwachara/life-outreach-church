@@ -49,7 +49,7 @@
                 banners?.forEach(async(banner) => {
 
                     try {
-                        await pb.collection("banners").update(banner.id, { active: false })
+                        await pb.collection("banners").update(banner.id, { active: false },  { $autoCancel: false })
 
                     } catch (err) {
 
@@ -108,7 +108,7 @@
                 <label for="days" class="label min-w-fit place-self-center">
                     Banner link: <span>{ fileToUpload? fileToUpload.name : bannerToEdit.image }</span>
                 </label>
-                <input id="image-file" on:change={uploadFile} class="file-input file-input-bordered file-input-sm w-full max-w-xs" type="file" required />
+                <input id="image-file" on:change={uploadFile} class="file-input file-input-bordered file-input-sm w-full max-w-xs" type="file" />
             </fieldset>
             <fieldset class="form-control w-32 mb-5">
                     <label class="label cursor-pointer">

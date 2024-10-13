@@ -15,7 +15,7 @@ RUN unzip /tmp/pb.zip -d /pb/
 COPY ./pb_migrations /pb/pb_migrations
 
 # uncomment to copy the local pb_hooks dir into the container
-COPY ./pb_hooks /pb/pb_hooks
+#COPY ./pb_hooks /pb/pb_hooks
 
 # uncomment to copy the local pb_data dir into the container
 COPY ./pb_data /pb/pb_data
