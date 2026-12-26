@@ -1,12 +1,12 @@
 import { goto } from "$app/navigation"
-import { pb } from "$lib/pocketbase"
+import { pb } from "#lib/pocketbase.js"
 
 export async function load(){
 
     const userIsValid = pb.authStore.isValid
 
     if(!userIsValid){
-        return goto("/login", { invalidateAll: true })
+        return goto("/login", { refreshAll: true })
     }
 
     return undefined

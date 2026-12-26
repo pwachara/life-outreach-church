@@ -1,54 +1,90 @@
 <script>
 	import { goto } from "$app/navigation";
-    import { pb } from "$lib/pocketbase"
+    import { pb } from "#lib/pocketbase.js"
+    import { compressImage, bannerPresets } from "#lib/imageCompression.ts"
 
     $: name = ""
     $: active = false
 
     $:error = ""
 
-    $: fileToUpload = null
+    $: landscapeFile = null
+    $: portraitFile = null
 
-    $: imageUrl = ""
-
+    $: landscapeImageUrl = ""
+    $: portraitImageUrl = ""
+    $: landscapeCompressing = false
+    $: portraitCompressing = false
 
     export let data
 
     let { activeBanner } = data
 
-    function uploadFile(e){
-
+    /** @param {Event} e */
+    async function uploadLandscapeFile(e){
+        // @ts-ignore
         const file = e.target.files[0]
+        if(!file) return
 
-        fileToUpload = file
+        landscapeCompressing = true
+
+        // @ts-ignore
+        const compressed = await compressImage(file, bannerPresets.landscape)
+
+        landscapeFile = compressed
 
         const reader = new FileReader()
 
-        reader.onload = (e) => {
-
-            imageUrl = e?.target?.result
-
+        reader.onload = (evt) => {
+            // @ts-ignore
+            landscapeImageUrl = evt?.target?.result ?? ""
+            landscapeCompressing = false
         }
-
-        // You can now use imageUrl as the src attribute for an img element
 
         reader.readAsDataURL(file)
 
-        if(fileToUpload){
-
+        if(landscapeFile){
             return error = ""
+        }
+    }
 
+    /** @param {Event} e */
+    async function uploadPortraitFile(e){
+        // @ts-ignore
+        const file = e.target.files[0]
+        if(!file) return
+
+        portraitCompressing = true
+
+        // @ts-ignore
+        const compressed = await compressImage(file, bannerPresets.portrait)
+
+        portraitFile = compressed
+
+        const reader = new FileReader()
+
+        reader.onload = (evt) => {
+            // @ts-ignore
+            portraitImageUrl = evt?.target?.result ?? ""
+            portraitCompressing = false
+        }
+
+        reader.readAsDataURL(file)
+
+        if(portraitFile){
+            return error = ""
         }
     }
 
     async function addBanner(){
 
-        const newBanner = {
-            "name": name,
-            // @ts-ignore
-            "image": fileToUpload,
-            "active": active
-        }
+        const formData = new FormData()
+        formData.append("name", name)
+        // @ts-ignore
+        formData.append("image", landscapeFile)
+        // @ts-ignore
+        formData.append("imagePortrait", portraitFile)
+        formData.append("active", active ? "true" : "false")
 
         if(active){
 
@@ -67,9 +103,9 @@
         }
 
         try {  
-                await pb.collection("banners").create(newBanner)
+                await pb.collection("banners").create(formData)
 
-                return goto("/dashboard/banners", { invalidateAll: true })
+                return goto("/dashboard/banners", { refreshAll: true })
 
         } catch (err) {
             
@@ -93,23 +129,55 @@
                 </label>
                 <input type="text" bind:value={ name } class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Name of Banner" required />    
             </fieldset>
-            <fieldset class="container mx-auto flex flex-col  gap-2 mb-5">
-                <label for="bannerImage" class="label min-w-fit place-self-center">
-                    Banner Image:
+
+            <!-- Landscape Image -->
+            <fieldset class="container mx-auto flex flex-col gap-2 mb-5">
+                <label class="label min-w-fit place-self-center font-semibold">
+                    Landscape Image (Large Screens):
                 </label>
-                {#if fileToUpload }
-                    <picture class="size-36 mx-auto">
-                        <img id="bannerImage" src={ imageUrl } alt="Banner" loading="lazy"/>
-                    </picture>
+                {#if landscapeCompressing}
+                    <div class="flex items-center gap-2 text-sm text-blue-600 place-self-center">
+                        <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        Compressing...
+                    </div>
+                {:else if landscapeFile }
+                    <div class="mx-auto size-36 flex items-center justify-center overflow-hidden rounded-lg">
+                        <img src={ landscapeImageUrl } alt="Landscape Banner Preview" loading="lazy" class="max-h-full max-w-full object-contain"/>
+                    </div>
                 {/if}
-            </fieldset>
-            <fieldset class="container mx-auto flex flex-row  gap-2 mb-5">
-                <label for="days" class="label min-w-fit place-self-center">
-                    Banner link:
+                <label for="landscape-file" class="label text-xs text-gray-500 place-self-center">
+                    Recommended: 1920x800px — will be compressed to WebP ~2MB max
                 </label>
-                 
-                <input id="image-file" on:change={uploadFile} class="file-input file-input-bordered file-input-sm w-full max-w-xs" type="file" required />
+                <input id="landscape-file" on:change={uploadLandscapeFile} class="file-input file-input-bordered file-input-sm w-full max-w-xs" type="file" required />
             </fieldset>
+
+            <!-- Portrait Image -->
+            <fieldset class="container mx-auto flex flex-col gap-2 mb-5">
+                <label class="label min-w-fit place-self-center font-semibold">
+                    Portrait Image (Mobile Screens):
+                </label>
+                {#if portraitCompressing}
+                    <div class="flex items-center gap-2 text-sm text-blue-600 place-self-center">
+                        <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        Compressing...
+                    </div>
+                {:else if portraitFile }
+                    <div class="mx-auto size-36 flex items-center justify-center overflow-hidden rounded-lg">
+                        <img src={ portraitImageUrl } alt="Portrait Banner Preview" loading="lazy" class="max-h-full max-w-full object-contain"/>
+                    </div>
+                {/if}
+                <label for="portrait-file" class="label text-xs text-gray-500 place-self-center">
+                    Recommended: 800x1200px tall — will be compressed to WebP ~1MB max (optional)
+                </label>
+                <input id="portrait-file" on:change={uploadPortraitFile} class="file-input file-input-bordered file-input-sm w-full max-w-xs" type="file" />
+            </fieldset>
+
             <fieldset class="form-control w-32 mb-5">
                     <label class="label cursor-pointer">
                       <span>Active</span>

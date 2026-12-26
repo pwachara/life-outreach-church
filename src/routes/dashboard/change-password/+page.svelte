@@ -1,17 +1,15 @@
-<script>
+<script lang="ts">
 	import { goto } from "$app/navigation";
-    import { pb } from "$lib/pocketbase"
+    import { pb } from "#lib/pocketbase.js"
 
-    export let data
+    let { data } = $props()
 
-    let { user } = data
+    let email = $derived(data.user.email)
+    let oldPassword = $state("")
+    let newPassword = $state("")
+    let passwordConfirm = $state("")
 
-    const email = user.email
-    let oldPassword = ""
-    let newPassword = ""
-    let passwordConfirm = ""
-
-    $: error = ""
+    let error = $state("")
 
     async function handleChangePassword(){
 
@@ -29,7 +27,7 @@
 
             pb.authStore.clear()
 
-            return goto("/login", { invalidateAll: true})
+            return goto("/login", { refreshAll: true})
 
         } catch (err) {
 
@@ -41,7 +39,7 @@
 </script>
 
 <section class="min-h-screen p-6 bg-gray-100 flex items-center justify-center">
-    <div class="max-w-screen-lg  justify-center items-center">
+    <div class="max-w-5xl  justify-center items-center">
         <div class="bg-white rounded shadow-lg p-4 md:p-8 mb-2">
           <div class="grid gap-y-2 text-sm grid-cols-1 lg:grid-cols-3 justify-center items-center">
 
@@ -66,14 +64,14 @@
                             <input type="password" name="newPassword" id="newPassword" class="h-10 border mt-1 rounded px-4 w-full bg-gray-50" bind:value={newPassword} placeholder="**********" required />
                         </div>
                         <div class="md:col-span-5">
-                            <label for="email">Confirm New Password</label>
+                            <label for="passwordConfirm">Confirm New Password</label>
                             <input type="password" name="passwordConfirm" id="passwordConfirm" class="h-10 border mt-1 rounded px-4 w-full bg-gray-50" bind:value={ passwordConfirm } placeholder="**********" required />
                         </div>
                         {#if error}
                             <p class="md:col-span-5 text-lg text-red-500 font-semibold">{ error }</p>
                         {/if}
                         <div class="w-full md:w-11">
-                            <button on:click={ handleChangePassword } class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Submit</button>
+                            <button onclick={ handleChangePassword } class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Submit</button>
                         </div>
                     </div>
             </div>

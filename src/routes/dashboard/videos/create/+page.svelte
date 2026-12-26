@@ -1,5 +1,5 @@
 <script>
-    import { pb } from "$lib/pocketbase"
+    import { pb } from "#lib/pocketbase.js"
     import { goto } from "$app/navigation"
 
     $: title = ""
@@ -18,7 +18,7 @@
         try {  
                 await pb.collection("videos").create(newVideo)
 
-                return goto("/dashboard/videos", { invalidateAll: true })
+                return goto("/dashboard/videos", { refreshAll: true })
 
         } catch (err) {
             

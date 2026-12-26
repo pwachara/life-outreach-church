@@ -1,3 +1,392 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* ── Theme ── */
+@theme {
+	--color-primary: #740d0d;
+	--color-primary-light: #91202b;
+	--color-primary-dark: #5a0a0a;
+	--color-accent: #2563eb;
+	--color-accent-hover: #1d4ed8;
+	--color-surface: #ffffff;
+	--color-surface-alt: #f3f4f6;
+	--color-surface-dark: #1f2937;
+	--color-border: #e5e7eb;
+	--color-text-base: #374151;
+	--color-text-muted: #6b7280;
+}
+
+/* ── Base ── */
+*,
+html {
+	scroll-behavior: smooth;
+}
+
+/* ── Button (replaces DaisyUI btn) ── */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0.5rem;
+	padding: 0.5rem 1rem;
+	font-weight: 500;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	border: 1px solid transparent;
+	white-space: nowrap;
+	gap: 0.5rem;
+	user-select: none;
+}
+.btn:hover {
+	transform: scale(1.05);
+}
+
+/* ── Card (replaces DaisyUI card) ── */
+.card {
+	background: var(--color-surface);
+	border-radius: 1rem;
+	box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	overflow: hidden;
+}
+.card-compact {
+	padding: 0;
+}
+.card-body {
+	padding: 1.5rem;
+}
+.card-title {
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.75rem;
+}
+.card-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+.card-footer {
+	display: flex;
+	justify-content: space-around;
+	padding: 1rem;
+	gap: 0.5rem;
+}
+
+/* ── Drawer (replaces DaisyUI drawer) ── */
+.drawer {
+	display: grid;
+	grid-template-columns: 0fr 1fr;
+	width: 100%;
+	min-height: 100dvh;
+}
+.drawer-toggle {
+	appearance: none;
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: fixed;
+}
+.drawer-content {
+	grid-column: 1 / -1;
+	grid-row: 1;
+	min-width: 0;
+
+}
+.drawer-side {
+	grid-column: 1 / -1;
+	grid-row: 1;
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 100dvh;
+	z-index: 40;
+	transform: translateX(-100%);
+	transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: none;
+}
+/* When drawer is open on mobile */
+.drawer-toggle:checked ~ .drawer-side {
+	transform: translateX(0);
+	box-shadow: 4px 0 24px rgb(0 0 0 / 0.15);
+}
+.drawer-toggle:checked ~ .drawer-side .drawer-overlay {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.drawer-overlay {
+	position: fixed;
+	inset: 0;
+	background-color: rgb(0 0 0 / 0.5);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* ── Menu (replaces DaisyUI menu) ── */
+.menu {
+	display: flex;
+	flex-direction: column;
+	list-style: none;
+	padding: 0.5rem;
+	gap: 0.25rem;
+}
+.menu > li > a,
+.menu > li > button {
+	display: flex;
+	align-items: center;
+	padding: 0.5rem 1rem;
+	border-radius: 0.5rem;
+	transition: background-color 0.2s;
+	text-decoration: none;
+	color: inherit;
+	width: 100%;
+	text-align: left;
+	font-size: 0.875rem;
+}
+.menu-horizontal {
+	flex-direction: row;
+}
+.menu > li > a.active,
+.menu > li > button.active,
+.menu > li > a:active,
+.menu > li > button:active {
+	background-color: var(--color-primary);
+	color: white;
+}
+
+/* ── Form Controls ── */
+.form-control {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+.label {
+	display: flex;
+	align-items: center;
+	padding: 0.5rem 0;
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--color-text-base);
+}
+.label-text {
+	font-size: 0.875rem;
+	color: var(--color-text-muted);
+}
+
+/* ── File Input (replaces DaisyUI file-input) ── */
+.file-input {
+	display: block;
+	width: 100%;
+	font-size: 0.875rem;
+	color: var(--color-text-base);
+	border: 1px solid var(--color-border);
+	border-radius: 0.5rem;
+	padding: 0.5rem;
+	background: var(--color-surface);
+	cursor: pointer;
+}
+.file-input::file-selector-button {
+	border: none;
+	background: var(--color-primary);
+	color: white;
+	padding: 0.375rem 0.75rem;
+	border-radius: 0.375rem;
+	margin-right: 0.75rem;
+	cursor: pointer;
+	font-size: 0.75rem;
+	transition: background-color 0.2s;
+}
+.file-input::file-selector-button:hover {
+	background: var(--color-primary-light);
+}
+
+/* ── Toggle (replaces DaisyUI toggle) ── */
+.toggle {
+	appearance: none;
+	width: 2.5rem;
+	height: 1.5rem;
+	border-radius: 9999px;
+	background-color: #d1d5db;
+	cursor: pointer;
+	position: relative;
+	transition: background-color 0.2s;
+	flex-shrink: 0;
+}
+.toggle::after {
+	content: '';
+	position: absolute;
+	top: 0.125rem;
+	left: 0.125rem;
+	width: 1.25rem;
+	height: 1.25rem;
+	border-radius: 9999px;
+	background-color: white;
+	transition: transform 0.2s;
+	box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+}
+.toggle:checked {
+	background-color: var(--color-accent);
+}
+.toggle:checked::after {
+	transform: translateX(1rem);
+}
+
+/* ── Input (replaces DaisyUI input) ── */
+.input {
+	display: block;
+	width: 100%;
+	border: 1px solid var(--color-border);
+	border-radius: 0.5rem;
+	padding: 0.5rem 0.75rem;
+	font-size: 0.875rem;
+	background: var(--color-surface);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2);
+}
+
+/* ── Tooltip (replaces DaisyUI tooltip) ── */
+.tooltip {
+	position: relative;
+}
+.tooltip::before {
+	content: attr(data-tip);
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	transform: translateX(-50%) translateY(-4px);
+	padding: 0.25rem 0.5rem;
+	border-radius: 0.25rem;
+	background: #1f2937;
+	color: white;
+	font-size: 0.75rem;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s;
+	z-index: 50;
+}
+.tooltip:hover::before {
+	opacity: 1;
+}
+.tooltip-bottom::before {
+	top: 100%;
+	bottom: auto;
+	transform: translateX(-50%) translateY(4px);
+}
+
+/* ── Hero Section (replaces DaisyUI hero) ── */
+.hero {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	overflow: hidden;
+}
+.hero-overlay {
+	position: absolute;
+	inset: 0;
+	background-color: rgb(0 0 0 / 0.5);
+}
+.hero-content {
+	position: relative;
+	z-index: 1;
+	padding: 1rem;
+	text-align: center;
+}
+
+/* ── Badge (replaces DaisyUI badge) ── */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.125rem 0.625rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	border-radius: 9999px;
+	line-height: 1;
+}
+
+/* ── Drawer Open variant for lg screens ── */
+/* On desktop (lg+), the sidebar is always visible alongside the content.
+   The layout switches to a proper two-column grid: sidebar fixed width, content fills rest.
+   The toggle checkbox and overlay become irrelevant. */
+@media (min-width: 1024px) {
+	.drawer-lg-open {
+		grid-template-columns: 20rem 1fr;
+	}
+	.drawer-lg-open .drawer-side {
+		position: relative;
+		grid-column: 1;
+		grid-row: 1;
+		transform: translateX(0);
+		z-index: auto;
+		box-shadow: 2px 0 8px rgb(0 0 0 / 0.05);
+		height: auto;
+		overflow-y: auto;
+		transition: none; /* no slide animation on desktop */
+	}
+	.drawer-lg-open .drawer-content {
+		grid-column: 2;
+		grid-row: 1;
+		max-width: 100%;
+		overflow-x: auto;
+	}
+	.drawer-lg-open .drawer-overlay {
+		display: none;
+	}
+	.drawer-lg-open .drawer-toggle {
+		display: none;
+	}
+}
+
+/* ── Dialog animations ── */
+dialog {
+	margin: auto;
+	animation: fade-out 0.7s ease-out;
+}
+dialog[open] {
+	animation: fade-in 0.7s ease-out;
+}
+dialog[open]::backdrop {
+	animation: backdrop-fade-in 0.7s ease-out forwards;
+}
+
+@keyframes fade-in {
+	0% {
+		opacity: 0;
+		transform: scaleY(0);
+		display: none;
+	}
+	100% {
+		opacity: 1;
+		transform: scaleY(1);
+		display: block;
+	}
+}
+@keyframes fade-out {
+	0% {
+		opacity: 1;
+		transform: scaleY(1);
+		display: block;
+	}
+	100% {
+		opacity: 0;
+		transform: scaleY(0);
+		display: none;
+	}
+}
+@keyframes backdrop-fade-in {
+	0% {
+		background-color: rgb(0 0 0 / 0%);
+	}
+	100% {
+		background-color: rgb(0 0 0 / 75%);
+	}
+}

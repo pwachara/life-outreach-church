@@ -1,23 +1,29 @@
-<script>
-	import { onMount } from 'svelte';
+<script lang="ts">
 	import Typewriter from 'svelte-typewriter';
 	import dayjs from 'dayjs';
 	import advancedFormat from 'dayjs/plugin/advancedFormat';
-	import { PUBLIC_BASE_URL } from '$env/static/public'
+	import { PUBLIC_BASE_URL } from '$app/env/public'
 
 	dayjs.extend(advancedFormat);
 
-	export let data;
+	let { data } = $props();
 
-	const { banner, events } = data;
+	let banner = $derived(data.banner);
+	let events = $derived(data.events);
+	let bgElement: HTMLElement = $state() as HTMLElement
 
-	onMount(() => {
-		const bannerURL = PUBLIC_BASE_URL + '/api/files/' + banner?.collectionId + '/' + banner?.id + '/' + banner?.image;
-
-		const bgElement = document.getElementById('dynamic-background');
-
-		if (bgElement) {
-			bgElement.style.backgroundImage = `url('${bannerURL}')`;
+	$effect(() => {
+		if (banner?.collectionId && banner?.id) {
+			const landscapeURL = PUBLIC_BASE_URL + '/api/files/' + banner.collectionId + '/' + banner.id + '/' + banner.image;
+			const portraitURL = banner.imagePortrait
+				? PUBLIC_BASE_URL + '/api/files/' + banner.collectionId + '/' + banner.id + '/' + banner.imagePortrait
+				: landscapeURL;
+			if (bgElement) {
+				// Use CSS media query logic via background-image on a pseudo-element approach
+				// or simpler: set both and use CSS to switch
+				bgElement.style.setProperty('--bg-landscape', `url('${landscapeURL}')`);
+				bgElement.style.setProperty('--bg-portrait', `url('${portraitURL}')`);
+			}
 		}
 	});
 </script>
@@ -27,7 +33,7 @@
 	<meta name="description" content="Name: Life Outreach Church">
 	<meta name="description" content="About Us: Life Outreach Church is a Christian church in the Evangelical Pentecostal tradition, located in Athi River on Mombasa Road opposite Green Park estate, Nairobi">
 	<meta name="description" content="Mission: Loving God, Loving People, Healing Lives">
-	<meta name="description" content="Core Values: Authentic God’s Word, Discipleship, Relationships, Prayer & Worship, Healing">
+	<meta name="description" content="Core Values: Authentic God's Word, Discipleship, Relationships, Prayer & Worship, Healing">
 	<meta name="description" content="OMBI Prayer Service: Fridays 6.00 p.m. - 8.00 p.m.">
 	<meta name="description" content="Main Service: Sundays 10.30 a.m. - 12.30 p.m.">
 	<meta name="description" content="Children's Service: Sundays 10.30 a.m. - 12.30 p.m.">
@@ -38,13 +44,14 @@
 <section id="home">
 	{#if banner}
 		<div
+			bind:this={bgElement}
 			id="dynamic-background"
-			class="hero min-h-[100dvh] min-w-full bg-center bg-no-repeat object-scale-down w-full"
+			class="hero min-h-dvh min-w-full bg-center bg-no-repeat w-full bg-cover"
 		></div>
 	{:else}
 		<div class="hero min-h-screen bg-[url('/praise-worship.webp')] bg-cover bg-no-repeat">
-			<div class="hero-overlay bg-opacity-60"></div>
-			<div class="hero-content text-center text-neutral-content">
+			<div class="hero-overlay bg-black/60"></div>
+			<div class="hero-content text-center text-white">
 				<div class="max-w-4xl">
 					<h1 class="mb-5 text-7xl font-bold">Life Outreach Church</h1>
 					<div class="mb-10 text-5xl md:text-7xl">
@@ -56,7 +63,7 @@
 					</div>
 					<a
 						href="#services"
-						class="btn btn-outline border-0 bg-[#740d0d] hover:bg-[#8e1515] text-white"
+						class="btn bg-[#740d0d] hover:bg-[#8e1515] text-white border-0"
 						>Our Services</a
 					>
 				</div>
@@ -70,7 +77,7 @@
 		<h2 class="text-4xl font-bold lg:text-5xl mb-10">Our Services</h2>
 	</div>
 	<div class="container mx-auto flex flex-col lg:flex-row p-4 text-gray-800 gap-5">
-		<div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
+		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full">
 			<div class="space-y-2">
 				<img
 					src="/nrsv-bible.webp"
@@ -91,7 +98,7 @@
 				</p>
 			</div>
 		</div>
-		<div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
+		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full">
 			<div class="space-y-2">
 				<img
 					src="/ombi.webp"
@@ -107,12 +114,12 @@
 					<h3 class="text-xl font-semibold text-gray-800">Fridays: 6.00 p.m. - 8.00 p.m.</h3>
 				</div>
 				<p class="leading-snug text-gray-800 bg-gray-100 p-4 rounded-md">
-					This is a special time dedicated to seeking God’s presence, strengthening our faith, and coming together in prayer as a community.
+					This is a special time dedicated to seeking God's presence, strengthening our faith, and coming together in prayer as a community.
 					Whether you're in need of spiritual support, want to pray for others, or simply desire to draw closer to God, our Friday Prayer Service offers a peaceful and encouraging environment for everyone.
 				</p>
 			</div>
 		</div>
-		<div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
+		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full">
 			<div class="space-y-2">
 				<img
 					src="/ph.webp"
@@ -134,7 +141,7 @@
 				</p>
 			</div>
 		</div>
-		<div class="card space-4 p-4 shadow-md bg-gray-200 w-full">
+		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full">
 			<div class="space-y-2">
 				<img
 					src="/girl-friends.webp"
@@ -183,7 +190,7 @@
 						>
 							<h3 class="text-xl font-semibold tracking-wide mb-6">{event.name}</h3>
 							<time class="text-xs tracking-wide uppercase text-gray-500"
-								><span class={dayjs(event.date).diff(dayjs()) > 0? "bg-green-200 font-bold rounded-xl p-2" :"bg-red-200 font-bold rounded-xl p-2"}>{dayjs(event.date).format('Do MMMM YYYY')}</span></time
+								><span class={dayjs(event.date).diff(dayjs()) > 0 ? "badge bg-green-200 text-green-800" : "badge bg-red-200 text-red-800"}>{dayjs(event.date).format('Do MMMM YYYY')}</span></time
 							>
 							<p class="mt-3">
 								{event.description} Click
@@ -214,7 +221,7 @@
 			<div class="space-y-4 lg:col-span-6 hover:cursor-pointer">
 				<details class="w-full border rounded-lg">
 					<summary class="px-4 py-6 bg-[#740d0d] text-white text-xl rounded-t-lg"
-						>Pulpit Groups (PG’S)</summary
+						>Pulpit Groups (PG'S)</summary
 					>
 					<div class="p-6 text-gray-600 text-lg">
 						<p>
@@ -251,8 +258,8 @@
 						likeness and to serve God through their gifts and talents.
 					</p>
 					<div class="px-6 text-gray-600 text-lg font-semibold">Objectives:</div>
-					<ul class="px-8 py-6 text=gray-600 text-lg">
-						<li>1) Spiritual Growth – By studying God’s word and prayer</li>
+					<ul class="px-8 py-6 text-gray-600 text-lg">
+						<li>1) Spiritual Growth – By studying God's word and prayer</li>
 						<li>
 							2) Service – By reaching out to one another and the community with the love of Christ
 						</li>
@@ -260,9 +267,9 @@
 						<li>4) Fellowship – provide forums for sharing, encouraging and equipping</li>
 					</ul>
 					<div class="px-6 text-gray-600 text-lg font-semibold">Yearly Events</div>
-					<ul class="px-8 py-6 text=gray-600 text-lg">
+					<ul class="px-8 py-6 text-gray-600 text-lg">
 						<li>1) March - Visiting the Needy e.g. Children Homes, Ladies prison</li>
-						<li>2) July – Christ daughter’s conference. (Ladies conference)</li>
+						<li>2) July – Christ daughter's conference. (Ladies conference)</li>
 						<li>3) November (Social Awareness) – Visiting FGM affected community e.g Kajiado.</li>
 						<li>4) Monthly Ladies Fellowship – First Saturday of the Month</li>
 					</ul>
@@ -272,22 +279,22 @@
 						>Wise Men (Men Ministry)</summary
 					>
 					<p class="p-6 text-gray-600 text-2xl dancing-script-hand font-semibold">
-						“Be watchful, stand firm in the faith, act like men, be strong. Let all that you do be
-						done in love.”
+						"Be watchful, stand firm in the faith, act like men, be strong. Let all that you do be
+						done in love."
 						<span class="p-2">1 Corinthians 16:13-14</span>
 					</p>
 					<div class="px-6 py-2 text-gray-600 text-lg">
-						Wise Men’s Ministry exists to produce Christ-like men who give their lives to be leaders
+						Wise Men's Ministry exists to produce Christ-like men who give their lives to be leaders
 						in the Church, the home, and the community. It is our desire that the men of the church
 						would embrace their God given responsibility of sacrificial leadership and through the
-						preaching of God’s word, prayer, discipleship, and service we will equip each man with
-						the tools necessary to accomplish this task. When God’s role for a man is fulfilled the
+						preaching of God's word, prayer, discipleship, and service we will equip each man with
+						the tools necessary to accomplish this task. When God's role for a man is fulfilled the
 						way He designed it to function, great things can be achieved for His glory.
 					</div>
 					<div class="px-6 py-2 text-gray-600 text-lg">
 						It is here we provide opportunities for men to establish a friendship, fellowship,
 						minister, and have fun. In addition to the above activities are the following: Bible
-						Studies, men's breakfast and dinners, camp-outs, special men’s outings, swimming and
+						Studies, men's breakfast and dinners, camp-outs, special men's outings, swimming and
 						barbecue nights.
 					</div>
 				</details>
@@ -303,7 +310,7 @@
 						<span class="p-2">Proverbs 6:22</span>
 					</p>
 					<div class="px-6 py-2 text-gray-600 text-lg">
-						We are passionate about our children, and have a fun-packed, thriving children’s
+						We are passionate about our children, and have a fun-packed, thriving children's
 						ministry, which focuses not only on entertaining children but on helping them to find
 						out for themselves what it means to follow Jesus.
 					</div>
@@ -342,7 +349,7 @@
 						</li>
 						<li>
 							<span class="font-bold text-5xl justify-center items-center px-4">.</span>
-							<strong>Discoverers (2yrs – 5yrs). </strong>
+							<strong>Discoverers (2yrs - 5yrs). </strong>
 							<p class="px-12 py-2">
 								The children are registered when you bring them downstairs and are given a badge
 								before going into the group. Parents are free to stay with their child until they
@@ -428,7 +435,6 @@
 			</figure>
 		</div>
 	</div>
-	  
 </section>
 
 <section id="about-us" class="bg-gray-100 text-gray-800 min-h-screen py-20">
@@ -456,20 +462,21 @@
 			</div>
 		</article>
 
-		<div class="subsection min-h-screen">
+		<div class="subsection">
 			<div class="tab__container">
 				<input type="radio" name="slider" id="mission" checked />
 				<input type="radio" name="slider" id="core__values" />
 				<input type="radio" name="slider" id="beliefs" />
 				<nav>
-					<label for="mission" class="mission text-xs md:text-base mt-2 md:mt-5">Our Mission</label>
-					<label for="core__values" class="core__values text-xs md:text-base mt-2 md:mt-5">Core Values</label>
-					<label for="beliefs" class="beliefs text-xs md:text-base mt-2 md:mt-5">Beliefs</label>
-
-					<div class="slider"></div>
+					<div class="tabs">
+						<label for="mission" class="mission">Our Mission</label>
+						<label for="core__values" class="core__values">Core Values</label>
+						<label for="beliefs" class="beliefs">Beliefs</label>
+						<div class="slider"></div>
+					</div>
 					<ul class="content">
 						<li class="mission">
-							<div style="height: 600px; overflow-y: scroll; ">
+							<div class="tab__scroll">
 								<div class="mission flex flex-col md:flex-row gap-3">
 									<div class="max-w-full sm:max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
 										<img
@@ -499,7 +506,7 @@
 											opportunity to use their gifts
 										</p>
 									</div>
-									<div class="mmax-w-full sm:max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
+									<div class="max-w-full sm:max-w-xs p-6 rounded-md shadow-md bg-gray-500 text-gray-50 flex-1">
 										<img
 											src="/silhouette.webp"
 											alt="silhouette of man standing with hands lifted and legs apart"
@@ -514,7 +521,7 @@
 							</div>
 						</li>
 						<li class="core__values">
-							<div style="height: 600px; overflow-y: scroll; ">
+							<div class="tab__scroll">
 								<div class="flex space-x-5 py-5">
 									<div>
 										<div
@@ -524,8 +531,8 @@
 										</div>
 									</div>
 									<div>
-										<h4 class="text-lg font-semibold"><strong>Authentic God’s Word</strong></h4>
-										<div class="dark:text-gray-600">
+										<h4 class="text-lg font-semibold"><strong>Authentic God's Word</strong></h4>
+										<div class="text-gray-600">
 											In a generation where all goes, as a church we are specifically geared to
 											presenting uncompromised true gospel and through teaching and preaching of the
 											word (Exodus 19:7).
@@ -542,8 +549,8 @@
 									</div>
 									<div>
 										<h4 class="text-lg font-semibold"><strong>Discipleship</strong></h4>
-										<div class="dark:text-gray-600">
-											Making disciples is the core value in Life outreach church in fulfilling God’s
+										<div class="text-gray-600">
+											Making disciples is the core value in Life outreach church in fulfilling God's
 											great commission; as a church we make this a priority by using the modern
 											methods, programs and resources that the Lord have provided to us. We will be
 											involve in this value in fulfilling the great commission (Mathew 28:19-20)
@@ -560,7 +567,7 @@
 									</div>
 									<div>
 										<h4 class="text-lg font-semibold"><strong>Relationships</strong></h4>
-										<div class="dark:text-gray-600">
+										<div class="text-gray-600">
 											Healthy Relationships cut across all sphere: marriage, family, community and
 											congregation. As a church we invest our resources to cultivate genuine
 											relationships beginning from the family unit to church.
@@ -577,7 +584,7 @@
 									</div>
 									<div>
 										<h4 class="text-lg font-semibold"><strong>Prayer & Worship</strong></h4>
-										<div class="dark:text-gray-600">
+										<div class="text-gray-600">
 											We are geared in bringing Christians to worship the Lord and trust God to answer
 											their prayers, as a church we bring worship into reality through songs and
 											prayer.
@@ -594,7 +601,7 @@
 									</div>
 									<div>
 										<h4 class="text-lg font-semibold"><strong>Healing</strong></h4>
-										<div class="dark:text-gray-600">
+										<div class="text-gray-600">
 											We deliberately focus in the healing ministry, through prayer and developing
 											programs which will bring the holistic healing to a Christian and their
 											families.
@@ -604,7 +611,7 @@
 							</div>
 						</li>
 						<li class="beliefs px-4">
-							<div style="height: 600px; overflow-y: scroll; ">
+							<div class="tab__scroll">
 								<div class="text-lg font-bold">
 									We believe in the 16 tenets of faith of Pentecostal Congregation.
 								</div>
@@ -619,7 +626,7 @@
 										beginning or end.
 									</p>
 									<p>
-										Mankind was created good and upright, but by willful choice ignored God’s
+										Mankind was created good and upright, but by willful choice ignored God's
 										instructions and fell from innocence and goodness and thereby incurred not only
 										physical death but also spiritual death which is separation from God.
 									</p>
@@ -631,8 +638,8 @@
 									</p>
 									<p>
 										The ordinances of the church are water baptism (immersion in water not
-										sprinkling), and Holy Communion (the Lord’s Supper consisting of bread and the
-										fruit of the vine, as a memorial of Christ’s suffering and death).
+										sprinkling), and Holy Communion (the Lord's Supper consisting of bread and the
+										fruit of the vine, as a memorial of Christ's suffering and death).
 									</p>
 									<p>
 										The Baptism of the Holy Spirit – the baptism of the Holy Spirit is separate from
@@ -674,11 +681,11 @@
 									</p>
 									<p>
 										The final judgment – there will be a final judgment in which the wicked dead –
-										those who have died without accepting Christ’s salvation – will be raised and
+										those who have died without accepting Christ's salvation – will be raised and
 										judged according to the way they lived.
 									</p>
 									<p>
-										The new heavens and the new earth – according to God’s promise, we look for new
+										The new heavens and the new earth – according to God's promise, we look for new
 										heavens and a new earth, where righteousness will dwell and reign forever.
 									</p>
 								</div>
@@ -691,7 +698,7 @@
 	</div>
 </section>
 
-<section id="contact" class=" bg-gray-800 text-gray-50 min-h-screen py-20">
+<section id="contact" class="bg-gray-800 text-gray-50 min-h-screen py-20">
 	<div class="grid max-w-6xl grid-cols-1 px-6 mx-auto lg:px-8 md:grid-cols-2 md:divide-x">
 		<div class="py-6 md:py-0 md:px-6">
 			<h1 class="text-4xl font-bold">Get in touch</h1>
@@ -757,7 +764,7 @@
 				<input
 					type="text"
 					placeholder="Jina Langu"
-					class="block w-full rounded-md shadow-sm focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2"
+					class="block w-full rounded-md shadow-sm focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2 text-white placeholder-gray-300"
 				/>
 			</label>
 			<label class="block">
@@ -765,14 +772,14 @@
 				<input
 					type="email"
 					placeholder="jina@langu.com"
-					class="block w-full rounded-md shadow-sm focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2"
+					class="block w-full rounded-md shadow-sm focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2 text-white placeholder-gray-300"
 				/>
 			</label>
 			<label class="block">
 				<span class="mb-1">Message</span>
 				<textarea
 					rows="3"
-					class="block w-full rounded-md focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2"
+					class="block w-full rounded-md focus:ring focus:ring-opacity-75 focus:ring-[#91202b] bg-gray-600 p-2 text-white placeholder-gray-300"
 				></textarea>
 			</label>
 			<button
@@ -835,75 +842,75 @@
 
 	.subsection {
 		display: flex;
-		/*align-items: center;*/
 		justify-content: center;
-		height: 1024px;
-		/** height: max-content;*/
+		padding-bottom: 3rem;
 	}
 
 	.tab__container {
-		height: 768px;
 		width: 100%;
 		background-color: white;
-		padding: 5px 10px;
+		padding: 1rem;
 		border-radius: 15px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-direction: column;
 		box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
 	}
 
 	.tab__container nav {
 		position: relative;
-		height: 100vh;
-		width: 80%;
+		width: 100%;
 		display: flex;
-		align-items: center;
-		justify-content: center;
+		flex-direction: column;
 	}
 
-	.tab__container li {
-		position: absolute;
-		top: 10%;
-		left: 10px;
-		display: none;
+	.tabs {
+		position: relative;
+		display: flex;
+		width: 100%;
+		margin-bottom: 1rem;
 	}
 
 	.tab__container nav label {
 		position: relative;
-		display: block;
-		height: 100%;
-		width: 33.3%;
+		flex: 1 1 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		padding: 0.5rem 0.25rem;
 		text-align: center;
-		line-height: 30px;
-		/* margin-top: 20px; */
+		line-height: 1.2;
 		cursor: pointer;
-		font-size: 17px;
+		font-size: 0.875rem;
 		font-weight: 600;
 		z-index: 1;
 	}
+
+	.slider {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
 	.slider::after {
 		content: '';
-		width: 33.3%;
-		height: 60px;
+		width: 33.333%;
+		height: 100%;
 		background-color: var(--site-background-color);
 		position: absolute;
 		top: 0;
 		left: 0;
 		border-radius: 25px;
 		z-index: 0;
-		transition: all 0.3s ease;
+		transition: left 0.3s ease;
 	}
 
 	#mission:checked ~ nav .slider::after {
 		left: 0%;
 	}
 	#core__values:checked ~ nav .slider::after {
-		left: 33.3%;
+		left: 33.333%;
 	}
 	#beliefs:checked ~ nav .slider::after {
-		left: 66.6%;
+		left: 66.666%;
 	}
 
 	#mission:checked ~ nav label.mission {
@@ -916,40 +923,85 @@
 		color: white;
 	}
 
+	.tab__container ul.content {
+		position: relative;
+		width: 100%;
+	}
+
+	.tab__container li {
+		display: none;
+		width: 100%;
+	}
+
+	.tab__scroll {
+		max-height: 60vh;
+		overflow-y: auto;
+		padding-right: 0.25rem;
+	}
+
 	#mission:checked ~ nav ul li.mission {
 		display: block;
-		z-index: 2;
 	}
 	#core__values:checked ~ nav ul li.core__values {
 		display: block;
-		z-index: 2;
 	}
 	#beliefs:checked ~ nav ul li.beliefs {
 		display: block;
-		z-index: 2;
-		overflow: hidden;
 	}
 
 	input[type='radio'] {
 		display: none;
 	}
 
+	@media (min-width: 768px) {
+		.subsection {
+			padding-bottom: 4rem;
+		}
+
+		.tab__container {
+			padding: 1.5rem;
+		}
+
+		.tab__container nav label {
+			min-height: 52px;
+			font-size: 1rem;
+		}
+
+		.tab__scroll {
+			max-height: 600px;
+		}
+	}
+
+	/* ── Responsive Banner Background ── */
+	#dynamic-background {
+		background-image: var(--bg-portrait);
+		background-size: cover;
+		background-position: top center;
+	}
+
+	@media (min-width: 768px) {
+		#dynamic-background {
+			background-image: var(--bg-landscape);
+			background-position: center;
+		}
+	}
+
 	.numbered-paragraphs {
-		counter-reset: paragraph-counter; /* Initialize the counter */
+		counter-reset: paragraph-counter;
 	}
 
 	.numbered-paragraphs p {
-		counter-increment: paragraph-counter; /* Increment the counter for each p element */
-		position: relative; /* Create a positioning context */
-		padding-left: 50px; /* Add space for the number */
+		counter-increment: paragraph-counter;
+		position: relative;
+		padding-left: 50px;
 		padding-bottom: 20px;
 		padding-top: 20px;
 	}
 
 	.numbered-paragraphs p::before {
-		content: counter(paragraph-counter); /* Add the counter before each p element */
-		position: absolute; /* Position the counter absolutely within the p element */
-		left: 0; /* Align the counter to the left */
+		content: counter(paragraph-counter);
+		position: absolute;
+		left: 0;
 		background-color: var(--site-background-color);
 		padding: 12px 15px;
 		color: white;

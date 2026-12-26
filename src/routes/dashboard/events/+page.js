@@ -1,5 +1,5 @@
 import { goto } from "$app/navigation"
-import { pb } from "$lib/pocketbase"
+import { pb } from "#lib/pocketbase.js"
 
 export async function load(){
 
@@ -7,7 +7,7 @@ export async function load(){
 
     if(!userIsValid){
 
-        return goto("/login", { invalidateAll: true })
+        return goto("/login", { refreshAll: true })
     }
 
     const events = await pb.collection("events").getFullList({ sort: "-date"})

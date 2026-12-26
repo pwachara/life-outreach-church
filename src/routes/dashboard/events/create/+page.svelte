@@ -1,7 +1,8 @@
 <script>
     import { onMount } from "svelte"
-    import { pb } from "$lib/pocketbase"
+    import { pb } from "#lib/pocketbase.js"
     import { goto } from "$app/navigation"
+    import { compressImage, eventPreset } from "#lib/imageCompression.ts"
 
     $: name = ""
     $: description = ""
@@ -9,6 +10,7 @@
     $: editor = ""
     $: imageUrl = ""
     $: fileToUpload = null
+    $: compressing = false
 
     $: error = ""
       
@@ -37,45 +39,49 @@
       });
     });
 
-    function uploadFile(e){
-
+    /** @param {Event} e */
+    async function uploadFile(e){
+        // @ts-ignore
         const file = e.target.files[0]
+        if(!file) return
 
-        fileToUpload = file
+        compressing = true
+
+        // @ts-ignore
+        const compressed = await compressImage(file, eventPreset)
+
+        // @ts-ignore - compressed File/Blob assigned to null-typed state
+        fileToUpload = compressed
 
         const reader = new FileReader()
 
-        reader.onload = (e) => {
-
-            imageUrl = e?.target?.result
-
+        reader.onload = (evt) => {
+            // @ts-ignore
+            imageUrl = evt?.target?.result ?? ""
+            compressing = false
         }
-
-        // You can now use imageUrl as the src attribute for an img element
 
         reader.readAsDataURL(file)
 
-            if(fileToUpload){
-
-                    return error = ""
-
-            }
+        if(fileToUpload){
+            return error = ""
+        }
     }
 
     async function addEvent(){
 
-        const newEvent = {
-            "name": name,
-            "description": description,
-            "date": date,
-            "details": quill.getSemanticHTML(),
-            "image": fileToUpload,
-        }
+        const formData = new FormData()
+        formData.append("name", name)
+        formData.append("description", description)
+        formData.append("date", date)
+        formData.append("details", quill.getSemanticHTML())
+        // @ts-ignore
+        formData.append("image", fileToUpload)
 
         try {  
-                await pb.collection("events").create(newEvent)
+                await pb.collection("events").create(formData)
 
-                return goto("/dashboard/events", { invalidateAll: true })
+                return goto("/dashboard/events", { refreshAll: true })
 
         } catch (err) {
             
@@ -117,15 +123,23 @@
                 <label for="eventImage" class="label min-w-fit place-self-center">
                     Event Image:
                 </label>
-                {#if fileToUpload }
-                    <picture class="size-36 mx-auto">
-                        <img id="eventImage" src={ imageUrl } alt="Event" loading="lazy"/>
-                    </picture>
+                {#if compressing}
+                    <div class="flex items-center gap-2 text-sm text-blue-600 place-self-center">
+                        <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                        Compressing...
+                    </div>
+                {:else if fileToUpload }
+                    <div class="mx-auto size-36 flex items-center justify-center overflow-hidden rounded-lg">
+                        <img id="eventImage" src={ imageUrl } alt="Event" loading="lazy" class="max-h-full max-w-full object-contain"/>
+                    </div>
                 {/if}
             </fieldset>
             <fieldset class="container mx-auto flex flex-row  gap-2 mb-5">
                 <label for="days" class="label min-w-fit place-self-center">
-                    Event link:
+                    Event link: <span class="text-xs text-gray-500">Will be compressed to WebP ~1.5MB max</span>
                 </label>
                  
                 <input id="image-file" on:change={uploadFile} class="file-input file-input-bordered file-input-sm w-full max-w-xs" type="file" required />
