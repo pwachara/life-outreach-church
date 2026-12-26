@@ -22,23 +22,29 @@ FROM golang:1.27-alpine AS backend
 ENV CGO_ENABLED=0
 WORKDIR /src/server
 
-# Copy the server module (go.mod, go.sum, go.work, cmd/, hooks, image code).
+# Copy the flat Go server module (go.mod, go.sum, go.work, main.go, image code).
 COPY server/ ./
 
-RUN go build -trimpath -ldflags="-s -w" -o /out/pocketbase ./cmd/pocketbase
+RUN go build -trimpath -ldflags="-s -w" -o /out/pocketbase .
 
 
 # ---------- Stage 3: runtime image ----------
 FROM alpine:3.22
 RUN apk add --no-cache ca-certificates tzdata
 
+# Runtime layout:
+#   /pb/pocketbase      custom server binary
+#   /pb/pb_public       SvelteKit static site
+#   /pb/pb_migrations   schema migrations from the project root
+#   /pb/pb_data         database and uploads (Fly volume)
 WORKDIR /pb
 
 COPY --from=backend /out/pocketbase /pb/pocketbase
 COPY --from=frontend /app/build /pb/pb_public
 COPY pb_migrations /pb/pb_migrations
 
-# Database and uploaded images live on a Fly volume at /pb/pb_data.
+# The server reads ./pb_data and ./pb_migrations from the working directory.
+# The Fly volume from fly.toml mounts at /pb/pb_data.
 EXPOSE 8080
 
 CMD ["/pb/pocketbase", "serve", "--http=0.0.0.0:8080"]

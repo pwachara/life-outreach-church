@@ -1,4 +1,4 @@
-// Package server is the app-level customization of PocketBase for
+// Package main is the app-level customization of PocketBase for
 // life-outreach-church. It provides:
 //
 // 1. A PocketBase main entry point that includes the app's migrations
@@ -8,4 +8,4 @@
 //
 // The custom binary is built with 'go build' and replaces the stock
 // pocketbase.exe for this app.
-package server
+package main

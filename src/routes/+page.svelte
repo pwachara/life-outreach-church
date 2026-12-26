@@ -698,7 +698,7 @@
 	</div>
 </section>
 
-<section id="contact" class="bg-gray-800 text-gray-50 min-h-screen py-20">
+<section id="contact" class="bg-gray-800 text-gray-50 pt-20 pb-6">
 	<div class="grid max-w-6xl grid-cols-1 px-6 mx-auto lg:px-8 md:grid-cols-2 md:divide-x">
 		<div class="py-6 md:py-0 md:px-6">
 			<h1 class="text-4xl font-bold">Get in touch</h1>
@@ -789,7 +789,7 @@
 			>
 		</form>
 	</div>
-	<div class="flex justify-center p-16 mx-auto min-w-full h-full">
+	<div class="flex justify-center px-4 pb-2 mx-auto min-w-full">
 		<iframe
 			src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13415.689564339367!2d37.00280959213042!3d-1.4682508564387338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f756764eb9785%3A0xfd9729a61105f000!2sLife%20Outreach%20Church!5e0!3m2!1sen!2ske!4v1718039771606!5m2!1sen!2ske"
 			width="600"

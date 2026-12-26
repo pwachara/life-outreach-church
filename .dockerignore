@@ -12,6 +12,9 @@ pb_data
 pb_public
 USER_MANUAL.md
 pocketbase.exe
+server/pocketbase
 server/pocketbase.exe
 server/pocketbase/pocketbase.exe
+server/*.log
+pb_data.zip
 fly.toml
