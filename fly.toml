@@ -23,6 +23,13 @@ primary_region = 'nrt'
   auto_start_machines = true
   min_machines_running = 1
 
+# Dockerfile puts the server, site and migrations in /pb.
+# The server starts from /pb and reads ./pb_data and ./pb_migrations there.
+# The volume below mounts at /pb/pb_data.
+[[mounts]]
+  source = "pb_data"
+  destination = "/pb/pb_data"
+
 [[vm]]
   size = 'shared-cpu-1x'
   memory = '1gb'

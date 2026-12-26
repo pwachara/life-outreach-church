@@ -11,7 +11,6 @@ import (
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/jsvm"
 	"ganigeorgiev.com/pocketbase/pocketbase/plugins/migratecmd"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/hook"
-	"life-outreach-church/server"
 )
 
 func main() {
@@ -55,7 +54,7 @@ func run() error {
 }
 
 func installImageHooks(app core.App) error {
-	imageHook := server.NewImageRecordHook(server.DefaultImageProcessor)
+	imageHook := NewImageRecordHook(DefaultImageProcessor)
 
 	processBanner := func(e *core.RecordRequestEvent) error {
 		if err := imageHook.ProcessImageUpload(e.Record, "image", e.Request); err != nil {

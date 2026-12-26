@@ -1,4 +1,4 @@
-package server_test
+package main
 
 import (
 	"bytes"
@@ -8,11 +8,10 @@ import (
 	"testing"
 
 	"golang.org/x/image/webp"
-	"life-outreach-church/server"
 )
 
 func TestDefaultImageProcessor(t *testing.T) {
-	p := server.DefaultImageProcessor
+	p := DefaultImageProcessor
 
 	if p.DesktopMaxWidth != 1920 {
 		t.Errorf("expected desktop max width 1920, got %d", p.DesktopMaxWidth)
@@ -26,7 +25,7 @@ func TestDefaultImageProcessor(t *testing.T) {
 }
 
 func TestProcessEventRendersWebP(t *testing.T) {
-	p := server.DefaultImageProcessor
+	p := DefaultImageProcessor
 
 	src := newSolidImage(800, 600, color.RGBA{255, 0, 0, 255})
 
@@ -45,7 +44,7 @@ func TestProcessEventRendersWebP(t *testing.T) {
 }
 
 func TestProcessBannerDesktopOnly(t *testing.T) {
-	p := server.DefaultImageProcessor
+	p := DefaultImageProcessor
 
 	src := newSolidImage(2400, 1200, color.RGBA{0, 255, 0, 255})
 
@@ -67,7 +66,7 @@ func TestProcessBannerDesktopOnly(t *testing.T) {
 }
 
 func TestProcessBannerDesktopAndMobile(t *testing.T) {
-	p := server.DefaultImageProcessor
+	p := DefaultImageProcessor
 
 	desktopSrc := newSolidImage(2400, 1200, color.RGBA{0, 255, 0, 255})
 	mobileSrc := newSolidImage(600, 900, color.RGBA{0, 0, 255, 255})
@@ -90,7 +89,7 @@ func TestProcessBannerDesktopAndMobile(t *testing.T) {
 }
 
 func TestValidateImageRejectsNonImage(t *testing.T) {
-	p := server.DefaultImageProcessor
+	p := DefaultImageProcessor
 
 	err := p.ValidateImage(bytes.NewReader([]byte("not an image")))
 	if err == nil {
@@ -99,7 +98,7 @@ func TestValidateImageRejectsNonImage(t *testing.T) {
 }
 
 func TestValidateImageAcceptsValidImage(t *testing.T) {
-	p := server.DefaultImageProcessor
+	p := DefaultImageProcessor
 
 	src := newSolidImage(100, 100, color.RGBA{255, 255, 255, 255})
 
@@ -112,10 +111,10 @@ func TestValidateImageAcceptsValidImage(t *testing.T) {
 func TestCheckSizeRejectsLargeUpload(t *testing.T) {
 	large := make([]byte, 11<<20)
 
-	p := server.DefaultImageProcessor
+	p := DefaultImageProcessor
 	p.MaxUploadBytes = 10 << 20
 
-	err := server.CheckSize(bytes.NewReader(large), p.MaxUploadBytes, "test")
+	err := CheckSize(bytes.NewReader(large), p.MaxUploadBytes, "test")
 	if err == nil {
 		t.Fatal("expected size check to reject 11MB upload with 10MB limit")
 	}
@@ -133,7 +132,7 @@ func TestContentTypes(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		got := server.ContentTypeForMime(tt.mime)
+		got := ContentTypeForMime(tt.mime)
 		if got != tt.want {
 			t.Errorf("ContentTypeForMime(%q) = %q, want %q", tt.mime, got, tt.want)
 		}
