@@ -1,0 +1,27 @@
+# Fly.io configuration for the Life Outreach Church website.
+# Change "app" and PUBLIC_BASE_URL below to your own Fly app name.
+# The URL in PUBLIC_BASE_URL must match the public URL of the app.
+
+app = "life-outreach-church"
+primary_region = "nrt"
+
+[build]
+  dockerfile = "Dockerfile"
+
+  [build.args]
+    PUBLIC_BASE_URL = "https://life-outreach-church.fly.dev"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[mounts]]
+  source = "pb_data"
+  destination = "/pb/pb_data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
