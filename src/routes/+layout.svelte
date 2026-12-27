@@ -61,56 +61,55 @@
 								<li>
 									<a
 										href="/#home"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-										class:active={page.url.hash === '#home'}>Home</a>
+										class={['hover:border hover:border-primary hover:bg-transparent',{active:page.url.hash === '#home'}]}
+										>Home</a>
 								</li>
 								<li>
 									<a
 										href="/#services"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-										class:active={page.url.hash === '#services'}>Services</a>
+										class={["hover:border hover:border-primary hover:bg-transparent",{active:page.url.hash === '#services'}]}
+										>Services</a>
 								</li>
 								<li>
 									<a
 										href="/#events"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-										class:active={page.url.hash === '#events'}>Events</a>
+										class={["hover:border hover:border-primary hover:bg-transparent, {active:page.url.hash === '#events'}"]}
+										>Events</a>
 								</li>
 								<li>
 									<a
 										href="/#ministries"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-										class:active={page.url.hash === '#ministries'}>Ministries</a>
+										class={["hover:border hover:border-primary hover:bg-transparent", {active:page.url.hash === '#ministries'}]}
+										>Ministries</a>
 								</li>
 								<li>
 									<a
 										href="/#leadership"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-										class:active={page.url.hash === '#leadership'}>Leadership</a>
+										class={["hover:border hover:border-primary hover:bg-transparent", {active:page.url.hash === '#leadership'}]}
+										>Leadership</a>
 								</li>
 								<li>
 									<a
 										href="/#about-us"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-										class:active={page.url.hash === '#about-us'}>About Us</a>
+										class={["hover:border hover:border-primary hover:bg-transparent", {active:page.url.hash === '#about-us'}]}
+										>About Us</a>
 								</li>
 								<li>
 									<a
 										href="/#contact"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-										class:active={page.url.hash === '#contact'}>Contact</a>
+										class={["hover:border hover:border-primary hover:bg-transparent", {active:page.url.hash === '#contact'}]}
+										>Contact</a>
 								</li>
 								<li>
 									<a
 										href="/videos"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-										class:active={page.url.pathname === '/videos'} >Videos</a>
+										class={["hover:border hover:border-primary hover:bg-transparent", {active:page.url.pathname === '/videos'}]}
+										>Videos</a>
 								</li>
 								<li>
 									<a
 										href="/login"
-										class="hover:border hover:border-[#740d0d] hover:bg-transparent tooltip tooltip-bottom"
-										class:active={page.url.pathname === '/login'}
+										class={["hover:border hover:border-primary hover:bg-transparent tooltip tooltip-bottom", {active:page.url.pathname === '/login'}]}
 										aria-label="login"
 										data-tip="Login"
 									>
@@ -130,7 +129,7 @@
 								</li>
 							{:else}
 								<li>
-									<button onclick={handleLogout} type="submit" class="btn bg-[#740d0d] text-white! hover:bg-[#740d0d]" style="color: #ffffff">Logout</button>
+									<button onclick={handleLogout} type="submit" class="btn bg-primary text-white! hover:bg-primary" style="color: #ffffff">Logout</button>
 								</li>
 							{/if}
 						</ul>
@@ -175,91 +174,158 @@
 		{@render children()}
 	</div>
 
-	<div id="drawer-side" class="drawer-side mt-20 z-10">
-		<label id="label-for-my-drawer" for="my-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
-		{#if !userIsValid }
-			<ul class="menu relative z-10 p-4 w-80 min-h-full bg-black/60 text-white gap-5 text-xl flex items-center">
-				<li>
-					<a
-						href="/#home"
-						onclick={closeSideBar}
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={page.url.hash === '#home'}>Home</a>
-				</li>
-				<li>
-					<a
-						href="/#services"
-						onclick={closeSideBar}
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={page.url.hash === '#services'}>Services</a>
-				</li>
-				<li>
-					<a
-						href="/#events"
-						onclick={closeSideBar}
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={page.url.hash === '#events'}>Events</a>
-				</li>
-				<li>
-					<a
-						href="/#ministries"
-						onclick={closeSideBar}
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={page.url.hash === '#ministries'}>Ministries</a>
-				</li>
-				<li>
-					<a
-						href="/#leadership"
-						onclick={closeSideBar}
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={page.url.hash === '#leadership'}>Leadership</a>
-				</li>
-				<li>
-					<a
-						href="/#contact"
-						onclick={closeSideBar}
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={page.url.hash === '#contact'}
-						>Contact</a>
-				</li>
-				<li>
-					<a
-						href="/videos"
-						onclick={closeSideBar}
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={page.url.pathname === '/videos'}>Videos</a>
-				</li>
-				<li>
-					<a
-						href="/login"
-						onclick={closeSideBar}
-						class="hover:border hover:border-[#740d0d] hover:bg-transparent"
-						class:active={page.url.pathname === '/login'}>Login</a>
-				</li>
-			</ul>
-		{:else}
-			<ul class="menu relative z-10 bg-gray-100 text-gray-800 min-h-screen w-80 p-4 gap-2 shadow-lg">
-				<li>
-					<a href="/dashboard" onclick={closeSideBar} class:active={page.url.pathname === '/dashboard' }>Dashboard</a>
-				</li>
-				<li>
-					<a href="/dashboard/banners" onclick={closeSideBar} class:active={page.url.pathname === '/dashboard/banners' }>Banners</a>
-				</li>
-				<li>
-					<a href="/dashboard/events" onclick={closeSideBar} class:active={page.url.pathname === '/dashboard/events' }>Events</a>
-				</li>
-				<li>
-					<a href="/dashboard/videos" onclick={closeSideBar} class:active={page.url.pathname === '/dashboard/videos' }>Videos</a>
-				</li>
-				<li>
-					<a href="/dashboard/change-password" onclick={closeSideBar} class:active={page.url.pathname === '/dashboard/change-password' }>Change Password</a>
-				</li>
-				<li>
-					<button onclick={logout} class="btn bg-[#740d0d] text-white! max-w-fit hover:bg-[#740d0d]" style="color: #ffffff">Logout</button>
-				</li>
-			</ul>
-		{/if}
-	</div>
+
+<div id="drawer-side" class="drawer-side mt-20 z-10">
+	<label
+		id="label-for-my-drawer"
+		for="my-drawer"
+		aria-label="close sidebar"
+		class="drawer-overlay"
+	></label>
+
+	{#if !userIsValid}
+		<ul class="menu relative z-10 p-4 w-80 min-h-full bg-black/60 text-white gap-5 text-xl flex items-center">
+			<li>
+				<a
+					href="/#home"
+					onclick={closeSideBar}
+					class={[
+						'hover:border hover:border-primary hover:bg-transparent',
+						{ active: page.url.hash === '#home' }
+					]}
+				>Home</a>
+			</li>
+
+			<li>
+				<a
+					href="/#services"
+					onclick={closeSideBar}
+					class={[
+						'hover:border hover:border-primary hover:bg-transparent',
+						{ active: page.url.hash === '#services' }
+					]}
+				>Services</a>
+			</li>
+
+			<li>
+				<a
+					href="/#events"
+					onclick={closeSideBar}
+					class={[
+						'hover:border hover:border-primary hover:bg-transparent',
+						{ active: page.url.hash === '#events' }
+					]}
+				>Events</a>
+			</li>
+
+			<li>
+				<a
+					href="/#ministries"
+					onclick={closeSideBar}
+					class={[
+						'hover:border hover:border-primary hover:bg-transparent',
+						{ active: page.url.hash === '#ministries' }
+					]}
+				>Ministries</a>
+			</li>
+
+			<li>
+				<a
+					href="/#leadership"
+					onclick={closeSideBar}
+					class={[
+						'hover:border hover:border-primary hover:bg-transparent',
+						{ active: page.url.hash === '#leadership' }
+					]}
+				>Leadership</a>
+			</li>
+
+			<li>
+				<a
+					href="/#contact"
+					onclick={closeSideBar}
+					class={[
+						'hover:border hover:border-primary hover:bg-transparent',
+						{ active: page.url.hash === '#contact' }
+					]}
+				>Contact</a>
+			</li>
+
+			<li>
+				<a
+					href="/videos"
+					onclick={closeSideBar}
+					class={[
+						'hover:border hover:border-primary hover:bg-transparent',
+						{ active: page.url.pathname === '/videos' }
+					]}
+				>Videos</a>
+			</li>
+
+			<li>
+				<a
+					href="/login"
+					onclick={closeSideBar}
+					class={[
+						'hover:border hover:border-primary hover:bg-transparent',
+						{ active: page.url.pathname === '/login' }
+					]}
+				>Login</a>
+			</li>
+		</ul>
+	{:else}
+		<ul class="menu relative z-10 bg-gray-100 text-gray-800 min-h-screen w-80 p-4 gap-2 shadow-lg">
+			<li>
+				<a
+					href="/dashboard"
+					onclick={closeSideBar}
+					class={{ active: page.url.pathname === '/dashboard' }}
+				>Dashboard</a>
+			</li>
+
+			<li>
+				<a
+					href="/dashboard/banners"
+					onclick={closeSideBar}
+					class={{ active: page.url.pathname === '/dashboard/banners' }}
+				>Banners</a>
+			</li>
+
+			<li>
+				<a
+					href="/dashboard/events"
+					onclick={closeSideBar}
+					class={{ active: page.url.pathname === '/dashboard/events' }}
+				>Events</a>
+			</li>
+
+			<li>
+				<a
+					href="/dashboard/videos"
+					onclick={closeSideBar}
+					class={{ active: page.url.pathname === '/dashboard/videos' }}
+				>Videos</a>
+			</li>
+
+			<li>
+				<a
+					href="/dashboard/change-password"
+					onclick={closeSideBar}
+					class={{ active: page.url.pathname === '/dashboard/change-password' }}
+				>Change Password</a>
+			</li>
+
+			<li>
+				<button
+					onclick={logout}
+					class="btn bg-primary text-white! max-w-fit hover:bg-primary"
+					style="color: #ffffff"
+				>Logout</button>
+			</li>
+		</ul>
+	{/if}
+</div>
+
 </div>
 
 <style>
@@ -278,13 +344,13 @@
 		font-display: swap;
 	}
 
-	.dancing-script-hand {
+	/* .dancing-script-hand {
 		font-family: 'Dancing Script', cursive;
 	}
 
 	details[open] summary ~ * {
 		animation: sweep 0.75s ease-in-out;
-	}
+	} */
 
 	@keyframes sweep {
 		from {
