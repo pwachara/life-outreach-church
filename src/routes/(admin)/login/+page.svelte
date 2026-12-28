@@ -4,11 +4,12 @@
 
 	let email = $state("")
 	let password = $state("")
-	let error = $state("")
+	let error = $state({status:0, message:""})
 
 	async function handleLogin() {
 		pb.collection("users").authWithPassword(email, password)
 			.then(res => {
+				if(res.record)
 				return goto("/dashboard", { refreshAll: true })
 			})
 			.catch(err => { error = err })
@@ -16,7 +17,7 @@
 </script>
 
 <section class="min-h-screen p-6 bg-gray-100 flex items-center justify-center">
-	<div class="max-w-screen-lg justify-center items-center">
+	<div class="max-w-5xl justify-center items-center">
 		<div class="bg-white rounded shadow-lg p-4 md:p-8 mb-2">
 			<div class="grid gap-y-2 text-sm grid-cols-1 lg:grid-cols-3 justify-center items-center">
 				<div class="text-gray-600 grid justify-center items-center lg:col-span-1">

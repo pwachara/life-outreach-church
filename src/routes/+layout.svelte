@@ -2,7 +2,7 @@
 	import { page } from '$app/state'
 	import '../app.css'
 	import { pb } from "#lib/pocketbase.js"
-	import { goto, onNavigate } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 
 	let { children } = $props();

@@ -1,61 +1,98 @@
-import imageCompression from 'browser-image-compression';
+
+import imageCompression from "browser-image-compression";
 
 export interface CompressionOptions {
-	/** Max width in pixels (default: 1920) */
-	maxWidth?: number;
-	/** Max height in pixels (default: 1080) */
-	maxHeight?: number;
-	/** JPEG/WebP quality 0–1 (default: 0.8) */
-	quality?: number;
-	/** Max file size in MB (default: 2) */
-	maxSizeMB?: number;
+    maxWidth?: number;
+    maxHeight?: number;
+    quality?: number;
+    maxSizeMB?: number;
 }
 
-/**
- * Compress an image file before uploading.
- * Returns a compressed Blob (or the original file if compression fails).
- *
- * Landscape banners: 1920px wide, 0.8 quality, 2MB max
- * Portrait banners: 800px wide, 0.8 quality, 1MB max
- */
 export async function compressImage(
-	file: File,
-	options: CompressionOptions = {}
-): Promise<File | Blob> {
-	const {
-		maxWidth = 1920,
-		maxHeight = 1080,
-		quality = 0.8,
-		maxSizeMB = 2
-	} = options;
+    file: File,
+    options: CompressionOptions = {}
+): Promise<File> {
+    const {
+        maxWidth = 1920,
+        maxHeight = 1080,
+        quality = 0.8,
+        maxSizeMB = 2
+    } = options;
 
-	try {
-		const compressedBlob = await imageCompression(file, {
-			maxSizeMB,
-			maxWidthOrHeight: Math.max(maxWidth, maxHeight),
-			useWebWorker: true,
-			fileType: 'image/webp',
-			initialQuality: quality
-		});
+    if (!file.type.startsWith("image/")) {
+        throw new Error("Invalid image file.");
+    }
 
-		// Preserve the original file name with a .webp extension hint
-		const fileName = file.name.replace(/\.[^.]+$/, '') + '.webp';
-		return new File([compressedBlob], fileName, { type: 'image/webp' });
-	} catch (err) {
-		console.warn('Image compression failed, uploading original file:', err);
-		return file;
-	}
+    const bitmap = await createImageBitmap(file);
+
+    let maxWidthOrHeight: number;
+
+    try {
+        const scale = Math.min(
+            maxWidth / bitmap.width,
+            maxHeight / bitmap.height,
+            1
+        );
+
+        maxWidthOrHeight = Math.max(
+            1,
+            Math.floor(
+                Math.max(bitmap.width, bitmap.height) * scale
+            )
+        );
+    } finally {
+        bitmap.close();
+    }
+
+    const compressed = await imageCompression(file, {
+        maxSizeMB,
+        maxWidthOrHeight,
+        useWebWorker: true,
+        fileType: "image/webp",
+        initialQuality: quality
+    });
+
+    if (!compressed.size) {
+        throw new Error("Compressed image is empty.");
+    }
+
+    if (compressed.type !== "image/webp") {
+        throw new Error("WebP conversion failed.");
+    }
+
+    if (compressed.size > maxSizeMB * 1024 * 1024) {
+        throw new Error(
+            `Image exceeds the ${maxSizeMB} MB limit.`
+        );
+    }
+
+    const fileName =
+        file.name.replace(/\.[^.]+$/, "") + ".webp";
+
+    return new File([compressed], fileName, {
+        type: compressed.type,
+        lastModified: Date.now()
+    });
 }
 
-/**
- * Dedicated compression presets for banner images.
- */
 export const bannerPresets = {
-	landscape: { maxWidth: 1920, maxHeight: 1080, quality: 0.85, maxSizeMB: 2 },
-	portrait: { maxWidth: 800, maxHeight: 1200, quality: 0.8, maxSizeMB: 1 }
-};
+    landscape: {
+        maxWidth: 1920,
+        maxHeight: 800,
+        quality: 0.85,
+        maxSizeMB: 2
+    },
+    portrait: {
+        maxWidth: 800,
+        maxHeight: 1200,
+        quality: 0.8,
+        maxSizeMB: 1
+    }
+} satisfies Record<string, CompressionOptions>;
 
-/**
- * Compression preset for event images (single image for both views).
- */
-export const eventPreset = { maxWidth: 1200, maxHeight: 900, quality: 0.85, maxSizeMB: 1.5 };
+export const eventPreset = {
+    maxWidth: 1200,
+    maxHeight: 900,
+    quality: 0.85,
+    maxSizeMB: 1.5
+} satisfies CompressionOptions;
