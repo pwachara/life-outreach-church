@@ -87,7 +87,7 @@
 		<h2 class="text-4xl font-bold lg:text-5xl mb-10">Our Services</h2>
 	</div>
 	<div class="container mx-auto flex flex-col lg:flex-row p-4 text-gray-800 gap-5">
-		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full">
+		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full animate-from-right">
 			<div class="space-y-2">
 				<img
 					src="/nrsv-bible.webp"
@@ -108,7 +108,7 @@
 				</p>
 			</div>
 		</div>
-		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full">
+		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full animate-from-left">
 			<div class="space-y-2">
 				<img
 					src="/ombi.webp"
@@ -129,7 +129,7 @@
 				</p>
 			</div>
 		</div>
-		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full">
+		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full animate-from-right">
 			<div class="space-y-2">
 				<img
 					src="/ph.webp"
@@ -151,7 +151,7 @@
 				</p>
 			</div>
 		</div>
-		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full">
+		<div class="rounded-xl p-4 shadow-md bg-gray-200 w-full animate-from-left">
 			<div class="space-y-2">
 				<img
 					src="/girl-friends.webp"
@@ -194,9 +194,9 @@
 				<div
 					class="col-span-12 space-y-12 relative px-4 sm:col-span-8 sm:space-y-8 sm:before:absolute sm:before:top-2 sm:before:bottom-0 sm:before:w-0.5 sm:before:-left-3 before:bg-gray-700"
 				>
-					{#each events as event (event.id)}
+					{#each events as event, i (event.id)}
 						<div
-							class="flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:-left-8.75 sm:before:z-1 before:bg-primary-light"
+							class={["flex flex-col sm:relative sm:before:absolute sm:before:top-2 sm:before:w-4 sm:before:h-4 sm:before:rounded-full sm:before:-left-8.75 sm:before:z-1 before:bg-primary-light", {"animate-from-right":((i+1) % 2 === 0)}, {"animate-from-left":((i+1) % 2 !== 0)}]}
 						>
 							<h3 class="text-xl font-semibold tracking-wide mb-6">{event.name}</h3>
 							<time class="text-xs tracking-wide uppercase text-gray-500"
@@ -229,7 +229,7 @@
 		</div>
 		<div class="flex flex-col lg:grid lg:grid-cols-12 gap-5">
 			<div class="space-y-4 lg:col-span-6 hover:cursor-pointer">
-				<details class="w-full border rounded-lg">
+				<details class="w-full border rounded-lg animate-from-right">
 					<summary class="px-4 py-6 bg-primary text-white text-xl rounded-t-lg"
 						>Pulpit Groups (PG'S)</summary
 					>
@@ -259,7 +259,7 @@
 						</ul>
 					</div>
 				</details>
-				<details class="w-full border rounded-lg">
+				<details class="w-full border rounded-lg animate-from-left">
 					<summary class="px-4 py-6 bg-primary text-white text-xl rounded-t-lg"
 						>Christ's Daughter (Ladies Ministry)</summary
 					>
@@ -284,7 +284,7 @@
 						<li>4) Monthly Ladies Fellowship – First Saturday of the Month</li>
 					</ul>
 				</details>
-				<details class="w-full border rounded-lg">
+				<details class="w-full border rounded-lg animate-from-right">
 					<summary class="px-4 py-6 bg-primary text-white text-xl rounded-t-lg"
 						>Wise Men (Men Ministry)</summary
 					>
@@ -310,7 +310,7 @@
 				</details>
 			</div>
 			<div class="space-y-4 lg:col-span-6 hover:cursor-pointer">
-				<details class="w-full border rounded-lg">
+				<details class="w-full border rounded-lg animate-from-left">
 					<summary class="px-4 py-6 bg-primary text-white text-xl rounded-t-lg"
 						>Children Church</summary
 					>
@@ -378,7 +378,7 @@
 						</li>
 					</ul>
 				</details>
-				<details class="w-full border rounded-lg">
+				<details class="w-full border rounded-lg animate-from-right">
 					<summary class="px-4 py-6 bg-primary text-white text-xl rounded-t-lg"
 						>Krew for Christ - K4C (ages 10-13)
 					</summary>
@@ -400,7 +400,7 @@
 		<div class="mx-auto grid max-w-7xl gap-x-8 gap-y-20 px-6 lg:px-8 xl:grid-cols-2">
 			<div class="max-w-2xl">
 				<h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl">Meet our Leader</h2>
-				<article class="mt-6 text-lg leading-8 text-gray-600">
+				<article class="mt-6 text-lg leading-8 text-gray-600 animate-from-right">
 					<strong>Pastor Hamaton Mwasi</strong> is the senior pastor at Life Outreach Church. He is passionate about winning the lost, 
 					preparing believers for ministry and giving them an opportunity to serve. 
 					He also partners and hosts missionaries to give them an opportunity to experience mission work in the following areas: -
@@ -439,7 +439,7 @@
 					<p>He is also a Certified & Accredited Mediator</p>
 				</article>
 			</div>
-			<figure class="max-w-lg">
+			<figure class="max-w-lg animate-from-left">
 				<img class="h-auto max-w-full rounded-lg transform scale-x-[-1]" src="/pastor.webp" alt="leaders">
 				<figcaption class="mt-2 text-sm text-center font-bold text-gray-500 dark:text-gray-400">Pastor Hamaton Mwasi</figcaption>
 			</figure>

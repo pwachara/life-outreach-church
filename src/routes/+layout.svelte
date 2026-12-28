@@ -2,13 +2,67 @@
 	import { page } from '$app/state'
 	import '../app.css'
 	import { pb } from "#lib/pocketbase.js"
-	import { goto } from '$app/navigation';
+	import { goto, onNavigate } from '$app/navigation';
+	import { onMount } from 'svelte';
 
 	let { children } = $props();
 
 	let checkBoxIsChecked = $state(false)
 
 	let userIsValid = $derived(page.data.userIsValid)
+
+
+  onMount(() => {
+
+      const observerRight = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+
+                  entry.target.classList.add("visible")
+
+                  observerRight.unobserve(entry.target)
+
+              } 
+          });
+      }, { threshold: 0.5 })
+
+      const observerLeft = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+
+                  entry.target.classList.add("visible")
+
+                  observerLeft.unobserve(entry.target)
+
+              } 
+          });
+      }, { threshold: 0.5 })
+
+      const observerCard = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+
+                  entry.target.classList.add("in-view")
+
+                  observerLeft.unobserve(entry.target)
+
+              } 
+          });
+      }, { threshold: 0.5 })
+
+      document.querySelectorAll(".animate-from-left").forEach((element) => {
+          observerLeft.observe(element)
+      })
+
+      document.querySelectorAll(".animate-from-right").forEach((element) => {
+          observerRight.observe(element)
+      })
+
+      document.querySelectorAll(".card").forEach((element) => {
+          observerCard.observe(element)
+      })
+
+  })
 
 	function checkBoxClicked() {
 		toggleCheckBox();
@@ -34,6 +88,11 @@
 		pb.authStore.clear()
 		goto("/login", { refreshAll: true })
 	}
+
+
+
+
+
 </script>
 
 <div id="drawer" class="drawer">
@@ -73,7 +132,7 @@
 								<li>
 									<a
 										href="/#events"
-										class={["hover:border hover:border-primary hover:bg-transparent, {active:page.url.hash === '#events'}"]}
+										class={["hover:border hover:border-primary hover:bg-transparent", {active:page.url.hash === '#events'}]}
 										>Events</a>
 								</li>
 								<li>
