@@ -1,20 +1,19 @@
-import { goto } from "$app/navigation"
+
+import { redirect } from "@sveltejs/kit"
 import { pb } from "#lib/pocketbase.js"
 
-export async function load({ params }){
+export async function load({ params }) {
 
     const id = params.id
 
-    const userIsValid = pb.authStore.isValid
-
-    if(!userIsValid){
-        return goto("/login", { refreshAll: true })
+    if (!pb.authStore.isValid) {
+        redirect(303, "/login")
     }
 
-    const bannerToEdit = await pb.collection("banners").getOne(id)
-    
-    const banners = await pb.collection("banners").getFullList()
+    const [banners, bannerToEdit] = await Promise.all([
+        pb.collection("banners").getFullList(),
+        pb.collection("banners").getOne(id)
+    ])
 
     return { banners, bannerToEdit }
-    
 }

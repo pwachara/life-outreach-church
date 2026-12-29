@@ -1,3 +1,4 @@
+
 package main
 
 import (
@@ -6,159 +7,318 @@ import (
 	"io"
 	"net/http"
 
-	core "ganigeorgiev.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"ganigeorgiev.com/pocketbase/pocketbase/tools/filesystem"
 )
 
-func init() {
-	registerHooks()
-}
+// Maximum size of an unprocessed uploaded image.
+// This is a per-file limit.
+const maxImageUploadSize int64 = 32 << 20 // 32 MiB
 
-// registerHooks installs the image processing hooks into PocketBase.
-//
-// This package is imported by the custom binary's binding file. The
-// init() above runs when the binary starts, so the hooks are active
-// for every upload through the normal PocketBase file API.
-func registerHooks() {
-	// The app uses one custom PocketBase binary and the hooks should
-	// run inside that binary. The real hook wiring happens in the
-	// main binding file (pb_main.go). This function is a no-op here
-	// so the package compiles cleanly; the actual registration is in
-	// the custom build entry point.
-}
-
-// NewImageRecordHook returns a PocketBase file record hook that processes
-// uploaded images for banners and events.
-//
-// Use this in the custom binary's main package:
-//
-//		app.OnRecordAfterCreateRequest().
-//			ForType("banners").
-//			Invoke(StateComponent, func(e *RecordEvent) error {
-//				return ProcessImageUpload(e, processor)
-//			})
-//
-// The same pattern applies to update requests and to the events collection.
 type ImageRecordHook struct {
 	processor *ImageProcessor
 }
 
-// NewImageRecordHook creates a hook bound to the given image processor.
-func NewImageRecordHook(processor *ImageProcessor) *ImageRecordHook {
-	return &ImageRecordHook{processor: processor}
+// NewImageRecordHook creates an image processing hook.
+func NewImageRecordHook(
+	processor *ImageProcessor,
+) *ImageRecordHook {
+	return &ImageRecordHook{
+		processor: processor,
+	}
 }
 
-// ProcessImageUpload validates and processes an uploaded image file
-// for a record. It is intended to be used as a post-upload hook on the
-// banners and events collections.
+// RegisterImageHooks registers image processing for both
+// record creation and record updates.
 //
-// This is the server-side authority for validation, resize, format
-// conversion, and storage. Client-side compression only reduces upload
-// bandwidth; the server makes the final decision.
-func (h *ImageRecordHook) ProcessImageUpload(
-	record *core.Record,
-	fieldName string,
-	req *http.Request,
+// Call this once from pb_main.go before app.Start().
+func RegisterImageHooks(
+	app core.App,
+	processor *ImageProcessor,
 ) error {
-	if h.processor == nil {
+	if processor == nil {
+		return fmt.Errorf("image processor is not initialized")
+	}
+
+	h := NewImageRecordHook(processor)
+
+	app.OnRecordCreate("banners", "events").
+		BindFunc(h.handleRecord)
+
+	app.OnRecordUpdate("banners", "events").
+		BindFunc(h.handleRecord)
+
+	return nil
+}
+
+// handleRecord processes new images before PocketBase
+// validates and persists the record.
+func (h *ImageRecordHook) handleRecord(
+	e *core.RecordEvent,
+) error {
+	if err := h.processRecord(e.Record); err != nil {
+		e.App.Logger().Error(
+			"Image processing failed",
+			"collection", e.Record.Collection().Name,
+			"record", e.Record.Id,
+			"error", err.Error(),
+		)
+
+		return err
+	}
+
+	// Continue normal PocketBase validation and persistence.
+	return e.Next()
+}
+
+// processRecord determines which image fields belong
+// to the current collection.
+func (h *ImageRecordHook) processRecord(
+	record *core.Record,
+) error {
+	var fields []string
+
+	switch record.Collection().Name {
+	case "banners":
+		fields = []string{
+			"image",
+			"imagePortrait",
+		}
+
+	case "events":
+		fields = []string{
+			"image",
+		}
+
+	default:
 		return nil
 	}
 
-	if err := req.ParseMultipartForm(32 << 20); err != nil {
-		return fmt.Errorf("read upload form: %w", err)
-	}
-	form := req.MultipartForm
-	if form == nil {
-		return fmt.Errorf("read upload form: no multipart form")
+	for _, fieldName := range fields {
+		if err := h.ProcessImageUpload(
+			record,
+			fieldName,
+		); err != nil {
+			return fmt.Errorf(
+				"%s.%s: %w",
+				record.Collection().Name,
+				fieldName,
+				err,
+			)
+		}
 	}
 
-	files := form.File[fieldName]
+	return nil
+}
+
+// ProcessImageUpload processes only newly uploaded files.
+//
+// Existing images are left untouched.
+// JSON and multipart updates are both supported.
+func (h *ImageRecordHook) ProcessImageUpload(
+	record *core.Record,
+	fieldName string,
+) error {
+	files := record.GetUnsavedFiles(fieldName)
+
+	// No new upload: allow the update to continue.
+	// This includes name changes, active status changes,
+	// unchanged images and intentional file removal.
 	if len(files) == 0 {
 		return nil
 	}
 
-	file, err := files[0].Open()
-	if err != nil {
-		return fmt.Errorf("open upload: %w", err)
-	}
-	defer file.Close()
-
-	// Read into memory so we can rescan after validation.
-	data, err := io.ReadAll(file)
-	if err != nil {
-		return fmt.Errorf("read upload: %w", err)
+	if h.processor == nil {
+		return fmt.Errorf("image processor is unavailable")
 	}
 
-	if err := h.processor.ValidateImage(bytes.NewReader(data)); err != nil {
+	// Banner and event image fields are single-file fields.
+	if len(files) != 1 {
+		return fmt.Errorf("only one image is allowed")
+	}
+
+	uploadedFile := files[0]
+
+	if uploadedFile == nil {
+		return fmt.Errorf("uploaded image is missing")
+	}
+
+	if uploadedFile.Size > maxImageUploadSize {
+		return fmt.Errorf("image exceeds the 32 MiB upload limit")
+	}
+
+	data, err := readUploadedImage(uploadedFile)
+	if err != nil {
+		return err
+	}
+
+	// Always validate on the server, even if the frontend
+	// has already compressed the image.
+	if err := h.processor.ValidateImage(
+		bytes.NewReader(data),
+	); err != nil {
 		return fmt.Errorf("invalid image: %w", err)
 	}
 
+	var processed []byte
+
 	switch record.Collection().Name {
 	case "banners":
-		return h.processBanner(record, fieldName, data)
+		processed, err = h.processBanner(
+			fieldName,
+			data,
+		)
+
 	case "events":
-		return h.processEvent(record, fieldName, data)
+		processed, err = h.processEvent(
+			fieldName,
+			data,
+		)
+
 	default:
 		return nil
 	}
+
+	if err != nil {
+		return err
+	}
+
+	return h.replaceFile(
+		record,
+		fieldName,
+		processed,
+	)
 }
 
+// readUploadedImage reads an uploaded file with a strict
+// memory limit and closes the reader when finished.
+func readUploadedImage(
+	file *filesystem.File,
+) ([]byte, error) {
+	reader, err := file.Reader.Open()
+	if err != nil {
+		return nil, fmt.Errorf("open uploaded image: %w", err)
+	}
+	defer reader.Close()
+
+	data, err := io.ReadAll(
+		io.LimitReader(reader, maxImageUploadSize+1),
+	)
+	if err != nil {
+		return nil, fmt.Errorf("read uploaded image: %w", err)
+	}
+
+	if len(data) == 0 {
+		return nil, fmt.Errorf("uploaded image is empty")
+	}
+
+	if int64(len(data)) > maxImageUploadSize {
+		return nil, fmt.Errorf("image exceeds the upload limit")
+	}
+
+	return data, nil
+}
+
+// processBanner handles landscape and portrait images
+// independently.
 func (h *ImageRecordHook) processBanner(
-	record *core.Record,
 	fieldName string,
 	data []byte,
-) error {
+) ([]byte, error) {
 	switch fieldName {
 	case "image":
-		webp, _, err := h.processor.ProcessBanner(bytes.NewReader(data), nil)
+		webp, _, err := h.processor.ProcessBanner(
+			bytes.NewReader(data),
+			nil,
+		)
 		if err != nil {
-			return fmt.Errorf("process desktop banner: %w", err)
+			return nil, fmt.Errorf(
+				"process landscape banner: %w",
+				err,
+			)
 		}
-		return h.replaceFile(record, fieldName, webp, "image/webp")
+
+		return webp, nil
+
 	case "imagePortrait":
-		_, webp, err := h.processor.ProcessBanner(nil, bytes.NewReader(data))
+		_, webp, err := h.processor.ProcessBanner(
+			nil,
+			bytes.NewReader(data),
+		)
 		if err != nil {
-			return fmt.Errorf("process mobile banner: %w", err)
+			return nil, fmt.Errorf(
+				"process portrait banner: %w",
+				err,
+			)
 		}
-		return h.replaceFile(record, fieldName, webp, "image/webp")
+
+		return webp, nil
+
 	default:
-		return nil
+		return nil, fmt.Errorf(
+			"unsupported banner field: %s",
+			fieldName,
+		)
 	}
 }
 
+// processEvent processes an event image.
 func (h *ImageRecordHook) processEvent(
-	record *core.Record,
 	fieldName string,
 	data []byte,
-) error {
+) ([]byte, error) {
 	if fieldName != "image" {
-		return nil
+		return nil, fmt.Errorf(
+			"unsupported event field: %s",
+			fieldName,
+		)
 	}
 
-	webp, err := h.processor.ProcessEvent(bytes.NewReader(data))
+	webp, err := h.processor.ProcessEvent(
+		bytes.NewReader(data),
+	)
 	if err != nil {
-		return fmt.Errorf("process event image: %w", err)
+		return nil, fmt.Errorf(
+			"process event image: %w",
+			err,
+		)
 	}
-	return h.replaceFile(record, fieldName, webp, "image/webp")
+
+	return webp, nil
 }
 
-// replaceFile stores a processed WebP as the record's file field.
+// replaceFile assigns the processed WebP to the record.
 //
-// PocketBase stores uploaded files through a normal multipart upload
-// flow. To make the processed WebP the stored file, we re-upload it as
-// a new multipart request on the same record and field. This keeps the
-// normal storage layout and sidecar files intact.
+// PocketBase handles persistence, filename generation,
+// storage and replacement of the previous image.
 func (h *ImageRecordHook) replaceFile(
 	record *core.Record,
 	fieldName string,
 	data []byte,
-	contentType string,
 ) error {
-	file, err := filesystem.NewFileFromBytes(data, fieldName+".webp")
+	if len(data) == 0 {
+		return fmt.Errorf("image processor returned empty output")
+	}
+
+	if http.DetectContentType(data) != "image/webp" {
+		return fmt.Errorf("image processor returned invalid WebP output")
+	}
+
+	file, err := filesystem.NewFileFromBytes(
+		data,
+		fieldName+".webp",
+	)
 	if err != nil {
-		return fmt.Errorf("create processed file: %w", err)
+		return fmt.Errorf(
+			"create processed WebP file: %w",
+			err,
+		)
 	}
 
 	record.Set(fieldName, file)
+
+	// Do not call app.Save() here.
+	// The original save operation will persist the file.
 	return nil
 }
+

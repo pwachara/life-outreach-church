@@ -1,3 +1,4 @@
+
 package main
 
 import (
@@ -25,58 +26,39 @@ func run() error {
 		DefaultDataDir: "./pb_data",
 	})
 
+	// Register JavaScript hooks and migrations.
 	jsvm.MustRegister(app, jsvm.Config{
 		MigrationsDir: "./pb_migrations",
 		HooksDir:      "./pb_hooks",
 	})
 
+	// Register migration commands.
 	migratecmd.MustRegister(app, app.RootCmd, migratecmd.Config{
 		Dir:          "./pb_migrations",
 		Automigrate:  true,
 		TemplateLang: migratecmd.TemplateLangJS,
 	})
 
-	if err := installImageHooks(app); err != nil {
-		return fmt.Errorf("install image hooks: %w", err)
+	// Register Go image processing hooks.
+	if err := RegisterImageHooks(app, DefaultImageProcessor); err != nil {
+		return fmt.Errorf("register image processing hooks: %w", err)
 	}
 
+	// Serve frontend static files.
 	app.OnServe().Bind(&hook.Handler[*core.ServeEvent]{
 		Func: func(e *core.ServeEvent) error {
 			if !e.Router.HasRoute(http.MethodGet, "/{path...}") {
-				e.Router.GET("/{path...}", apis.Static(os.DirFS("./pb_public"), true))
+				e.Router.GET(
+					"/{path...}",
+					apis.Static(os.DirFS("./pb_public"), true),
+				)
 			}
+
 			return e.Next()
 		},
 		Priority: 999,
 	})
 
+	// Start PocketBase.
 	return app.Start()
-}
-
-func installImageHooks(app core.App) error {
-	imageHook := NewImageRecordHook(DefaultImageProcessor)
-
-	processBanner := func(e *core.RecordRequestEvent) error {
-		if err := imageHook.ProcessImageUpload(e.Record, "image", e.Request); err != nil {
-			return err
-		}
-		if err := imageHook.ProcessImageUpload(e.Record, "imagePortrait", e.Request); err != nil {
-			return err
-		}
-		return e.Next()
-	}
-
-	processEvent := func(e *core.RecordRequestEvent) error {
-		if err := imageHook.ProcessImageUpload(e.Record, "image", e.Request); err != nil {
-			return err
-		}
-		return e.Next()
-	}
-
-	app.OnRecordCreateRequest("banners").BindFunc(processBanner)
-	app.OnRecordUpdateRequest("banners").BindFunc(processBanner)
-	app.OnRecordCreateRequest("events").BindFunc(processEvent)
-	app.OnRecordUpdateRequest("events").BindFunc(processEvent)
-
-	return nil
 }
