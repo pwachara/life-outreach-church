@@ -166,6 +166,13 @@
 										>Videos</a>
 								</li>
 								<li>
+									<a	
+										target="_blank"
+										href="https://accounts.zoho.com/signin?servicename=VirtualOffice&amp;signupurl=https://www.zoho.com/mail/signup.html&amp;serviceurl=https://mail.zoho.com"
+										class="hover:border hover:border-primary hover:bg-transparent"
+										>Staff Email</a>
+								</li>
+								<li>
 									<a
 										href="/login"
 										class={["hover:border hover:border-primary hover:bg-transparent tooltip tooltip-bottom", {active:page.url.pathname === '/login'}]}
