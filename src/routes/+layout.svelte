@@ -3,7 +3,6 @@
 	import '../app.css'
 	import { pb } from "#lib/pocketbase.js"
 	import { goto } from '$app/navigation';
-	import { onMount } from 'svelte';
 
 	let { children } = $props();
 
@@ -12,7 +11,10 @@
 	let userIsValid = $derived(page.data.userIsValid)
 
 
-  onMount(() => {
+  $effect(() => {
+      // Read the route path so this effect runs again after each navigation.
+      const path = page.url.pathname;
+      if (!path) return;
 
       const observerRight = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
@@ -44,7 +46,7 @@
 
                   entry.target.classList.add("in-view")
 
-                  observerLeft.unobserve(entry.target)
+                  observerCard.unobserve(entry.target)
 
               } 
           });
@@ -61,6 +63,13 @@
       document.querySelectorAll(".card").forEach((element) => {
           observerCard.observe(element)
       })
+
+      // Stop the old observers when the route changes or the layout unmounts.
+      return () => {
+          observerRight.disconnect()
+          observerLeft.disconnect()
+          observerCard.disconnect()
+      }
 
   })
 
