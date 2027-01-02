@@ -139,27 +139,26 @@
                 formData.append("imagePortrait", portraitFile);
             }
 
-            const batch = pb.createBatch();
+            let activeBanners: { id: string }[] = [];
 
             if (active) {
-                const activeBanners = await pb
+                activeBanners = await pb
                     .collection("banners")
                     .getFullList({
                         filter: "active = true",
                         fields: "id"
                     });
-
-                for (const banner of activeBanners) {
-                    batch.collection("banners").update(
-                        banner.id,
-                        { active: false }
-                    );
-                }
             }
 
-            batch.collection("banners").create(formData);
+            await pb.collection("banners").create(formData);
 
-            await batch.send();
+            // Deactivate the other banners after the new banner is saved.
+            for (const banner of activeBanners) {
+                await pb.collection("banners").update(
+                    banner.id,
+                    { active: false }
+                );
+            }
 
             await goto("/dashboard/banners", {
                 invalidateAll: true
